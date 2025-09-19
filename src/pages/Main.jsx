@@ -609,8 +609,7 @@ const NAV_HR = [
 /*************************************
  * Main App Component
  *************************************/
-export default function HRAppV4() {
-  const [role, setRole] = useState("agent"); // 'agent' or 'hr_manager'
+export default function HRAppV4({user, role, onRoleChange, initialRole}) {
   const [currentUser, setCurrentUser] = useState(
     people.find((p) => p.id === 8)
   ); // Default to Elena (Agent)
@@ -721,7 +720,7 @@ export default function HRAppV4() {
             </div>
           </div>
           <div className="flex-1" />
-          <div className="flex items-center gap-2 text-sm">
+          {/* <div className="flex items-center gap-2 text-sm">
             <span>View as:</span>
             <div
               className="p-1 rounded-xl flex border"
@@ -744,7 +743,7 @@ export default function HRAppV4() {
                 HR Manager
               </button>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
 
