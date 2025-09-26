@@ -615,7 +615,7 @@ const NAV_HR = [
 /*************************************
  * Main App Component
  *************************************/
-export default function HRAppV4({user, role, onRoleChange, initialRole}) {
+export default function HRAppV4({ user, role, onRoleChange, initialRole }) {
   const [currentUser, setCurrentUser] = useState(
     people.find((p) => p.id === 8)
   ); // Default to Elena (Agent)
@@ -716,7 +716,7 @@ export default function HRAppV4({user, role, onRoleChange, initialRole}) {
             </div>
             <div>
               <div className="text-xs" style={{ color: brand.muted }}>
-                Welcome back, {currentUser.name.split(" ")[0]}
+                Welcome back, {user?.NAME + " " + user?.LAST_NAME}
               </div>
               <div
                 className="text-base font-semibold"
