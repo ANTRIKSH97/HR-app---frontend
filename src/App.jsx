@@ -3,22 +3,19 @@ import "./App.css";
 import { BrowserRouter } from "react-router-dom";
 import HRAppV4 from "./pages/Main";
 
-<<<<<<< HEAD
- 
-
 const hrIdsString = import.meta.env.VITE_APP_HR_IDS || '';
 const HR_USER_IDS = hrIdsString.split(',');
 
 console.log("HR Manager IDs:", HR_USER_IDS);
-=======
-const hrIdsString = import.meta.env.VITE_APP_HR_IDS || "";
-const HR_USER_IDS = hrIdsString.split(",");
->>>>>>> e4b9c041077720358437d33b94d20849af12aadf
+
+// const hrIdsString = import.meta.env.VITE_APP_HR_IDS || "";
+// const HR_USER_IDS = hrIdsString.split(",");
+
 
 function App() {
   const [user, setUser] = useState(null);
   const [role, setRole] = useState(null);
-  const [initialRole, setInitialRole] = useState(null); // Naya state: User ka original role store karne ke liye
+  const [initialRole, setInitialRole] = useState(null); 
   const [bitrixReady, setBitrixReady] = useState(false);
   const [error, setError] = useState(null);
 
