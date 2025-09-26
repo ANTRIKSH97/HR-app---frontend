@@ -242,30 +242,84 @@ export const people = [
 ];
 
 export const catalog = [
+ 
+ 
   {
-    id: "C-1",
-    title: "Welcome Course",
-    area: "General",
-    level: "Beginner",
-    hours: 2,
-    lessons: 8,
-    description:
-      "An essential introduction to Springfield's culture, values, and key personnel. Covers company history, mission, and our commitment to excellence in the UAE real estate market.",
-    image:
-      "https://images.unsplash.com/photo-1560439514-4e9645039924?q=80&w=1200",
-  },
-  {
-    id: "C-2",
-    title: "Key Systems & Registers (Dubai)",
-    area: "Compliance",
-    level: "Intermediate",
-    hours: 4,
-    lessons: 12,
-    description:
-      "A deep dive into the Dubai Land Department (DLD) systems, including Trakheesi for permits, and the Oqood portal for off-plan registration. Mandatory for all sales and leasing agents.",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200",
-  },
+  id: "C-1",
+  title: "Welcome Course",
+  area: "General",
+  level: "Beginner",
+  hours: 1,
+  lessons: 3,
+  description:
+    "An essential introduction to Springfield's culture, values, and key personnel. Covers company history, mission, and our commitment to excellence in the UAE real estate market.",
+  image:
+    "https://images.unsplash.com/photo-1560439514-4e9645039924?q=80&w=1200",
+
+  // 👇 ye lessonsData add kar
+  lessonsData: [
+    {
+      id: "L-1",
+      title: "Introduction to Springfield",
+      // videoUrl: "https://www.youtube.com/embed/ysz5S6PUM-U",
+      description: "Overview of Springfield’s history, culture and values."
+    },
+    {
+      id: "L-2",
+      title: "Mission & Vision",
+      // videoUrl: "https://www.youtube.com/embed/jNQXAC9IVRw",
+      description: "Understanding our company’s mission and long-term goals."
+    },
+    {
+      id: "L-3",
+      title: "Key Personnel",
+      // videoUrl: "https://www.youtube.com/embed/ScMzIvxBSi4",
+      description: "Meet the leadership team shaping Springfield’s future."
+    }
+  ]
+},
+
+  
+ {
+  id: "C-2",
+  title: "Key Systems & Registers (Dubai)",
+  area: "Compliance",
+  level: "Intermediate",
+  hours: 4,
+  lessons: 4,
+  description:
+    "A deep dive into the Dubai Land Department (DLD) systems, including Trakheesi for permits, and the Oqood portal for off-plan registration. Mandatory for all sales and leasing agents.",
+  image:
+    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200",
+
+  lessonsData: [
+    {
+      id: "L-1",
+      title: "Introduction to DLD",
+      // videoUrl: "https://www.youtube.com/embed/ysz5S6PUM-U",
+      description: "Overview of Dubai Land Department’s role and importance."
+    },
+    {
+      id: "L-2",
+      title: "Trakheesi Permits",
+      // videoUrl: "https://www.youtube.com/embed/jNQXAC9IVRw",
+      description: "Step-by-step guide on generating permits via Trakheesi."
+    },
+    {
+      id: "L-3",
+      title: "Oqood Portal",
+      // videoUrl: "https://www.youtube.com/embed/ScMzIvxBSi4",
+      description: "How to register off-plan transactions using Oqood."
+    },
+    {
+      id: "L-4",
+      title: "Ejari Registration",
+      // videoUrl: "https://www.youtube.com/embed/tgbNymZ7vqY",
+      description: "Understanding Ejari contracts and how to register leases."
+    }
+  ]
+},
+
   {
     id: "C-3",
     title: "Dubai RE Law Essentials",
@@ -366,3 +420,4 @@ const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
 
 const OFFICE_LOCATION = { latitude: 25.2048, longitude: 55.2708 };
 const GEOLOCATION_THRESHOLD_KM = 0.5;
+

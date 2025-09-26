@@ -5,7 +5,7 @@ import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
-export default function LeaveApplication({ onSubmit, user }) {
+function LeaveApplication({ onSubmit, user }) {
   const [form, setForm] = useState({
     type: "Annual",
     start: "",
@@ -73,3 +73,5 @@ export default function LeaveApplication({ onSubmit, user }) {
     </Card>
   );
 }
+
+export default LeaveApplication;

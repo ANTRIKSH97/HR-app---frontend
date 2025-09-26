@@ -1,37 +1,36 @@
-import React, { useState, useEffect, useMemo } from "react";
-import { Card, CardBody } from "../../components/ui/Card";
-import Select from "../../components/ui/Select";
-import Badge from "../../components/ui/Badge";
+import React, { useState, useMemo } from "react";
+import { Card, CardBody } from "../../components/ui/Card";     
 import Button from "../../components/ui/Button";
-import { MapPin, CalendarCheck, Moon } from "lucide-react";
+// import SimpleHeader from "../../components/shared/SimpleHeader";
+import { PlayCircle, BookOpen, Video, Download, Plus } from "lucide-react";
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line } from 'recharts';
+import { brand } from "../../lib/config.jsx";
+import { catalog, videos} from '../../lib/data';
+import CourseDetailView from "./CourseDetailView";
 
-export function AcademyPro({ onContentSelect }) {
+function AcademyPro({ onContentSelect }) {
   const [subTab, setSubTab] = useState("courses");
-  const perf = [
-    { m: "Apr", score: 70 },
-    { m: "May", score: 78 },
-    { m: "Jun", score: 85 },
-    { m: "Jul", score: 82 },
-    { m: "Aug", score: 88 },
-  ];
-  const mix = [
-    { name: "Sales", value: 45 },
-    { name: "Compliance", value: 35 },
-    { name: "General", value: 20 },
-  ];
-  const CHART_COLORS_ACADEMY = [
-    brand.primary,
-    brand.accentRed,
-    brand.primaryDark,
-  ];
+  const [selectedCourse, setSelectedCourse] = useState(null);
+
+  if (selectedCourse) {
+    return (
+      <CourseDetailView 
+        course={selectedCourse} 
+        // "Back" button par click karne par state ko wapis 'null' kar do
+        onBack={() => setSelectedCourse(null)} 
+      />
+    );
+  }
+  
+  // Is code mein koi badlav nahi hai, yeh jaisa tha waisa hi hai 
   return (
     <div className="space-y-6">
       <Card>
         <CardBody>
           <div className="flex items-center justify-between gap-3 flex-wrap">
-            <SimpleHeader title="Academy" />
+            {/* <SimpleHeader title="Academy" /> */}
             <div className="flex gap-2 overflow-x-auto">
-              {["courses", "videos", "path", "certs", "reports"].map((k) => (
+              {["courses"].map((k) => (
                 <button
                   key={k}
                   onClick={() => setSubTab(k)}
@@ -53,47 +52,51 @@ export function AcademyPro({ onContentSelect }) {
         </CardBody>
       </Card>
 
-      {subTab === "courses" && (
-        <Card>
-          <CardBody>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {catalog.map((c) => (
-                <div
-                  key={c.id}
-                  className="rounded-xl border bg-white p-4 flex flex-col"
-                  style={{ borderColor: brand.border }}
+     {subTab === "courses" && (
+  <Card>
+    <CardBody className="!p-0"> {/* <-- padding remove */}
+      <div className="-mx-0">   {/* <-- negative margin remove karega */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-0 gap-x-0">
+          {catalog.map((c) => (
+            <div
+              key={c.id}
+              className="rounded-xl border bg-white p-4 flex flex-col"
+              style={{ borderColor: brand.border }}
+            >
+              <img
+                src={`${c.image}&fit=crop&w=400&h=200`}
+                alt={c.title}
+                className="h-28 w-full object-cover rounded-lg mb-3"
+              />
+              <div className="font-semibold">{c.title}</div>
+              <div className="text-xs text-gray-500">
+                {c.area} • {c.level} • {c.hours}h
+              </div>
+              <div className="text-xs text-gray-400 mt-1">
+                Lessons: {c.lessons}
+              </div>
+              <div className="mt-auto pt-3 flex gap-2">
+                <Button
+                  v="primary"
+                  onClick={() => setSelectedCourse(c)}
                 >
-                  <img
-                    src={`${c.image}&fit=crop&w=400&h=200`}
-                    alt={c.title}
-                    className="h-28 w-full object-cover rounded-lg mb-3"
-                  />
-                  <div className="font-semibold">{c.title}</div>
-                  <div className="text-xs text-gray-500">
-                    {c.area} • {c.level} • {c.hours}h
-                  </div>
-                  <div className="text-xs text-gray-400 mt-1">
-                    Lessons: {c.lessons}
-                  </div>
-                  <div className="mt-auto pt-3 flex gap-2">
-                    <Button
-                      v="primary"
-                      onClick={() => onContentSelect({ type: "course", ...c })}
-                    >
-                      <BookOpen size={14} className="inline mr-1" />
-                      View
-                    </Button>
-                    <Button v="outline">
-                      <Plus size={14} className="inline mr-1" />
-                      Assign
-                    </Button>
-                  </div>
-                </div>
-              ))}
+                  <BookOpen size={14} className="inline mr-1" />
+                  View
+                </Button>
+                <Button v="outline">
+                  <Plus size={14} className="inline mr-1" />
+                  Assign
+                </Button>
+              </div>
             </div>
-          </CardBody>
-        </Card>
-      )}
+          ))}
+        </div>
+      </div>
+    </CardBody>
+  </Card>
+)}
+
+        
       {subTab === "videos" && (
         <Card>
           <CardBody>
@@ -108,7 +111,7 @@ export function AcademyPro({ onContentSelect }) {
                     <PlayCircle size={40} className="text-gray-400" />
                   </div>
                   <div className="font-medium">{v.title}</div>
-                  <div className="text-xs text-gray-500 mb-2">
+                  <div className="text-xs text-gray-500 mb-2">  
                     {v.duration} • {v.area}
                   </div>
                   <Button
@@ -245,3 +248,5 @@ export function AcademyPro({ onContentSelect }) {
     </div>
   );
 }
+
+export default AcademyPro;

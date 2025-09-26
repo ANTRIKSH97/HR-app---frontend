@@ -5,7 +5,7 @@ import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
-export function ChecklistModal({ title, employee, onClose, onUpdate }) {
+function ChecklistModal({ title, employee, onClose, onUpdate }) {
   if (!employee) return null;
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
@@ -54,3 +54,5 @@ export function ChecklistModal({ title, employee, onClose, onUpdate }) {
     </div>
   );
 }
+
+export default ChecklistModal;

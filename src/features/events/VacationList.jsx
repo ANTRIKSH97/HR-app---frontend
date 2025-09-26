@@ -5,7 +5,7 @@ import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
-export default function VacationList({ vacations, people }) {
+function VacationList({ vacations, people }) {
   const currentVacations = useMemo(() => {
     const today = new Date();
     return vacations
@@ -65,3 +65,5 @@ export default function VacationList({ vacations, people }) {
     </Card>
   );
 }
+
+export default VacationList;

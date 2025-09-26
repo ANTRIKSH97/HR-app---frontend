@@ -5,7 +5,7 @@ import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
-export function EditSensitiveInfoModal({ person, onSave, onClose }) {
+function EditSensitiveInfoModal({ person, onSave, onClose }) {
   const [formData, setFormData] = useState(person);
 
   const handleChange = (e) => {
@@ -109,3 +109,5 @@ export function EditSensitiveInfoModal({ person, onSave, onClose }) {
     </div>
   );
 }
+
+export default EditSensitiveInfoModal;

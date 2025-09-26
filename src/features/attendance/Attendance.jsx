@@ -6,7 +6,7 @@ import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
 
-export default function Attendance({ people, role, currentUser }) {
+function Attendance({ people, role, currentUser }) {
   const [selectedEmployee, setSelectedEmployee] = useState(currentUser);
   const [status, setStatus] = useState("Ready to Check In");
   const [lastCheckIn, setLastCheckIn] = useState(null);
@@ -273,3 +273,5 @@ export default function Attendance({ people, role, currentUser }) {
     </div>
   );
 }
+
+export default Attendance;

@@ -9,7 +9,7 @@ import { brand } from "../../lib/config"; // Brand colors ko import karein
 import { getBirthdaysAndAnniversaries } from '../../lib/api';
 
 // Ab yeh component 'people' prop nahi lega
-export default function BirthdaysAnniversaries({ onSendWishes }) {
+function BirthdaysAnniversaries({ onSendWishes }) {
   // Step 1: Naye states banayein API se mile data ke liye
   const [birthdays, setBirthdays] = useState([]);
   const [anniversaries, setAnniversaries] = useState([]);
@@ -104,3 +104,5 @@ export default function BirthdaysAnniversaries({ onSendWishes }) {
     </Card>
   );
 }
+
+export default BirthdaysAnniversaries;

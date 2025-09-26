@@ -5,7 +5,7 @@ import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
-export default function WishTemplateModal({ person, type, onClose }) {
+function WishTemplateModal({ person, type, onClose }) {
   const isBirthday = type === "birthday";
   const title = isBirthday
     ? `Happy Birthday, ${person.name}!`
@@ -73,3 +73,5 @@ export default function WishTemplateModal({ person, type, onClose }) {
     </div>
   );
 }
+
+export default WishTemplateModal;

@@ -1,4 +1,10 @@
 import React, { useMemo, useState, useEffect } from "react";
+import AcademyPro  from "../features/academy/AcademyPro";
+import HRAcademy from '../features/academy/HRAcademy';  
+import OnboardingEnhanced from "../features/onboarding/OnboardingEnhanced";
+import Offboarding from "../features/offboarding/Offboarding";
+import DocsCenter from "../features/documents/DocsCenter";
+
 import {
   CheckCircle2,
   CircleAlert,
@@ -614,10 +620,11 @@ export default function HRAppV4({user, role, onRoleChange, initialRole}) {
     people.find((p) => p.id === 8)
   ); // Default to Elena (Agent)
   const [active, setActive] = useState("attendance");
+  
   const [requests, setRequests] = useState([
     {
       id: makeId(),
-      type: "NOC Certificate",
+      type: "NOC Certificate",  
       userId: 8,
       assignee: "Anne Lacad",
       date: "2025-07-05",
@@ -830,8 +837,10 @@ export default function HRAppV4({user, role, onRoleChange, initialRole}) {
             />
           )}
           {active === "academy" && (
-            <AcademyPro onContentSelect={setContentModal} />
-          )}
+             role === 'hr_manager' 
+             ? <HRAcademy onContentSelect={setContentModal} />   
+               : <AcademyPro onContentSelect={setContentModal} /> 
+            )}
           {active === "onboarding" && <OnboardingEnhanced />}
           {active === "offboarding" && <Offboarding />}
           {active === "documents" && (
@@ -1245,136 +1254,136 @@ function VacationList({ vacations, people }) {
   );
 }
 
-function Offboarding() {
-  const [offboardingList, setOffboardingList] = useState([
-    {
-      id: "EMP-198",
-      name: "John Doe",
-      role: "Sales Executive",
-      lastDay: "2025-08-20",
-      status: "Finance Pending",
-      progress: 75,
-      checklist: {
-        "Device Return": true,
-        "Access Revocation": true,
-        "Final Settlement": false,
-        "Experience Letter": false,
-      },
-    },
-    {
-      id: "EMP-155",
-      name: "Jane Smith",
-      role: "Marketing Intern",
-      lastDay: "2025-09-05",
-      status: "Manager Pending",
-      progress: 25,
-      checklist: {
-        "Device Return": true,
-        "Access Revocation": false,
-        "Final Settlement": false,
-        "Experience Letter": false,
-      },
-    },
-  ]);
-  const [checklistModalFor, setChecklistModalFor] = useState(null);
-  const employeeForModal = useMemo(
-    () => offboardingList.find((j) => j.id === checklistModalFor),
-    [offboardingList, checklistModalFor]
-  );
+// function Offboarding() {
+//   const [offboardingList, setOffboardingList] = useState([
+//     {
+//       id: "EMP-198",
+//       name: "John Doe",
+//       role: "Sales Executive",
+//       lastDay: "2025-08-20",
+//       status: "Finance Pending",
+//       progress: 75,
+//       checklist: {
+//         "Device Return": true,
+//         "Access Revocation": true,
+//         "Final Settlement": false,
+//         "Experience Letter": false,
+//       },
+//     },
+//     {
+//       id: "EMP-155",
+//       name: "Jane Smith",
+//       role: "Marketing Intern",
+//       lastDay: "2025-09-05",
+//       status: "Manager Pending",
+//       progress: 25,
+//       checklist: {
+//         "Device Return": true,
+//         "Access Revocation": false,
+//         "Final Settlement": false,
+//         "Experience Letter": false,
+//       },
+//     },
+//   ]);
+//   const [checklistModalFor, setChecklistModalFor] = useState(null);
+//   const employeeForModal = useMemo(
+//     () => offboardingList.find((j) => j.id === checklistModalFor),
+//     [offboardingList, checklistModalFor]
+//   );
 
-  const updateChecklist = (employeeId, key, value) => {
-    setOffboardingList((prev) =>
-      prev.map((e) => {
-        if (e.id === employeeId) {
-          const newChecklist = { ...e.checklist, [key]: value };
-          const total = Object.keys(newChecklist).length;
-          const completed = Object.values(newChecklist).filter(Boolean).length;
-          const newProgress = Math.round((completed / total) * 100);
-          return { ...e, checklist: newChecklist, progress: newProgress };
-        }
-        return e;
-      })
-    );
-  };
+//   const updateChecklist = (employeeId, key, value) => {
+//     setOffboardingList((prev) =>
+//       prev.map((e) => {
+//         if (e.id === employeeId) {
+//           const newChecklist = { ...e.checklist, [key]: value };
+//           const total = Object.keys(newChecklist).length;
+//           const completed = Object.values(newChecklist).filter(Boolean).length;
+//           const newProgress = Math.round((completed / total) * 100);
+//           return { ...e, checklist: newChecklist, progress: newProgress };
+//         }
+//         return e;
+//       })
+//     );
+//   };
 
-  return (
-    <>
-      <Card>
-        <CardBody>
-          <SimpleHeader title="Offboarding Center" />
-          <div className="flex justify-between items-center mb-4">
-            <p className="text-sm text-gray-600">
-              Manage employee exits, device returns, access revocation, and
-              final settlements.
-            </p>
-            <Button v="outline">
-              <Plus size={16} className="inline mr-1" />
-              Initiate Offboarding
-            </Button>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="min-w-full text-sm">
-              <thead>
-                <tr className="text-left text-gray-500">
-                  <th className="py-2 pr-4">Employee</th>
-                  <th className="py-2 pr-4">Last Day</th>
-                  <th className="py-2 pr-4">Status</th>
-                  <th className="py-2 pr-4">Progress</th>
-                  <th className="py-2 pr-4">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {offboardingList.map((j) => (
-                  <tr
-                    key={j.id}
-                    className="border-t"
-                    style={{ borderColor: brand.border }}
-                  >
-                    <td className="py-2 pr-4">
-                      <div className="font-medium">{j.name}</div>
-                      <div className="text-xs text-gray-400">{j.role}</div>
-                    </td>
-                    <td className="py-2 pr-4">{j.lastDay}</td>
-                    <td className="py-2 pr-4">
-                      <Badge tone="warn">{j.status}</Badge>
-                    </td>
-                    <td className="py-2 pr-4">
-                      <div className="w-40 h-2 rounded-full bg-gray-200">
-                        <div
-                          className="h-full"
-                          style={{
-                            width: `${j.progress}%`,
-                            background: brand.primary,
-                          }}
-                        />
-                      </div>
-                    </td>
-                    <td className="py-2 pr-4">
-                      <Button
-                        v="outline"
-                        onClick={() => setChecklistModalFor(j.id)}
-                      >
-                        View Checklist
-                      </Button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </CardBody>
-      </Card>
-      {checklistModalFor && (
-        <ChecklistModal
-          title="Offboarding Checklist"
-          employee={employeeForModal}
-          onClose={() => setChecklistModalFor(null)}
-          onUpdate={updateChecklist}
-        />
-      )}
-    </>
-  );
-}
+//   return (
+//     <>
+//       <Card>
+//         <CardBody>
+//           <SimpleHeader title="Offboarding Center" />
+//           <div className="flex justify-between items-center mb-4">
+//             <p className="text-sm text-gray-600">
+//               Manage employee exits, device returns, access revocation, and
+//               final settlements.
+//             </p>
+//             <Button v="outline">
+//               <Plus size={16} className="inline mr-1" />
+//               Initiate Offboarding
+//             </Button>
+//           </div>
+//           <div className="overflow-x-auto">
+//             <table className="min-w-full text-sm">
+//               <thead>
+//                 <tr className="text-left text-gray-500">
+//                   <th className="py-2 pr-4">Employee</th>
+//                   <th className="py-2 pr-4">Last Day</th>
+//                   <th className="py-2 pr-4">Status</th>
+//                   <th className="py-2 pr-4">Progress</th>
+//                   <th className="py-2 pr-4">Actions</th>
+//                 </tr>
+//               </thead>
+//               <tbody>
+//                 {offboardingList.map((j) => (
+//                   <tr
+//                     key={j.id}
+//                     className="border-t"
+//                     style={{ borderColor: brand.border }}
+//                   >
+//                     <td className="py-2 pr-4">
+//                       <div className="font-medium">{j.name}</div>
+//                       <div className="text-xs text-gray-400">{j.role}</div>
+//                     </td>
+//                     <td className="py-2 pr-4">{j.lastDay}</td>
+//                     <td className="py-2 pr-4">
+//                       <Badge tone="warn">{j.status}</Badge>
+//                     </td>
+//                     <td className="py-2 pr-4">
+//                       <div className="w-40 h-2 rounded-full bg-gray-200">
+//                         <div
+//                           className="h-full"
+//                           style={{
+//                             width: `${j.progress}%`,
+//                             background: brand.primary,
+//                           }}
+//                         />
+//                       </div>
+//                     </td>
+//                     <td className="py-2 pr-4">
+//                       <Button
+//                         v="outline"
+//                         onClick={() => setChecklistModalFor(j.id)}
+//                       >
+//                         View Checklist
+//                       </Button>
+//                     </td>
+//                   </tr>
+//                 ))}
+//               </tbody>
+//             </table>
+//           </div>
+//         </CardBody>
+//       </Card>
+//       {checklistModalFor && (
+//         <ChecklistModal
+//           title="Offboarding Checklist"
+//           employee={employeeForModal}
+//           onClose={() => setChecklistModalFor(null)}
+//           onUpdate={updateChecklist}
+//         />
+//       )}
+//     </>
+//   );
+// }
 
 function Attendance({ people, role, currentUser }) {
   const [selectedEmployee, setSelectedEmployee] = useState(currentUser);
@@ -1745,467 +1754,467 @@ function TrainingPaths({ people, catalog, role, currentUser }) {
   );
 }
 
-function OnboardingEnhanced() {
-  const [tab, setTab] = useState("joiners");
-  const [joiners, setJoiners] = useState([
-    {
-      id: "EMP-221",
-      name: "Hassan Ali",
-      role: "Property Consultant",
-      doj: "2025-09-01",
-      manager: "Madhu Kumar",
-      status: "HR Pending",
-      progress: 40,
-      checklist: {
-        "Offer Acceptance": true,
-        "Equipment Handover": true,
-        "Policy Briefing": false,
-        "Day-1 Orientation": false,
-        "Account Provisioning": false,
-      },
-      docs: { passport: true, visa: true, contract: false, emiratesId: false },
-      policies: { conduct: true, privacy: false, safety: false },
-    },
-    {
-      id: "EMP-222",
-      name: "Fatima Noor",
-      role: "Leasing Agent",
-      doj: "2025-09-10",
-      manager: "Madhu Kumar",
-      status: "IT Pending",
-      progress: 50,
-      checklist: {
-        "Offer Acceptance": true,
-        "Equipment Handover": true,
-        "Policy Briefing": true,
-        "Day-1 Orientation": false,
-        "Account Provisioning": false,
-      },
-      docs: { passport: true, visa: false, contract: true, emiratesId: false },
-      policies: { conduct: true, privacy: true, safety: false },
-    },
-    {
-      id: "EMP-223",
-      name: "Carlos Gomez",
-      role: "Sales Executive",
-      doj: "2025-09-15",
-      manager: "Madhu Kumar",
-      status: "HR Pending",
-      progress: 20,
-      checklist: {
-        "Offer Acceptance": true,
-        "Equipment Handover": false,
-        "Policy Briefing": false,
-        "Day-1 Orientation": false,
-        "Account Provisioning": false,
-      },
-      docs: {
-        passport: false,
-        visa: false,
-        contract: false,
-        emiratesId: false,
-      },
-      policies: { conduct: false, privacy: false, safety: false },
-    },
-  ]);
-  const [checklistModalFor, setChecklistModalFor] = useState(null);
-  const employeeForModal = useMemo(
-    () => joiners.find((j) => j.id === checklistModalFor),
-    [joiners, checklistModalFor]
-  );
+// function OnboardingEnhanced() {
+//   const [tab, setTab] = useState("joiners");
+//   const [joiners, setJoiners] = useState([
+//     {
+//       id: "EMP-221",
+//       name: "Hassan Ali",
+//       role: "Property Consultant",
+//       doj: "2025-09-01",
+//       manager: "Madhu Kumar",
+//       status: "HR Pending",
+//       progress: 40,
+//       checklist: {
+//         "Offer Acceptance": true,
+//         "Equipment Handover": true,
+//         "Policy Briefing": false,
+//         "Day-1 Orientation": false,
+//         "Account Provisioning": false,
+//       },
+//       docs: { passport: true, visa: true, contract: false, emiratesId: false },
+//       policies: { conduct: true, privacy: false, safety: false },
+//     },
+//     {
+//       id: "EMP-222",
+//       name: "Fatima Noor",
+//       role: "Leasing Agent",
+//       doj: "2025-09-10",
+//       manager: "Madhu Kumar",
+//       status: "IT Pending",
+//       progress: 50,
+//       checklist: {
+//         "Offer Acceptance": true,
+//         "Equipment Handover": true,
+//         "Policy Briefing": true,
+//         "Day-1 Orientation": false,
+//         "Account Provisioning": false,
+//       },
+//       docs: { passport: true, visa: false, contract: true, emiratesId: false },
+//       policies: { conduct: true, privacy: true, safety: false },
+//     },
+//     {
+//       id: "EMP-223",
+//       name: "Carlos Gomez",
+//       role: "Sales Executive",
+//       doj: "2025-09-15",
+//       manager: "Madhu Kumar",
+//       status: "HR Pending",
+//       progress: 20,
+//       checklist: {
+//         "Offer Acceptance": true,
+//         "Equipment Handover": false,
+//         "Policy Briefing": false,
+//         "Day-1 Orientation": false,
+//         "Account Provisioning": false,
+//       },
+//       docs: {
+//         passport: false,
+//         visa: false,
+//         contract: false,
+//         emiratesId: false,
+//       },
+//       policies: { conduct: false, privacy: false, safety: false },
+//     },
+//   ]);
+//   const [checklistModalFor, setChecklistModalFor] = useState(null);
+//   const employeeForModal = useMemo(
+//     () => joiners.find((j) => j.id === checklistModalFor),
+//     [joiners, checklistModalFor]
+//   );
 
-  const updateChecklist = (employeeId, key, value) => {
-    setJoiners((prev) =>
-      prev.map((j) => {
-        if (j.id === employeeId) {
-          const newChecklist = { ...j.checklist, [key]: value };
-          const total = Object.keys(newChecklist).length;
-          const completed = Object.values(newChecklist).filter(Boolean).length;
-          const newProgress = Math.round((completed / total) * 100);
-          return { ...j, checklist: newChecklist, progress: newProgress };
-        }
-        return j;
-      })
-    );
-  };
+//   const updateChecklist = (employeeId, key, value) => {
+//     setJoiners((prev) =>
+//       prev.map((j) => {
+//         if (j.id === employeeId) {
+//           const newChecklist = { ...j.checklist, [key]: value };
+//           const total = Object.keys(newChecklist).length;
+//           const completed = Object.values(newChecklist).filter(Boolean).length;
+//           const newProgress = Math.round((completed / total) * 100);
+//           return { ...j, checklist: newChecklist, progress: newProgress };
+//         }
+//         return j;
+//       })
+//     );
+//   };
 
-  return (
-    <>
-      <div className="space-y-6">
-        <Card>
-          <CardBody>
-            <div className="flex items-center justify-between">
-              <SimpleHeader title="Onboarding Center" />
-              <div className="flex gap-2">
-                <Button v="outline">
-                  <Plus size={16} className="inline mr-1" />
-                  Add Joiner
-                </Button>
-              </div>
-            </div>
-            <div
-              className="mt-4 flex gap-2 overflow-x-auto border-b"
-              style={{ borderColor: brand.border }}
-            >
-              {[
-                "joiners",
-                "checklist",
-                "equipment",
-                "documents",
-                "orientation",
-                "policies",
-              ].map((k) => (
-                <button
-                  key={k}
-                  onClick={() => setTab(k)}
-                  className={`px-3 pb-2 text-sm border-b-2 ${
-                    tab === k
-                      ? "font-semibold border-red-500 text-red-500"
-                      : "border-transparent text-gray-500"
-                  }`}
-                >
-                  {k[0].toUpperCase() + k.slice(1)}
-                </button>
-              ))}
-            </div>
-          </CardBody>
-        </Card>
+//   return (
+//     <>
+//       <div className="space-y-6">
+//         <Card>
+//           <CardBody>
+//             <div className="flex items-center justify-between">
+//               <SimpleHeader title="Onboarding Center" />
+//               <div className="flex gap-2">
+//                 <Button v="outline">
+//                   <Plus size={16} className="inline mr-1" />
+//                   Add Joiner
+//                 </Button>
+//               </div>
+//             </div>
+//             <div
+//               className="mt-4 flex gap-2 overflow-x-auto border-b"
+//               style={{ borderColor: brand.border }}
+//             >
+//               {[
+//                 "joiners",
+//                 "checklist",
+//                 "equipment",
+//                 "documents",
+//                 "orientation",
+//                 "policies",
+//               ].map((k) => (
+//                 <button
+//                   key={k}
+//                   onClick={() => setTab(k)}
+//                   className={`px-3 pb-2 text-sm border-b-2 ${
+//                     tab === k
+//                       ? "font-semibold border-red-500 text-red-500"
+//                       : "border-transparent text-gray-500"
+//                   }`}
+//                 >
+//                   {k[0].toUpperCase() + k.slice(1)}
+//                 </button>
+//               ))}
+//             </div>
+//           </CardBody>
+//         </Card>
 
-        {tab === "joiners" && (
-          <Card>
-            <CardBody>
-              <div className="overflow-x-auto">
-                <table className="min-w-full text-sm">
-                  <thead>
-                    <tr className="text-left text-gray-500">
-                      <th className="py-2 pr-4">Employee</th>
-                      <th className="py-2 pr-4">DOJ</th>
-                      <th className="py-2 pr-4">Manager</th>
-                      <th className="py-2 pr-4">Status</th>
-                      <th className="py-2 pr-4">Progress</th>
-                      <th className="py-2 pr-4">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {joiners.map((j) => (
-                      <tr
-                        key={j.id}
-                        className="border-t"
-                        style={{ borderColor: brand.border }}
-                      >
-                        <td className="py-2 pr-4">
-                          <div className="font-medium">{j.name}</div>
-                          <div className="text-xs text-gray-400">{j.role}</div>
-                        </td>
-                        <td className="py-2 pr-4">{j.doj}</td>
-                        <td className="py-2 pr-4">{j.manager}</td>
-                        <td className="py-2 pr-4">
-                          <Badge tone="warn">{j.status}</Badge>
-                        </td>
-                        <td className="py-2 pr-4">
-                          <div className="w-40 h-2 rounded-full bg-gray-200">
-                            <div
-                              className="h-full"
-                              style={{
-                                width: `${j.progress}%`,
-                                background: brand.primary,
-                              }}
-                            />
-                          </div>
-                        </td>
-                        <td className="py-2 pr-4">
-                          <Button
-                            v="outline"
-                            onClick={() => setChecklistModalFor(j.id)}
-                          >
-                            View Checklist
-                          </Button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </CardBody>
-          </Card>
-        )}
-        {tab === "checklist" && (
-          <Card>
-            <CardBody>
-              <h3
-                className="font-semibold mb-3"
-                style={{ color: brand.primary }}
-              >
-                Standard Onboarding Checklist
-              </h3>
-              <ul className="grid md:grid-cols-2 gap-x-6 gap-y-3 text-sm">
-                {[
-                  { task: "Send offer & e-sign package", owner: "HR" },
-                  { task: "Create email & CRM accounts", owner: "IT" },
-                  { task: "Equipment handover (laptop, SIM)", owner: "Admin" },
-                  { task: "Day-1 orientation (agenda attached)", owner: "HR" },
-                  { task: "Compliance briefing (RERA, H&S)", owner: "HR" },
-                  {
-                    task: "Buddy assignment & 30-60-90 plan",
-                    owner: "Manager",
-                  },
-                  { task: "Add to workgroup chats", owner: "Manager" },
-                  { task: "Schedule introductory meetings", owner: "Manager" },
-                ].map((item, i) => (
-                  <li
-                    key={i}
-                    className="p-3 rounded-xl border flex items-center justify-between"
-                    style={{ borderColor: brand.border }}
-                  >
-                    <div>
-                      <div className="font-medium">{item.task}</div>
-                      <div className="text-xs text-gray-500">
-                        Owner: {item.owner}
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </CardBody>
-          </Card>
-        )}
-        {tab === "equipment" && (
-          <Card>
-            <CardBody>
-              <h3
-                className="font-semibold mb-3"
-                style={{ color: brand.primary }}
-              >
-                Equipment & Access Handover
-              </h3>
-              <div className="grid md:grid-cols-3 gap-4">
-                {joiners.map((j) => (
-                  <div
-                    key={j.id}
-                    className="p-4 rounded-xl border"
-                    style={{ borderColor: brand.border }}
-                  >
-                    <div className="font-medium mb-2">{j.name}</div>
-                    <div className="space-y-2 text-sm">
-                      <label className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          checked={j.checklist["Equipment Handover"]}
-                          readOnly
-                        />{" "}
-                        <Laptop size={14} className="inline mr-1" /> Laptop &
-                        SIM
-                      </label>
-                      <label className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          checked={j.checklist["Account Provisioning"]}
-                          readOnly
-                        />{" "}
-                        <User2 size={14} className="inline mr-1" /> CRM/Email
-                        Access
-                      </label>
-                      <label className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          checked={j.checklist["Access Card"]}
-                          readOnly
-                        />{" "}
-                        <ShieldCheck size={14} className="inline mr-1" /> Access
-                        Card
-                      </label>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardBody>
-          </Card>
-        )}
-        {tab === "documents" && (
-          <Card>
-            <CardBody>
-              <h3
-                className="font-semibold mb-3"
-                style={{ color: brand.primary }}
-              >
-                Required Documents Status
-              </h3>
-              <div className="grid md:grid-cols-3 gap-4">
-                {joiners.map((j) => (
-                  <div
-                    key={j.id}
-                    className="p-4 rounded-xl border"
-                    style={{ borderColor: brand.border }}
-                  >
-                    <div className="font-medium mb-2">{j.name}</div>
-                    <div className="space-y-2 text-sm">
-                      <label className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          checked={j.docs.passport}
-                          readOnly
-                        />{" "}
-                        Passport Copy
-                      </label>
-                      <label className="flex items-center gap-2">
-                        <input type="checkbox" checked={j.docs.visa} readOnly />{" "}
-                        Visa Copy
-                      </label>
-                      <label className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          checked={j.docs.contract}
-                          readOnly
-                        />{" "}
-                        Signed Contract
-                      </label>
-                      <label className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          checked={j.docs.emiratesId}
-                          readOnly
-                        />{" "}
-                        Emirates ID Copy
-                      </label>
-                    </div>
-                    <Button v="outline" c="text-xs py-1 px-2 mt-3">
-                      <Upload size={12} className="inline mr-1" /> Upload File
-                    </Button>
-                  </div>
-                ))}
-              </div>
-            </CardBody>
-          </Card>
-        )}
-        {tab === "orientation" && (
-          <Card>
-            <CardBody>
-              <h3
-                className="font-semibold mb-3"
-                style={{ color: brand.primary }}
-              >
-                Orientation Planner
-              </h3>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div
-                  className="p-4 rounded-xl border"
-                  style={{ borderColor: brand.border }}
-                >
-                  <div className="font-medium text-gray-800 mb-3">
-                    Schedule New Session
-                  </div>
-                  <div className="grid gap-3 text-sm">
-                    <Input placeholder="Title (e.g., Welcome, CRM Training)" />
-                    <div className="grid grid-cols-2 gap-2">
-                      <Input type="date" /> <Input type="time" />
-                    </div>
-                    <Select>
-                      <option>HR</option>
-                      <option>IT</option>
-                      <option>Manager</option>
-                    </Select>
-                    <Button>
-                      <CalendarDays size={14} className="inline mr-1" />
-                      Add to Calendar
-                    </Button>
-                  </div>
-                </div>
-                <div
-                  className="p-4 rounded-xl border"
-                  style={{ borderColor: brand.border }}
-                >
-                  <div className="font-medium text-gray-800 mb-3">
-                    Upcoming Sessions
-                  </div>
-                  <ul className="space-y-2 text-sm">
-                    <li
-                      className="p-2 rounded-lg border bg-gray-50"
-                      style={{ borderColor: brand.border }}
-                    >
-                      Welcome & Company Intro — 02 Sep, 09:30 (HR)
-                    </li>
-                    <li
-                      className="p-2 rounded-lg border bg-gray-50"
-                      style={{ borderColor: brand.border }}
-                    >
-                      CRM/Bitrix24 Basics — 02 Sep, 13:00 (IT)
-                    </li>
-                    <li
-                      className="p-2 rounded-lg border bg-gray-50"
-                      style={{ borderColor: brand.border }}
-                    >
-                      RERA & Trakheesi — 03 Sep, 10:00 (HR)
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </CardBody>
-          </Card>
-        )}
-        {tab === "policies" && (
-          <Card>
-            <CardBody>
-              <h3
-                className="font-semibold mb-3"
-                style={{ color: brand.primary }}
-              >
-                Policies & Acknowledgements
-              </h3>
-              <p className="text-sm text-gray-500 mb-4">
-                Track which new joiners have acknowledged key company policies.
-              </p>
-              <div className="grid md:grid-cols-3 gap-4">
-                {joiners.map((j) => (
-                  <div
-                    key={j.id}
-                    className="p-4 rounded-xl border"
-                    style={{ borderColor: brand.border }}
-                  >
-                    <div className="font-medium mb-2">{j.name}</div>
-                    <div className="space-y-2 text-sm">
-                      <label className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          checked={j.policies.conduct}
-                          readOnly
-                        />{" "}
-                        Code of Conduct
-                      </label>
-                      <label className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          checked={j.policies.privacy}
-                          readOnly
-                        />{" "}
-                        Data Privacy
-                      </label>
-                      <label className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
-                          checked={j.policies.safety}
-                          readOnly
-                        />{" "}
-                        Health & Safety
-                      </label>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardBody>
-          </Card>
-        )}
-      </div>
-      {checklistModalFor && (
-        <ChecklistModal
-          title="Onboarding Checklist"
-          employee={employeeForModal}
-          onClose={() => setChecklistModalFor(null)}
-          onUpdate={updateChecklist}
-        />
-      )}
-    </>
-  );
-}
+//         {tab === "joiners" && (
+//           <Card>
+//             <CardBody>
+//               <div className="overflow-x-auto">
+//                 <table className="min-w-full text-sm">
+//                   <thead>
+//                     <tr className="text-left text-gray-500">
+//                       <th className="py-2 pr-4">Employee</th>
+//                       <th className="py-2 pr-4">DOJ</th>
+//                       <th className="py-2 pr-4">Manager</th>
+//                       <th className="py-2 pr-4">Status</th>
+//                       <th className="py-2 pr-4">Progress</th>
+//                       <th className="py-2 pr-4">Actions</th>
+//                     </tr>
+//                   </thead>
+//                   <tbody>
+//                     {joiners.map((j) => (
+//                       <tr
+//                         key={j.id}
+//                         className="border-t"
+//                         style={{ borderColor: brand.border }}
+//                       >
+//                         <td className="py-2 pr-4">
+//                           <div className="font-medium">{j.name}</div>
+//                           <div className="text-xs text-gray-400">{j.role}</div>
+//                         </td>
+//                         <td className="py-2 pr-4">{j.doj}</td>
+//                         <td className="py-2 pr-4">{j.manager}</td>
+//                         <td className="py-2 pr-4">
+//                           <Badge tone="warn">{j.status}</Badge>
+//                         </td>
+//                         <td className="py-2 pr-4">
+//                           <div className="w-40 h-2 rounded-full bg-gray-200">
+//                             <div
+//                               className="h-full"
+//                               style={{
+//                                 width: `${j.progress}%`,
+//                                 background: brand.primary,
+//                               }}
+//                             />
+//                           </div>
+//                         </td>
+//                         <td className="py-2 pr-4">
+//                           <Button
+//                             v="outline"
+//                             onClick={() => setChecklistModalFor(j.id)}
+//                           >
+//                             View Checklist
+//                           </Button>
+//                         </td>
+//                       </tr>
+//                     ))}
+//                   </tbody>
+//                 </table>
+//               </div>
+//             </CardBody>
+//           </Card>
+//         )}
+//         {tab === "checklist" && (
+//           <Card>
+//             <CardBody>
+//               <h3
+//                 className="font-semibold mb-3"
+//                 style={{ color: brand.primary }}
+//               >
+//                 Standard Onboarding Checklist
+//               </h3>
+//               <ul className="grid md:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+//                 {[
+//                   { task: "Send offer & e-sign package", owner: "HR" },
+//                   { task: "Create email & CRM accounts", owner: "IT" },
+//                   { task: "Equipment handover (laptop, SIM)", owner: "Admin" },
+//                   { task: "Day-1 orientation (agenda attached)", owner: "HR" },
+//                   { task: "Compliance briefing (RERA, H&S)", owner: "HR" },
+//                   {
+//                     task: "Buddy assignment & 30-60-90 plan",
+//                     owner: "Manager",
+//                   },
+//                   { task: "Add to workgroup chats", owner: "Manager" },
+//                   { task: "Schedule introductory meetings", owner: "Manager" },
+//                 ].map((item, i) => (
+//                   <li
+//                     key={i}
+//                     className="p-3 rounded-xl border flex items-center justify-between"
+//                     style={{ borderColor: brand.border }}
+//                   >
+//                     <div>
+//                       <div className="font-medium">{item.task}</div>
+//                       <div className="text-xs text-gray-500">
+//                         Owner: {item.owner}
+//                       </div>
+//                     </div>
+//                   </li>
+//                 ))}
+//               </ul>
+//             </CardBody>
+//           </Card>
+//         )}
+//         {tab === "equipment" && (
+//           <Card>
+//             <CardBody>
+//               <h3
+//                 className="font-semibold mb-3"
+//                 style={{ color: brand.primary }}
+//               >
+//                 Equipment & Access Handover
+//               </h3>
+//               <div className="grid md:grid-cols-3 gap-4">
+//                 {joiners.map((j) => (
+//                   <div
+//                     key={j.id}
+//                     className="p-4 rounded-xl border"
+//                     style={{ borderColor: brand.border }}
+//                   >
+//                     <div className="font-medium mb-2">{j.name}</div>
+//                     <div className="space-y-2 text-sm">
+//                       <label className="flex items-center gap-2">
+//                         <input
+//                           type="checkbox"
+//                           checked={j.checklist["Equipment Handover"]}
+//                           readOnly
+//                         />{" "}
+//                         <Laptop size={14} className="inline mr-1" /> Laptop &
+//                         SIM
+//                       </label>
+//                       <label className="flex items-center gap-2">
+//                         <input
+//                           type="checkbox"
+//                           checked={j.checklist["Account Provisioning"]}
+//                           readOnly
+//                         />{" "}
+//                         <User2 size={14} className="inline mr-1" /> CRM/Email
+//                         Access
+//                       </label>
+//                       <label className="flex items-center gap-2">
+//                         <input
+//                           type="checkbox"
+//                           checked={j.checklist["Access Card"]}
+//                           readOnly
+//                         />{" "}
+//                         <ShieldCheck size={14} className="inline mr-1" /> Access
+//                         Card
+//                       </label>
+//                     </div>
+//                   </div>
+//                 ))}
+//               </div>
+//             </CardBody>
+//           </Card>
+//         )}
+//         {tab === "documents" && (
+//           <Card>
+//             <CardBody>
+//               <h3
+//                 className="font-semibold mb-3"
+//                 style={{ color: brand.primary }}
+//               >
+//                 Required Documents Status
+//               </h3>
+//               <div className="grid md:grid-cols-3 gap-4">
+//                 {joiners.map((j) => (
+//                   <div
+//                     key={j.id}
+//                     className="p-4 rounded-xl border"
+//                     style={{ borderColor: brand.border }}
+//                   >
+//                     <div className="font-medium mb-2">{j.name}</div>
+//                     <div className="space-y-2 text-sm">
+//                       <label className="flex items-center gap-2">
+//                         <input
+//                           type="checkbox"
+//                           checked={j.docs.passport}
+//                           readOnly
+//                         />{" "}
+//                         Passport Copy
+//                       </label>
+//                       <label className="flex items-center gap-2">
+//                         <input type="checkbox" checked={j.docs.visa} readOnly />{" "}
+//                         Visa Copy
+//                       </label>
+//                       <label className="flex items-center gap-2">
+//                         <input
+//                           type="checkbox"
+//                           checked={j.docs.contract}
+//                           readOnly
+//                         />{" "}
+//                         Signed Contract
+//                       </label>
+//                       <label className="flex items-center gap-2">
+//                         <input
+//                           type="checkbox"
+//                           checked={j.docs.emiratesId}
+//                           readOnly
+//                         />{" "}
+//                         Emirates ID Copy
+//                       </label>
+//                     </div>
+//                     <Button v="outline" c="text-xs py-1 px-2 mt-3">
+//                       <Upload size={12} className="inline mr-1" /> Upload File
+//                     </Button>
+//                   </div>
+//                 ))}
+//               </div>
+//             </CardBody>
+//           </Card>
+//         )}
+//         {tab === "orientation" && (
+//           <Card>
+//             <CardBody>
+//               <h3
+//                 className="font-semibold mb-3"
+//                 style={{ color: brand.primary }}
+//               >
+//                 Orientation Planner
+//               </h3>
+//               <div className="grid md:grid-cols-2 gap-6">
+//                 <div
+//                   className="p-4 rounded-xl border"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div className="font-medium text-gray-800 mb-3">
+//                     Schedule New Session
+//                   </div>
+//                   <div className="grid gap-3 text-sm">
+//                     <Input placeholder="Title (e.g., Welcome, CRM Training)" />
+//                     <div className="grid grid-cols-2 gap-2">
+//                       <Input type="date" /> <Input type="time" />
+//                     </div>
+//                     <Select>
+//                       <option>HR</option>
+//                       <option>IT</option>
+//                       <option>Manager</option>
+//                     </Select>
+//                     <Button>
+//                       <CalendarDays size={14} className="inline mr-1" />
+//                       Add to Calendar
+//                     </Button>
+//                   </div>
+//                 </div>
+//                 <div
+//                   className="p-4 rounded-xl border"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div className="font-medium text-gray-800 mb-3">
+//                     Upcoming Sessions
+//                   </div>
+//                   <ul className="space-y-2 text-sm">
+//                     <li
+//                       className="p-2 rounded-lg border bg-gray-50"
+//                       style={{ borderColor: brand.border }}
+//                     >
+//                       Welcome & Company Intro — 02 Sep, 09:30 (HR)
+//                     </li>
+//                     <li
+//                       className="p-2 rounded-lg border bg-gray-50"
+//                       style={{ borderColor: brand.border }}
+//                     >
+//                       CRM/Bitrix24 Basics — 02 Sep, 13:00 (IT)
+//                     </li>
+//                     <li
+//                       className="p-2 rounded-lg border bg-gray-50"
+//                       style={{ borderColor: brand.border }}
+//                     >
+//                       RERA & Trakheesi — 03 Sep, 10:00 (HR)
+//                     </li>
+//                   </ul>
+//                 </div>
+//               </div>
+//             </CardBody>
+//           </Card>
+//         )}
+//         {tab === "policies" && (
+//           <Card>
+//             <CardBody>
+//               <h3
+//                 className="font-semibold mb-3"
+//                 style={{ color: brand.primary }}
+//               >
+//                 Policies & Acknowledgements
+//               </h3>
+//               <p className="text-sm text-gray-500 mb-4">
+//                 Track which new joiners have acknowledged key company policies.
+//               </p>
+//               <div className="grid md:grid-cols-3 gap-4">
+//                 {joiners.map((j) => (
+//                   <div
+//                     key={j.id}
+//                     className="p-4 rounded-xl border"
+//                     style={{ borderColor: brand.border }}
+//                   >
+//                     <div className="font-medium mb-2">{j.name}</div>
+//                     <div className="space-y-2 text-sm">
+//                       <label className="flex items-center gap-2">
+//                         <input
+//                           type="checkbox"
+//                           checked={j.policies.conduct}
+//                           readOnly
+//                         />{" "}
+//                         Code of Conduct
+//                       </label>
+//                       <label className="flex items-center gap-2">
+//                         <input
+//                           type="checkbox"
+//                           checked={j.policies.privacy}
+//                           readOnly
+//                         />{" "}
+//                         Data Privacy
+//                       </label>
+//                       <label className="flex items-center gap-2">
+//                         <input
+//                           type="checkbox"
+//                           checked={j.policies.safety}
+//                           readOnly
+//                         />{" "}
+//                         Health & Safety
+//                       </label>
+//                     </div>
+//                   </div>
+//                 ))}
+//               </div>
+//             </CardBody>
+//           </Card>
+//         )}
+//       </div>
+//       {checklistModalFor && (
+//         <ChecklistModal
+//           title="Onboarding Checklist"
+//           employee={employeeForModal}
+//           onClose={() => setChecklistModalFor(null)}
+//           onUpdate={updateChecklist}
+//         />
+//       )}
+//     </>
+//   );
+// }
 
 function Directory({ role, people, onEdit }) {
   const [q, setQ] = useState("");
@@ -2483,373 +2492,1337 @@ function WishTemplateModal({ person, type, onClose }) {
   );
 }
 
-function AcademyPro({ onContentSelect }) {
-  const [subTab, setSubTab] = useState("courses");
-  const perf = [
-    { m: "Apr", score: 70 },
-    { m: "May", score: 78 },
-    { m: "Jun", score: 85 },
-    { m: "Jul", score: 82 },
-    { m: "Aug", score: 88 },
-  ];
-  const mix = [
-    { name: "Sales", value: 45 },
-    { name: "Compliance", value: 35 },
-    { name: "General", value: 20 },
-  ];
-  const CHART_COLORS_ACADEMY = [
-    brand.primary,
-    brand.accentRed,
-    brand.primaryDark,
-  ];
-  return (
-    <div className="space-y-6">
-      <Card>
-        <CardBody>
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            <SimpleHeader title="Academy" />
-            <div className="flex gap-2 overflow-x-auto">
-              {["courses", "videos", "path", "certs", "reports"].map((k) => (
-                <button
-                  key={k}
-                  onClick={() => setSubTab(k)}
-                  className={`px-3 py-2 rounded-xl text-sm border ${
-                    subTab === k ? "font-semibold" : ""
-                  }`}
-                  style={{
-                    borderColor: brand.border,
-                    backgroundColor:
-                      subTab === k ? brand.primaryLight : brand.surface,
-                    color: subTab === k ? brand.primary : brand.text,
-                  }}
-                >
-                  {k[0].toUpperCase() + k.slice(1)}
-                </button>
-              ))}
-            </div>
-          </div>
-        </CardBody>
-      </Card>
+// function AcademyPro({ onContentSelect }) {
+//   const [subTab, setSubTab] = useState("courses");
+//   const perf = [
+//     { m: "Apr", score: 70 },
+//     { m: "May", score: 78 },
+//     { m: "Jun", score: 85 },
+//     { m: "Jul", score: 82 },
+//     { m: "Aug", score: 88 },
+//   ];
+//   const mix = [
+//     { name: "Sales", value: 45 },
+//     { name: "Compliance", value: 35 },
+//     { name: "General", value: 20 },
+//   ];
+//   const CHART_COLORS_ACADEMY = [
+//     brand.primary,
+//     brand.accentRed,
+//     brand.primaryDark,
+//   ];
+//   return (
+//     <div className="space-y-6">
+//       <Card>
+//         <CardBody>
+//           <div className="flex items-center justify-between gap-3 flex-wrap">
+//             <SimpleHeader title="Academy" />
+//             <div className="flex gap-2 overflow-x-auto">
+//               {["courses", "videos", "path", "certs", "reports"].map((k) => (
+//                 <button
+//                   key={k}
+//                   onClick={() => setSubTab(k)}
+//                   className={`px-3 py-2 rounded-xl text-sm border ${
+//                     subTab === k ? "font-semibold" : ""
+//                   }`}
+//                   style={{
+//                     borderColor: brand.border,
+//                     backgroundColor:
+//                       subTab === k ? brand.primaryLight : brand.surface,
+//                     color: subTab === k ? brand.primary : brand.text,
+//                   }}
+//                 >
+//                   {k[0].toUpperCase() + k.slice(1)}
+//                 </button>
+//               ))}
+//             </div>
+//           </div>
+//         </CardBody>
+//       </Card>
 
-      {subTab === "courses" && (
-        <Card>
-          <CardBody>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {catalog.map((c) => (
-                <div
-                  key={c.id}
-                  className="rounded-xl border bg-white p-4 flex flex-col"
-                  style={{ borderColor: brand.border }}
-                >
-                  <img
-                    src={`${c.image}&fit=crop&w=400&h=200`}
-                    alt={c.title}
-                    className="h-28 w-full object-cover rounded-lg mb-3"
-                  />
-                  <div className="font-semibold">{c.title}</div>
-                  <div className="text-xs text-gray-500">
-                    {c.area} • {c.level} • {c.hours}h
-                  </div>
-                  <div className="text-xs text-gray-400 mt-1">
-                    Lessons: {c.lessons}
-                  </div>
-                  <div className="mt-auto pt-3 flex gap-2">
-                    <Button
-                      v="primary"
-                      onClick={() => onContentSelect({ type: "course", ...c })}
-                    >
-                      <BookOpen size={14} className="inline mr-1" />
-                      View
-                    </Button>
-                    <Button v="outline">
-                      <Plus size={14} className="inline mr-1" />
-                      Assign
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardBody>
-        </Card>
-      )}
-      {subTab === "videos" && (
-        <Card>
-          <CardBody>
-            <div className="grid md:grid-cols-3 gap-4">
-              {videos.map((v) => (
-                <div
-                  key={v.id}
-                  className="rounded-xl border p-4"
-                  style={{ borderColor: brand.border }}
-                >
-                  <div className="h-32 rounded-lg bg-gray-200 mb-3 flex items-center justify-center">
-                    <PlayCircle size={40} className="text-gray-400" />
-                  </div>
-                  <div className="font-medium">{v.title}</div>
-                  <div className="text-xs text-gray-500 mb-2">
-                    {v.duration} • {v.area}
-                  </div>
-                  <Button
-                    v="primary"
-                    onClick={() => onContentSelect({ type: "video", ...v })}
-                  >
-                    <Video size={14} className="inline mr-1" />
-                    Play
-                  </Button>
-                </div>
-              ))}
-            </div>
-          </CardBody>
-        </Card>
-      )}
-      {subTab === "path" && (
-        <Card>
-          <CardBody>
-            <h3 className="font-semibold mb-3">My Learning Path</h3>
-            <ul className="grid md:grid-cols-2 gap-3 text-sm">
-              {catalog.slice(0, 4).map((c) => (
-                <li
-                  key={c.id}
-                  className="p-3 rounded-xl border flex items-center justify-between"
-                  style={{ borderColor: brand.border }}
-                >
-                  <div>
-                    <div className="font-medium">{c.title}</div>
-                    <div className="text-xs text-gray-500">
-                      {c.area} • {c.level}
-                    </div>
-                  </div>
-                  <div className="w-32 h-2 rounded-full bg-gray-200">
-                    <div
-                      className="h-full"
-                      style={{
-                        width: `${50 + Math.floor(Math.random() * 40)}%`,
-                        background: brand.primary,
-                      }}
-                    />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </CardBody>
-        </Card>
-      )}
-      {subTab === "certs" && (
-        <Card>
-          <CardBody>
-            <h3 className="font-semibold mb-3">My Certificates</h3>
-            <div className="grid md:grid-cols-3 gap-4">
-              {certs.map((c) => (
-                <div
-                  key={c.id}
-                  className="p-4 border rounded-xl"
-                  style={{ borderColor: brand.border }}
-                >
-                  <div className="font-medium">{c.title}</div>
-                  <div className="text-xs text-gray-500">
-                    Issued: {c.issueDate} | Expires: {c.expiry}
-                  </div>
-                  <div className="mt-2 flex gap-2">
-                    <Button v="outline">
-                      <Download size={14} className="inline mr-1" />
-                      PDF
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardBody>
-        </Card>
-      )}
-      {subTab === "reports" && (
-        <Card>
-          <CardBody>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="h-64">
-                <div className="text-sm font-medium mb-2">
-                  Completion by Department
-                </div>
-                <ResponsiveContainer>
-                  <BarChart
-                    data={[
-                      { name: "Sales", v: 78 },
-                      { name: "Leasing", v: 65 },
-                      { name: "Admin", v: 88 },
-                      { name: "IT", v: 92 },
-                    ]}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="name" />
-                    <YAxis />
-                    <Tooltip />
-                    <Bar
-                      dataKey="v"
-                      fill={brand.primary}
-                      radius={[8, 8, 0, 0]}
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-              <div className="h-64">
-                <div className="text-sm font-medium mb-2">
-                  Compliance Training Due (30 days)
-                </div>
-                <ResponsiveContainer>
-                  <LineChart
-                    data={[
-                      { d: "Week 1", due: 12 },
-                      { d: "Week 2", due: 9 },
-                      { d: "Week 3", due: 7 },
-                      { d: "Week 4", due: 4 },
-                    ]}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="d" />
-                    <YAxis />
-                    <Tooltip />
-                    <Line
-                      type="monotone"
-                      dataKey="due"
-                      stroke={brand.accentRed}
-                      strokeWidth={3}
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-          </CardBody>
-        </Card>
-      )}
-    </div>
-  );
-}
+//       {subTab === "courses" && (
+//         <Card>
+//           <CardBody>
+//             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+//               {catalog.map((c) => (
+//                 <div
+//                   key={c.id}
+//                   className="rounded-xl border bg-white p-4 flex flex-col"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <img
+//                     src={`${c.image}&fit=crop&w=400&h=200`}
+//                     alt={c.title}
+//                     className="h-28 w-full object-cover rounded-lg mb-3"
+//                   />
+//                   <div className="font-semibold">{c.title}</div>
+//                   <div className="text-xs text-gray-500">
+//                     {c.area} • {c.level} • {c.hours}h
+//                   </div>
+//                   <div className="text-xs text-gray-400 mt-1">
+//                     Lessons: {c.lessons}
+//                   </div>
+//                   <div className="mt-auto pt-3 flex gap-2">
+//                     <Button
+//                       v="primary"
+//                       onClick={() => onContentSelect({ type: "course", ...c })}
+//                     >
+//                       <BookOpen size={14} className="inline mr-1" />
+//                       View
+//                     </Button>
+//                     <Button v="outline">
+//                       <Plus size={14} className="inline mr-1" />
+//                       Assign
+//                     </Button>
+//                   </div>
+//                 </div>
+//               ))}
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "videos" && (
+//         <Card>
+//           <CardBody>
+//             <div className="grid md:grid-cols-3 gap-4">
+//               {videos.map((v) => (
+//                 <div
+//                   key={v.id}
+//                   className="rounded-xl border p-4"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div className="h-32 rounded-lg bg-gray-200 mb-3 flex items-center justify-center">
+//                     <PlayCircle size={40} className="text-gray-400" />
+//                   </div>
+//                   <div className="font-medium">{v.title}</div>
+//                   <div className="text-xs text-gray-500 mb-2">
+//                     {v.duration} • {v.area}
+//                   </div>
+//                   <Button
+//                     v="primary"
+//                     onClick={() => onContentSelect({ type: "video", ...v })}
+//                   >
+//                     <Video size={14} className="inline mr-1" />
+//                     Play
+//                   </Button>
+//                 </div>
+//               ))}
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "path" && (
+//         <Card>
+//           <CardBody>
+//             <h3 className="font-semibold mb-3">My Learning Path</h3>
+//             <ul className="grid md:grid-cols-2 gap-3 text-sm">
+//               {catalog.slice(0, 4).map((c) => (
+//                 <li
+//                   key={c.id}
+//                   className="p-3 rounded-xl border flex items-center justify-between"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div>
+//                     <div className="font-medium">{c.title}</div>
+//                     <div className="text-xs text-gray-500">
+//                       {c.area} • {c.level}
+//                     </div>
+//                   </div>
+//                   <div className="w-32 h-2 rounded-full bg-gray-200">
+//                     <div
+//                       className="h-full"
+//                       style={{
+//                         width: `${50 + Math.floor(Math.random() * 40)}%`,
+//                         background: brand.primary,
+//                       }}
+//                     />
+//                   </div>
+//                 </li>
+//               ))}
+//             </ul>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "certs" && (
+//         <Card>
+//           <CardBody>
+//             <h3 className="font-semibold mb-3">My Certificates</h3>
+//             <div className="grid md:grid-cols-3 gap-4">
+//               {certs.map((c) => (
+//                 <div
+//                   key={c.id}
+//                   className="p-4 border rounded-xl"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div className="font-medium">{c.title}</div>
+//                   <div className="text-xs text-gray-500">
+//                     Issued: {c.issueDate} | Expires: {c.expiry}
+//                   </div>
+//                   <div className="mt-2 flex gap-2">
+//                     <Button v="outline">
+//                       <Download size={14} className="inline mr-1" />
+//                       PDF
+//                     </Button>
+//                   </div>
+//                 </div>
+//               ))}
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "reports" && (
+//         <Card>
+//           <CardBody>
+//             <div className="grid md:grid-cols-2 gap-6">
+//               <div className="h-64">
+//                 <div className="text-sm font-medium mb-2">
+//                   Completion by Department
+//                 </div>
+//                 <ResponsiveContainer>
+//                   <BarChart
+//                     data={[
+//                       { name: "Sales", v: 78 },
+//                       { name: "Leasing", v: 65 },
+//                       { name: "Admin", v: 88 },
+//                       { name: "IT", v: 92 },
+//                     ]}
+//                   >
+//                     <CartesianGrid strokeDasharray="3 3" />
+//                     <XAxis dataKey="name" />
+//                     <YAxis />
+//                     <Tooltip />
+//                     <Bar
+//                       dataKey="v"
+//                       fill={brand.primary}
+//                       radius={[8, 8, 0, 0]}
+//                     />
+//                   </BarChart>
+//                 </ResponsiveContainer>
+//               </div>
+//               <div className="h-64">
+//                 <div className="text-sm font-medium mb-2">
+//                   Compliance Training Due (30 days)
+//                 </div>
+//                 <ResponsiveContainer>
+//                   <LineChart
+//                     data={[
+//                       { d: "Week 1", due: 12 },
+//                       { d: "Week 2", due: 9 },
+//                       { d: "Week 3", due: 7 },
+//                       { d: "Week 4", due: 4 },
+//                     ]}
+//                   >
+//                     <CartesianGrid strokeDasharray="3 3" />
+//                     <XAxis dataKey="d" />
+//                     <YAxis />
+//                     <Tooltip />
+//                     <Line
+//                       type="monotone"
+//                       dataKey="due"
+//                       stroke={brand.accentRed}
+//                       strokeWidth={3}
+//                     />
+//                   </LineChart>
+//                 </ResponsiveContainer>
+//               </div>
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//     </div>
+//   );
+// }
 
-function DocsCenter({ onContentSelect }) {
-  const [tab, setTab] = useState("policies");
-  const docData = {
-    policies: [
-      {
-        id: "DOC-P1",
-        title: "Code of Conduct",
-        content:
-          "This document outlines the expected standards of behavior for all Springfield Properties employees...",
-      },
-      {
-        id: "DOC-P2",
-        title: "Commission Payout Policy",
-        content:
-          "Commissions are calculated based on the signed Form F and are paid out on the 15th of the following month...",
-      },
-      {
-        id: "DOC-P3",
-        title: "RERA Compliance Guidelines",
-        content:
-          "All agents must adhere strictly to RERA advertising guidelines, including the use of BRN numbers in all marketing materials...",
-      },
-      {
-        id: "DOC-P4",
-        title: "Leave Policy",
-        content:
-          "Annual leave must be requested at least 30 days in advance through the HR portal...",
-      },
-    ],
-    templates: [
-      {
-        id: "DOC-T1",
-        title: "MOU (Form F)",
-        content:
-          "This is a template for the RERA-compliant Memorandum of Understanding (Form F) to be used for all property sales transactions...",
-      },
-      {
-        id: "DOC-T2",
-        title: "Tenancy Contract (Ejari)",
-        content:
-          "Standard bilingual tenancy contract template for Ejari registration in Dubai...",
-      },
-      {
-        id: "DOC-T3",
-        title: "Offer Letter",
-        content: "Official company offer letter template for new hires...",
-      },
-    ],
-    certs: [
-      {
-        id: "DOC-C1",
-        title: "Company Trade License",
-        content:
-          "A copy of the Springfield Properties trade license issued by the Dubai Department of Economic Development...",
-      },
-      {
-        id: "DOC-C2",
-        title: "RERA Brokerage Registration",
-        content:
-          "Official RERA registration certificate for Springfield Properties...",
-      },
-    ],
-  };
+// function HRAcademy({ onContentSelect }) {
+//   const [subTab, setSubTab] = useState("courses");
+//   const [selectedCourse, setSelectedCourse] = useState(null);
 
-  return (
-    <div className="space-y-6">
-      <Card>
-        <CardBody>
-          <div className="flex items-center justify-between">
-            <SimpleHeader title="Documents Center" />
-            <div className="flex gap-2">
-              <Button v="outline">
-                <Upload size={14} className="inline mr-1" />
-                Upload
-              </Button>
-            </div>
-          </div>
-          <div
-            className="mt-4 flex gap-2 overflow-x-auto border-b"
-            style={{ borderColor: brand.border }}
-          >
-            {["policies", "templates", "certs"].map((k) => (
-              <button
-                key={k}
-                onClick={() => setTab(k)}
-                className={`px-3 pb-2 text-sm border-b-2 ${
-                  tab === k
-                    ? "font-semibold border-red-500 text-red-500"
-                    : "border-transparent text-gray-500"
-                }`}
-              >
-                {k[0].toUpperCase() + k.slice(1)}
-              </button>
-            ))}
-          </div>
-        </CardBody>
-      </Card>
-      <Card>
-        <CardBody>
-          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {docData[tab].map((doc, i) => (
-              <li
-                key={i}
-                className="p-3 rounded-xl border flex items-center justify-between"
-                style={{ borderColor: brand.border }}
-              >
-                <span className="font-medium text-sm">{doc.title}</span>
-                <div className="flex gap-2">
-                  <Button
-                    v="outline"
-                    c="py-1 px-2 text-xs"
-                    onClick={() =>
-                      onContentSelect({ type: "document", ...doc })
-                    }
-                  >
-                    View
-                  </Button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </CardBody>
-      </Card>
-    </div>
-  );
-}
+//   if (selectedCourse) {
+//     return (
+//       <CourseDetailView 
+//         course={selectedCourse} 
+//         // "Back" button par click karne par state ko wapis 'null' kar do
+//         onBack={() => setSelectedCourse(null)} 
+//       />
+//     );
+//   }
+  
+//   // Is code mein koi badlav nahi hai, yeh jaisa tha waisa hi hai 
+//   return (
+//     <div className="space-y-6">
+//       <Card>
+//         <CardBody>
+//           <div className="flex items-center justify-between gap-3 flex-wrap">
+//             {/* <SimpleHeader title="Academy" /> */}
+//             <div className="flex gap-2 overflow-x-auto">
+//               {["courses"].map((k) => (
+//                 <button
+//                   key={k}
+//                   onClick={() => setSubTab(k)}
+//                   className={`px-3 py-2 rounded-xl text-sm border ${
+//                     subTab === k ? "font-semibold" : ""
+//                   }`}
+//                   style={{
+//                     borderColor: brand.border,
+//                     backgroundColor:
+//                       subTab === k ? brand.primaryLight : brand.surface,
+//                     color: subTab === k ? brand.primary : brand.text,
+//                   }}
+//                 >
+//                   {k[0].toUpperCase() + k.slice(1)}
+//                 </button>
+//               ))}
+//             </div>
+//           </div>
+//         </CardBody>
+//       </Card>
+
+//      {subTab === "courses" && (
+//   <Card>
+//     <CardBody className="!p-0"> {/* <-- padding remove */}
+//       <div className="-mx-0">   {/* <-- negative margin remove karega */}
+//         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-0 gap-x-0">
+//           {catalog.map((c) => (
+//             <div
+//               key={c.id}
+//               className="rounded-xl border bg-white p-4 flex flex-col"
+//               style={{ borderColor: brand.border }}
+//             >
+//               <img
+//                 src={`${c.image}&fit=crop&w=400&h=200`}
+//                 alt={c.title}
+//                 className="h-28 w-full object-cover rounded-lg mb-3"
+//               />
+//               <div className="font-semibold">{c.title}</div>
+//               <div className="text-xs text-gray-500">
+//                 {c.area} • {c.level} • {c.hours}h
+//               </div>
+//               <div className="text-xs text-gray-400 mt-1">
+//                 Lessons: {c.lessons}
+//               </div>
+//               <div className="mt-auto pt-3 flex gap-2">
+//                 <Button
+//                   v="primary"
+//                   onClick={() => setSelectedCourse(c)}
+//                 >
+//                   <BookOpen size={14} className="inline mr-1" />
+//                   View
+//                 </Button>
+//                 <Button v="outline">
+//                   <Plus size={14} className="inline mr-1" />
+//                   Assign
+//                 </Button>
+//               </div>
+//             </div>
+//           ))}
+//         </div>
+//       </div>
+//     </CardBody>
+//   </Card>
+// )}
+
+        
+//       {subTab === "videos" && (
+//         <Card>
+//           <CardBody>
+//             <div className="grid md:grid-cols-3 gap-4">
+//               {videos.map((v) => (
+//                 <div
+//                   key={v.id}
+//                   className="rounded-xl border p-4"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div className="h-32 rounded-lg bg-gray-200 mb-3 flex items-center justify-center">
+//                     <PlayCircle size={40} className="text-gray-400" />
+//                   </div>
+//                   <div className="font-medium">{v.title}</div>
+//                   <div className="text-xs text-gray-500 mb-2">  
+//                     {v.duration} • {v.area}
+//                   </div>
+//                   <Button
+//                     v="primary"
+//                     onClick={() => onContentSelect({ type: "video", ...v })}
+//                   >
+//                     <Video size={14} className="inline mr-1" />
+//                     Play
+//                   </Button>
+//                 </div>
+//               ))}
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "path" && (
+//         <Card>
+//           <CardBody>
+//             <h3 className="font-semibold mb-3">My Learning Path</h3>
+//             <ul className="grid md:grid-cols-2 gap-3 text-sm">
+//               {catalog.slice(0, 4).map((c) => (
+//                 <li
+//                   key={c.id}
+//                   className="p-3 rounded-xl border flex items-center justify-between"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div>
+//                     <div className="font-medium">{c.title}</div>
+//                     <div className="text-xs text-gray-500">
+//                       {c.area} • {c.level}
+//                     </div>
+//                   </div>
+//                   <div className="w-32 h-2 rounded-full bg-gray-200">
+//                     <div
+//                       className="h-full"
+//                       style={{
+//                         width: `${50 + Math.floor(Math.random() * 40)}%`,
+//                         background: brand.primary,
+//                       }}
+//                     />
+//                   </div>
+//                 </li>
+//               ))}
+//             </ul>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "certs" && (
+//         <Card>
+//           <CardBody>
+//             <h3 className="font-semibold mb-3">My Certificates</h3>
+//             <div className="grid md:grid-cols-3 gap-4">
+//               {certs.map((c) => (
+//                 <div
+//                   key={c.id}
+//                   className="p-4 border rounded-xl"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div className="font-medium">{c.title}</div>
+//                   <div className="text-xs text-gray-500">
+//                     Issued: {c.issueDate} | Expires: {c.expiry}
+//                   </div>
+//                   <div className="mt-2 flex gap-2">
+//                     <Button v="outline">
+//                       <Download size={14} className="inline mr-1" />
+//                       PDF
+//                     </Button>
+//                   </div>
+//                 </div>
+//               ))}
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "reports" && (
+//         <Card>
+//           <CardBody>
+//             <div className="grid md:grid-cols-2 gap-6">
+//               <div className="h-64">
+//                 <div className="text-sm font-medium mb-2">
+//                   Completion by Department
+//                 </div>
+//                 <ResponsiveContainer>
+//                   <BarChart
+//                     data={[
+//                       { name: "Sales", v: 78 },
+//                       { name: "Leasing", v: 65 },
+//                       { name: "Admin", v: 88 },
+//                       { name: "IT", v: 92 },
+//                     ]}
+//                   >
+//                     <CartesianGrid strokeDasharray="3 3" />
+//                     <XAxis dataKey="name" />
+//                     <YAxis />
+//                     <Tooltip />
+//                     <Bar
+//                       dataKey="v"
+//                       fill={brand.primary}
+//                       radius={[8, 8, 0, 0]}
+//                     />
+//                   </BarChart>
+//                 </ResponsiveContainer>
+//               </div>
+//               <div className="h-64">
+//                 <div className="text-sm font-medium mb-2">
+//                   Compliance Training Due (30 days)
+//                 </div>
+//                 <ResponsiveContainer>
+//                   <LineChart
+//                     data={[
+//                       { d: "Week 1", due: 12 },
+//                       { d: "Week 2", due: 9 },
+//                       { d: "Week 3", due: 7 },
+//                       { d: "Week 4", due: 4 },
+//                     ]}
+//                   >
+//                     <CartesianGrid strokeDasharray="3 3" />
+//                     <XAxis dataKey="d" />
+//                     <YAxis />
+//                     <Tooltip />
+//                     <Line
+//                       type="monotone"
+//                       dataKey="due"
+//                       stroke={brand.accentRed}
+//                       strokeWidth={3}
+//                     />
+//                   </LineChart>
+//                 </ResponsiveContainer>
+//               </div>
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//     </div>
+//   );
+// }
+
+// function HRAcademy({ onContentSelect }) {
+//   const [subTab, setSubTab] = useState("courses");
+//   const [selectedCourse, setSelectedCourse] = useState(null);
+
+//   if (selectedCourse) {
+//     return (
+//       <CourseDetailView 
+//         course={selectedCourse} 
+//         // "Back" button par click karne par state ko wapis 'null' kar do
+//         onBack={() => setSelectedCourse(null)} 
+//       />
+//     );
+//   }
+  
+//   // Is code mein koi badlav nahi hai, yeh jaisa tha waisa hi hai 
+//   return (
+//     <div className="space-y-6">
+//       <Card>
+//         <CardBody>
+//           <div className="flex items-center justify-between gap-3 flex-wrap">
+//             {/* <SimpleHeader title="Academy" /> */}
+//             <div className="flex gap-2 overflow-x-auto">
+//               {["courses"].map((k) => (
+//                 <button
+//                   key={k}
+//                   onClick={() => setSubTab(k)}  
+//                   className={`px-3 py-2 rounded-xl text-sm border ${
+//                     subTab === k ? "font-semibold" : ""
+//                   }`}
+//                   style={{
+//                     borderColor: brand.border,
+//                     backgroundColor:
+//                       subTab === k ? brand.primaryLight : brand.surface,
+//                     color: subTab === k ? brand.primary : brand.text,
+//                   }}
+//                 >
+//                   {k[0].toUpperCase() + k.slice(1)}
+//                 </button>
+//               ))}
+//             </div>
+//           </div>
+//         </CardBody>
+//       </Card>
+
+//      {subTab === "courses" && (
+//   <Card>
+//     <CardBody className="!p-0"> {/* <-- padding remove */}
+//       <div className="-mx-0">   {/* <-- negative margin remove karega */}
+//         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-0 gap-x-0">
+//           {catalog.map((c) => (
+//             <div
+//               key={c.id}
+//               className="rounded-xl border bg-white p-4 flex flex-col"
+//               style={{ borderColor: brand.border }}
+//             >
+//               <img
+//                 src={`${c.image}&fit=crop&w=400&h=200`}
+//                 alt={c.title}
+//                 className="h-28 w-full object-cover rounded-lg mb-3"
+//               />
+//               <div className="font-semibold">{c.title}</div>
+//               <div className="text-xs text-gray-500">
+//                 {c.area} • {c.level} • {c.hours}h
+//               </div>
+//               <div className="text-xs text-gray-400 mt-1">
+//                 Lessons: {c.lessons}
+//               </div>
+//               <div className="mt-auto pt-3 flex gap-2">
+//                 <Button
+//                   v="primary"
+//                   onClick={() => setSelectedCourse(c)}
+//                 >
+//                   <BookOpen size={14} className="inline mr-1" />
+//                   View
+//                 </Button>
+//                 <Button v="outline">
+//                   <Plus size={14} className="inline mr-1" />
+//                   Assign
+//                 </Button>
+//               </div>
+//             </div>
+//           ))}
+//         </div>
+//       </div>
+//     </CardBody>
+//   </Card>
+// )}
+
+        
+//       {subTab === "videos" && (
+//         <Card>
+//           <CardBody>
+//             <div className="grid md:grid-cols-3 gap-4">
+//               {videos.map((v) => (
+//                 <div
+//                   key={v.id}
+//                   className="rounded-xl border p-4"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div className="h-32 rounded-lg bg-gray-200 mb-3 flex items-center justify-center">
+//                     <PlayCircle size={40} className="text-gray-400" />
+//                   </div>
+//                   <div className="font-medium">{v.title}</div>
+//                   <div className="text-xs text-gray-500 mb-2">  
+//                     {v.duration} • {v.area}
+//                   </div>
+//                   <Button
+//                     v="primary"
+//                     onClick={() => onContentSelect({ type: "video", ...v })}
+//                   >
+//                     <Video size={14} className="inline mr-1" />
+//                     Play
+//                   </Button>
+//                 </div>
+//               ))}
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "path" && (
+//         <Card>
+//           <CardBody>
+//             <h3 className="font-semibold mb-3">My Learning Path</h3>
+//             <ul className="grid md:grid-cols-2 gap-3 text-sm">
+//               {catalog.slice(0, 4).map((c) => (
+//                 <li
+//                   key={c.id}
+//                   className="p-3 rounded-xl border flex items-center justify-between"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div>
+//                     <div className="font-medium">{c.title}</div>
+//                     <div className="text-xs text-gray-500">
+//                       {c.area} • {c.level}
+//                     </div>
+//                   </div>
+//                   <div className="w-32 h-2 rounded-full bg-gray-200">
+//                     <div
+//                       className="h-full"
+//                       style={{
+//                         width: `${50 + Math.floor(Math.random() * 40)}%`,
+//                         background: brand.primary,
+//                       }}
+//                     />
+//                   </div>
+//                 </li>
+//               ))}
+//             </ul>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "certs" && (
+//         <Card>
+//           <CardBody>
+//             <h3 className="font-semibold mb-3">My Certificates</h3>
+//             <div className="grid md:grid-cols-3 gap-4">
+//               {certs.map((c) => (
+//                 <div
+//                   key={c.id}
+//                   className="p-4 border rounded-xl"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div className="font-medium">{c.title}</div>
+//                   <div className="text-xs text-gray-500">
+//                     Issued: {c.issueDate} | Expires: {c.expiry}
+//                   </div>
+//                   <div className="mt-2 flex gap-2">
+//                     <Button v="outline">
+//                       <Download size={14} className="inline mr-1" />
+//                       PDF
+//                     </Button>
+//                   </div>
+//                 </div>
+//               ))}
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "reports" && (
+//         <Card>
+//           <CardBody>
+//             <div className="grid md:grid-cols-2 gap-6">
+//               <div className="h-64">
+//                 <div className="text-sm font-medium mb-2">
+//                   Completion by Department
+//                 </div>
+//                 <ResponsiveContainer>
+//                   <BarChart
+//                     data={[
+//                       { name: "Sales", v: 78 },
+//                       { name: "Leasing", v: 65 },
+//                       { name: "Admin", v: 88 },
+//                       { name: "IT", v: 92 },
+//                     ]}
+//                   >
+//                     <CartesianGrid strokeDasharray="3 3" />
+//                     <XAxis dataKey="name" />
+//                     <YAxis />
+//                     <Tooltip />
+//                     <Bar
+//                       dataKey="v"
+//                       fill={brand.primary}
+//                       radius={[8, 8, 0, 0]}
+//                     />
+//                   </BarChart>
+//                 </ResponsiveContainer>
+//               </div>
+//               <div className="h-64">
+//                 <div className="text-sm font-medium mb-2">
+//                   Compliance Training Due (30 days)
+//                 </div>
+//                 <ResponsiveContainer>
+//                   <LineChart
+//                     data={[
+//                       { d: "Week 1", due: 12 },
+//                       { d: "Week 2", due: 9 },
+//                       { d: "Week 3", due: 7 },
+//                       { d: "Week 4", due: 4 },
+//                     ]}
+//                   >
+//                     <CartesianGrid strokeDasharray="3 3" />
+//                     <XAxis dataKey="d" />
+//                     <YAxis />
+//                     <Tooltip />
+//                     <Line
+//                       type="monotone"
+//                       dataKey="due"
+//                       stroke={brand.accentRed}
+//                       strokeWidth={3}
+//                     />
+//                   </LineChart>
+//                 </ResponsiveContainer>
+//               </div>
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//     </div>
+//   );
+// }
+
+// function HRAcademy({ onContentSelect }) {
+//   const [subTab, setSubTab] = useState("courses");
+//   const [selectedCourse, setSelectedCourse] = useState(null);
+
+//   if (selectedCourse) {
+//     return (
+//       <CourseDetailView 
+//         course={selectedCourse} 
+//         // "Back" button par click karne par state ko wapis 'null' kar do
+//         onBack={() => setSelectedCourse(null)} 
+//       />
+//     );
+//   }
+  
+//   // Is code mein koi badlav nahi hai, yeh jaisa tha waisa hi hai 
+//   return (
+//     <div className="space-y-6">
+//       <Card>
+//         <CardBody>
+//           <div className="flex items-center justify-between gap-3 flex-wrap">
+//             {/* <SimpleHeader title="Academy" /> */}
+//             <div className="flex gap-2 overflow-x-auto">
+//               {["courses"].map((k) => (
+//                 <button
+//                   key={k}
+//                   onClick={() => setSubTab(k)}  
+//                   className={`px-3 py-2 rounded-xl text-sm border ${
+//                     subTab === k ? "font-semibold" : ""
+//                   }`}
+//                   style={{
+//                     borderColor: brand.border,
+//                     backgroundColor:
+//                       subTab === k ? brand.primaryLight : brand.surface,
+//                     color: subTab === k ? brand.primary : brand.text,
+//                   }}
+//                 >
+//                   {k[0].toUpperCase() + k.slice(1)}
+//                 </button>
+//               ))}
+//             </div>
+//           </div>
+//         </CardBody>
+//       </Card>
+
+//      {subTab === "courses" && (
+//   <Card>
+//     <CardBody className="!p-0"> {/* <-- padding remove */}
+//       <div className="-mx-0">   {/* <-- negative margin remove karega */}
+//         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-0 gap-x-0">
+//           {catalog.map((c) => (
+//             <div
+//               key={c.id}
+//               className="rounded-xl border bg-white p-4 flex flex-col"
+//               style={{ borderColor: brand.border }}
+//             >
+//               <img
+//                 src={`${c.image}&fit=crop&w=400&h=200`}
+//                 alt={c.title}
+//                 className="h-28 w-full object-cover rounded-lg mb-3"
+//               />
+//               <div className="font-semibold">{c.title}</div>
+//               <div className="text-xs text-gray-500">
+//                 {c.area} • {c.level} • {c.hours}h
+//               </div>
+//               <div className="text-xs text-gray-400 mt-1">
+//                 Lessons: {c.lessons}
+//               </div>
+//               <div className="mt-auto pt-3 flex gap-2">
+//                 <Button
+//                   v="primary"
+//                   onClick={() => setSelectedCourse(c)}
+//                 >
+//                   <BookOpen size={14} className="inline mr-1" />
+//                   View
+//                 </Button>
+//                 <Button v="outline">
+//                   <Plus size={14} className="inline mr-1" />
+//                   Assign
+//                 </Button>
+//               </div>
+//             </div>
+//           ))}
+//         </div>
+//       </div>
+//     </CardBody>
+//   </Card>
+// )}
+
+        
+//       {subTab === "videos" && (
+//         <Card>
+//           <CardBody>
+//             <div className="grid md:grid-cols-3 gap-4">
+//               {videos.map((v) => (
+//                 <div
+//                   key={v.id}
+//                   className="rounded-xl border p-4"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div className="h-32 rounded-lg bg-gray-200 mb-3 flex items-center justify-center">
+//                     <PlayCircle size={40} className="text-gray-400" />
+//                   </div>
+//                   <div className="font-medium">{v.title}</div>
+//                   <div className="text-xs text-gray-500 mb-2">  
+//                     {v.duration} • {v.area}
+//                   </div>
+//                   <Button
+//                     v="primary"
+//                     onClick={() => onContentSelect({ type: "video", ...v })}
+//                   >
+//                     <Video size={14} className="inline mr-1" />
+//                     Play
+//                   </Button>
+//                 </div>
+//               ))}
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "path" && (
+//         <Card>
+//           <CardBody>
+//             <h3 className="font-semibold mb-3">My Learning Path</h3>
+//             <ul className="grid md:grid-cols-2 gap-3 text-sm">
+//               {catalog.slice(0, 4).map((c) => (
+//                 <li
+//                   key={c.id}
+//                   className="p-3 rounded-xl border flex items-center justify-between"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div>
+//                     <div className="font-medium">{c.title}</div>
+//                     <div className="text-xs text-gray-500">
+//                       {c.area} • {c.level}
+//                     </div>
+//                   </div>
+//                   <div className="w-32 h-2 rounded-full bg-gray-200">
+//                     <div
+//                       className="h-full"
+//                       style={{
+//                         width: `${50 + Math.floor(Math.random() * 40)}%`,
+//                         background: brand.primary,
+//                       }}
+//                     />
+//                   </div>
+//                 </li>
+//               ))}
+//             </ul>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "certs" && (
+//         <Card>
+//           <CardBody>
+//             <h3 className="font-semibold mb-3">My Certificates</h3>
+//             <div className="grid md:grid-cols-3 gap-4">
+//               {certs.map((c) => (
+//                 <div
+//                   key={c.id}
+//                   className="p-4 border rounded-xl"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div className="font-medium">{c.title}</div>
+//                   <div className="text-xs text-gray-500">
+//                     Issued: {c.issueDate} | Expires: {c.expiry}
+//                   </div>
+//                   <div className="mt-2 flex gap-2">
+//                     <Button v="outline">
+//                       <Download size={14} className="inline mr-1" />
+//                       PDF
+//                     </Button>
+//                   </div>
+//                 </div>
+//               ))}
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "reports" && (
+//         <Card>
+//           <CardBody>
+//             <div className="grid md:grid-cols-2 gap-6">
+//               <div className="h-64">
+//                 <div className="text-sm font-medium mb-2">
+//                   Completion by Department
+//                 </div>
+//                 <ResponsiveContainer>
+//                   <BarChart
+//                     data={[
+//                       { name: "Sales", v: 78 },
+//                       { name: "Leasing", v: 65 },
+//                       { name: "Admin", v: 88 },
+//                       { name: "IT", v: 92 },
+//                     ]}
+//                   >
+//                     <CartesianGrid strokeDasharray="3 3" />
+//                     <XAxis dataKey="name" />
+//                     <YAxis />
+//                     <Tooltip />
+//                     <Bar
+//                       dataKey="v"
+//                       fill={brand.primary}
+//                       radius={[8, 8, 0, 0]}
+//                     />
+//                   </BarChart>
+//                 </ResponsiveContainer>
+//               </div>
+//               <div className="h-64">
+//                 <div className="text-sm font-medium mb-2">
+//                   Compliance Training Due (30 days)
+//                 </div>
+//                 <ResponsiveContainer>
+//                   <LineChart
+//                     data={[
+//                       { d: "Week 1", due: 12 },
+//                       { d: "Week 2", due: 9 },
+//                       { d: "Week 3", due: 7 },
+//                       { d: "Week 4", due: 4 },
+//                     ]}
+//                   >
+//                     <CartesianGrid strokeDasharray="3 3" />
+//                     <XAxis dataKey="d" />
+//                     <YAxis />
+//                     <Tooltip />
+//                     <Line
+//                       type="monotone"
+//                       dataKey="due"
+//                       stroke={brand.accentRed}
+//                       strokeWidth={3}
+//                     />
+//                   </LineChart>
+//                 </ResponsiveContainer>
+//               </div>
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//     </div>
+//   );
+// }
+
+// function HRAcademy({ onContentSelect }) {
+//   const [subTab, setSubTab] = useState("courses");
+//   const [selectedCourse, setSelectedCourse] = useState(null);
+
+//   if (selectedCourse) {
+//     return (
+//       <CourseDetailView 
+//         course={selectedCourse} 
+//         // "Back" button par click karne par state ko wapis 'null' kar do
+//         onBack={() => setSelectedCourse(null)} 
+//       />
+//     );
+//   }
+  
+//   // Is code mein koi badlav nahi hai, yeh jaisa tha waisa hi hai 
+//   return (
+//     <div className="space-y-6">
+//       <Card>
+//         <CardBody>
+//           <div className="flex items-center justify-between gap-3 flex-wrap">
+//             {/* <SimpleHeader title="Academy" /> */}
+//             <div className="flex gap-2 overflow-x-auto">
+//               {["courses"].map((k) => (
+//                 <button
+//                   key={k}
+//                   onClick={() => setSubTab(k)}  
+//                   className={`px-3 py-2 rounded-xl text-sm border ${
+//                     subTab === k ? "font-semibold" : ""
+//                   }`}
+//                   style={{
+//                     borderColor: brand.border,
+//                     backgroundColor:
+//                       subTab === k ? brand.primaryLight : brand.surface,
+//                     color: subTab === k ? brand.primary : brand.text,
+//                   }}
+//                 >
+//                   {k[0].toUpperCase() + k.slice(1)}
+//                 </button>
+//               ))}
+//             </div>
+//           </div>
+//         </CardBody>
+//       </Card>
+
+//      {subTab === "courses" && (
+//   <Card>
+//     <CardBody className="!p-0"> {/* <-- padding remove */}
+//       <div className="-mx-0">   {/* <-- negative margin remove karega */}
+//         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-y-0 gap-x-0">
+//           {catalog.map((c) => (
+//             <div
+//               key={c.id}
+//               className="rounded-xl border bg-white p-4 flex flex-col"
+//               style={{ borderColor: brand.border }}
+//             >
+//               <img
+//                 src={`${c.image}&fit=crop&w=400&h=200`}
+//                 alt={c.title}
+//                 className="h-28 w-full object-cover rounded-lg mb-3"
+//               />
+//               <div className="font-semibold">{c.title}</div>
+//               <div className="text-xs text-gray-500">
+//                 {c.area} • {c.level} • {c.hours}h
+//               </div>
+//               <div className="text-xs text-gray-400 mt-1">
+//                 Lessons: {c.lessons}
+//               </div>
+//               <div className="mt-auto pt-3 flex gap-2">
+//                 <Button
+//                   v="primary"
+//                   onClick={() => setSelectedCourse(c)}
+//                 >
+//                   <BookOpen size={14} className="inline mr-1" />
+//                   View
+//                 </Button>
+//                 <Button v="outline">
+//                   <Plus size={14} className="inline mr-1" />
+//                   Assign
+//                 </Button>
+//               </div>
+//             </div>
+//           ))}
+//         </div>
+//       </div>
+//     </CardBody>
+//   </Card>
+// )}
+
+        
+//       {subTab === "videos" && (
+//         <Card>
+//           <CardBody>
+//             <div className="grid md:grid-cols-3 gap-4">
+//               {videos.map((v) => (
+//                 <div
+//                   key={v.id}
+//                   className="rounded-xl border p-4"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div className="h-32 rounded-lg bg-gray-200 mb-3 flex items-center justify-center">
+//                     <PlayCircle size={40} className="text-gray-400" />
+//                   </div>
+//                   <div className="font-medium">{v.title}</div>
+//                   <div className="text-xs text-gray-500 mb-2">  
+//                     {v.duration} • {v.area}
+//                   </div>
+//                   <Button
+//                     v="primary"
+//                     onClick={() => onContentSelect({ type: "video", ...v })}
+//                   >
+//                     <Video size={14} className="inline mr-1" />
+//                     Play
+//                   </Button>
+//                 </div>
+//               ))}
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "path" && (
+//         <Card>
+//           <CardBody>
+//             <h3 className="font-semibold mb-3">My Learning Path</h3>
+//             <ul className="grid md:grid-cols-2 gap-3 text-sm">
+//               {catalog.slice(0, 4).map((c) => (
+//                 <li
+//                   key={c.id}
+//                   className="p-3 rounded-xl border flex items-center justify-between"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div>
+//                     <div className="font-medium">{c.title}</div>
+//                     <div className="text-xs text-gray-500">
+//                       {c.area} • {c.level}
+//                     </div>
+//                   </div>
+//                   <div className="w-32 h-2 rounded-full bg-gray-200">
+//                     <div
+//                       className="h-full"
+//                       style={{
+//                         width: `${50 + Math.floor(Math.random() * 40)}%`,
+//                         background: brand.primary,
+//                       }}
+//                     />
+//                   </div>
+//                 </li>
+//               ))}
+//             </ul>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "certs" && (
+//         <Card>
+//           <CardBody>
+//             <h3 className="font-semibold mb-3">My Certificates</h3>
+//             <div className="grid md:grid-cols-3 gap-4">
+//               {certs.map((c) => (
+//                 <div
+//                   key={c.id}
+//                   className="p-4 border rounded-xl"
+//                   style={{ borderColor: brand.border }}
+//                 >
+//                   <div className="font-medium">{c.title}</div>
+//                   <div className="text-xs text-gray-500">
+//                     Issued: {c.issueDate} | Expires: {c.expiry}
+//                   </div>
+//                   <div className="mt-2 flex gap-2">
+//                     <Button v="outline">
+//                       <Download size={14} className="inline mr-1" />
+//                       PDF
+//                     </Button>
+//                   </div>
+//                 </div>
+//               ))}
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//       {subTab === "reports" && (
+//         <Card>
+//           <CardBody>
+//             <div className="grid md:grid-cols-2 gap-6">
+//               <div className="h-64">
+//                 <div className="text-sm font-medium mb-2">
+//                   Completion by Department
+//                 </div>
+//                 <ResponsiveContainer>
+//                   <BarChart
+//                     data={[
+//                       { name: "Sales", v: 78 },
+//                       { name: "Leasing", v: 65 },
+//                       { name: "Admin", v: 88 },
+//                       { name: "IT", v: 92 },
+//                     ]}
+//                   >
+//                     <CartesianGrid strokeDasharray="3 3" />
+//                     <XAxis dataKey="name" />
+//                     <YAxis />
+//                     <Tooltip />
+//                     <Bar
+//                       dataKey="v"
+//                       fill={brand.primary}
+//                       radius={[8, 8, 0, 0]}
+//                     />
+//                   </BarChart>
+//                 </ResponsiveContainer>
+//               </div>
+//               <div className="h-64">
+//                 <div className="text-sm font-medium mb-2">
+//                   Compliance Training Due (30 days)
+//                 </div>
+//                 <ResponsiveContainer>
+//                   <LineChart
+//                     data={[
+//                       { d: "Week 1", due: 12 },
+//                       { d: "Week 2", due: 9 },
+//                       { d: "Week 3", due: 7 },
+//                       { d: "Week 4", due: 4 },
+//                     ]}
+//                   >
+//                     <CartesianGrid strokeDasharray="3 3" />
+//                     <XAxis dataKey="d" />
+//                     <YAxis />
+//                     <Tooltip />
+//                     <Line
+//                       type="monotone"
+//                       dataKey="due"
+//                       stroke={brand.accentRed}
+//                       strokeWidth={3}
+//                     />
+//                   </LineChart>
+//                 </ResponsiveContainer>
+//               </div>
+//             </div>
+//           </CardBody>
+//         </Card>
+//       )}
+//     </div>
+//   );
+// }
+
+// function DocsCenter({ onContentSelect }) {
+//   const [tab, setTab] = useState("policies");
+//   const docData = {
+//     policies: [
+//       {
+//         id: "DOC-P1",
+//         title: "Code of Conduct",
+//         content:
+//           "This document outlines the expected standards of behavior for all Springfield Properties employees...",
+//       },
+//       {
+//         id: "DOC-P2",
+//         title: "Commission Payout Policy",
+//         content:
+//           "Commissions are calculated based on the signed Form F and are paid out on the 15th of the following month...",
+//       },
+//       {
+//         id: "DOC-P3",
+//         title: "RERA Compliance Guidelines",
+//         content:
+//           "All agents must adhere strictly to RERA advertising guidelines, including the use of BRN numbers in all marketing materials...",
+//       },
+//       {
+//         id: "DOC-P4",
+//         title: "Leave Policy",
+//         content:
+//           "Annual leave must be requested at least 30 days in advance through the HR portal...",
+//       },
+//     ],
+//     templates: [
+//       {
+//         id: "DOC-T1",
+//         title: "MOU (Form F)",
+//         content:
+//           "This is a template for the RERA-compliant Memorandum of Understanding (Form F) to be used for all property sales transactions...",
+//       },
+//       {
+//         id: "DOC-T2",
+//         title: "Tenancy Contract (Ejari)",
+//         content:
+//           "Standard bilingual tenancy contract template for Ejari registration in Dubai...",
+//       },
+//       {
+//         id: "DOC-T3",
+//         title: "Offer Letter",
+//         content: "Official company offer letter template for new hires...",
+//       },
+//     ],
+//     certs: [
+//       {
+//         id: "DOC-C1",
+//         title: "Company Trade License",
+//         content:
+//           "A copy of the Springfield Properties trade license issued by the Dubai Department of Economic Development...",
+//       },
+//       {
+//         id: "DOC-C2",
+//         title: "RERA Brokerage Registration",
+//         content:
+//           "Official RERA registration certificate for Springfield Properties...",
+//       },
+//     ],
+//   };
+
+//   return (
+//     <div className="space-y-6">
+//       <Card>
+//         <CardBody>
+//           <div className="flex items-center justify-between">
+//             <SimpleHeader title="Documents Center" />
+//             <div className="flex gap-2">
+//               <Button v="outline">
+//                 <Upload size={14} className="inline mr-1" />
+//                 Upload
+//               </Button>
+//             </div>
+//           </div>
+//           <div
+//             className="mt-4 flex gap-2 overflow-x-auto border-b"
+//             style={{ borderColor: brand.border }}
+//           >
+//             {["policies", "templates", "certs"].map((k) => (
+//               <button
+//                 key={k}
+//                 onClick={() => setTab(k)}
+//                 className={`px-3 pb-2 text-sm border-b-2 ${
+//                   tab === k
+//                     ? "font-semibold border-red-500 text-red-500"
+//                     : "border-transparent text-gray-500"
+//                 }`}
+//               >
+//                 {k[0].toUpperCase() + k.slice(1)}
+//               </button>
+//             ))}
+//           </div>
+//         </CardBody>
+//       </Card>
+//       <Card>
+//         <CardBody>
+//           <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+//             {docData[tab].map((doc, i) => (
+//               <li
+//                 key={i}
+//                 className="p-3 rounded-xl border flex items-center justify-between"
+//                 style={{ borderColor: brand.border }}
+//               >
+//                 <span className="font-medium text-sm">{doc.title}</span>
+//                 <div className="flex gap-2">
+//                   <Button
+//                     v="outline"
+//                     c="py-1 px-2 text-xs"
+//                     onClick={() =>
+//                       onContentSelect({ type: "document", ...doc })
+//                     }
+//                   >
+//                     View
+//                   </Button>
+//                 </div>
+//               </li>
+//             ))}
+//           </ul>
+//         </CardBody>
+//       </Card>
+//     </div>
+//   );
+// }
 
 function ApprovalsCenter({ requests, setRequests }) {
   const pending = requests.filter((r) => /Pending/.test(r.status));

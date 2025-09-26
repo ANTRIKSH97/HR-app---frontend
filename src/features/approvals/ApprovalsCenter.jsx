@@ -5,7 +5,7 @@ import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
-export default function ApprovalsCenter({ requests, setRequests }) {
+function ApprovalsCenter({ requests, setRequests }) {
   const pending = requests.filter((r) => /Pending/.test(r.status));
   const act = (id, action) => {
     setRequests((prev) =>
@@ -91,3 +91,5 @@ export default function ApprovalsCenter({ requests, setRequests }) {
     </Card>
   );
 }
+
+export default ApprovalsCenter;

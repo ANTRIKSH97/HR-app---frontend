@@ -25,3 +25,5 @@ export const Badge = ({ tone = "default", children }) => {
     </span>
   );
 };
+
+export default Badge;

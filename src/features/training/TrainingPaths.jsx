@@ -5,7 +5,7 @@ import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
-export default function TrainingPaths({ people, catalog, role, currentUser }) {
+function TrainingPaths({ people, catalog, role, currentUser }) {
   const [selectedEmployee, setSelectedEmployee] = useState(currentUser);
   useEffect(() => {
     setSelectedEmployee(currentUser);
@@ -105,3 +105,5 @@ export default function TrainingPaths({ people, catalog, role, currentUser }) {
     </Card>
   );
 }
+
+export default TrainingPaths;

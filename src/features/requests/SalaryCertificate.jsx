@@ -5,7 +5,7 @@ import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
-export default function SalaryCertificate({ onSubmit, user }) {
+function SalaryCertificate({ onSubmit, user }) {
   const [form, setForm] = useState({
     addressTo: "",
     responsible: "Natalia Panaskina",
@@ -66,3 +66,5 @@ export default function SalaryCertificate({ onSubmit, user }) {
     </Card>
   );
 }
+
+export default SalaryCertificate;

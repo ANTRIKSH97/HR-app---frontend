@@ -14,7 +14,7 @@ export const Card = ({ c = "", children, ...p }) => (
 export const CardBody = ({ c = "", children }) => (
   <div className={`p-5 ${c}`}>{children}</div>
 );
-const Button = ({ c = "", v = "primary", children, ...p }) => {
+export const Button = ({ c = "", v = "primary", children, ...p }) => {
   const base =
     "px-4 py-2 rounded-xl text-sm font-medium transition focus:outline-none focus:ring-2 whitespace-nowrap";
   const styles = {
@@ -37,3 +37,5 @@ const Button = ({ c = "", v = "primary", children, ...p }) => {
     </button>
   );
 };
+
+export default {Card, CardBody, Button};

@@ -6,7 +6,7 @@ import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
 
-export default function NOCCertificate({ onSubmit, user }) {
+function NOCCertificate({ onSubmit, user }) {
   const [form, setForm] = useState({
     addressTo: "",
     country: "",
@@ -88,3 +88,5 @@ export default function NOCCertificate({ onSubmit, user }) {
     </Card>
   );
 }
+
+export default NOCCertificate;

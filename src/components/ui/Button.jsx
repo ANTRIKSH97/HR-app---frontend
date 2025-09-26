@@ -1,7 +1,7 @@
 import React from 'react';
 import { brand } from '../../lib/config';
 
-export const Button = ({ c = "", v = "primary", children, ...p }) => {
+const Button = ({ c = "", v = "primary", children, ...p }) => {
   const base =
     "px-4 py-2 rounded-xl text-sm font-medium transition focus:outline-none focus:ring-2 whitespace-nowrap";
   const styles = {
@@ -24,3 +24,5 @@ export const Button = ({ c = "", v = "primary", children, ...p }) => {
     </button>
   );
 };
+
+export default Button;

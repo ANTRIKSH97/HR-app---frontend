@@ -3,9 +3,17 @@ import { Card, CardBody } from "../../components/ui/Card";
 import Select from "../../components/ui/Select";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import { MapPin, CalendarCheck, Moon } from "lucide-react";
+// import { MapPin, CalendarCheck, Moon, plus } from "lucide-react";
+import SimpleHeader from "../../components/shared/SimpleHeader";  
+import { Plus, Laptop, User2, ShieldCheck, Upload, CalendarDays } from "lucide-react";
+import { brand } from "../../lib/config.jsx";
+import AddJoinerModal from "./AddJoinerModal.jsx";
 
-export default function OnboardingEnhanced() {
+const generateNewId = () => `EMP-${Math.floor(224 + Math.random() * 100)}`;
+
+
+
+function OnboardingEnhanced() {
   const [tab, setTab] = useState("joiners");
   const [joiners, setJoiners] = useState([
     {
@@ -69,10 +77,26 @@ export default function OnboardingEnhanced() {
     },
   ]);
   const [checklistModalFor, setChecklistModalFor] = useState(null);
+  const [isAddingJoiner, setIsAddingJoiner] = useState(false);
   const employeeForModal = useMemo(
     () => joiners.find((j) => j.id === checklistModalFor),
     [joiners, checklistModalFor]
   );
+  const handleSaveJoiner = (newJoinerData) => {
+    const newJoiner = {
+      ...newJoinerData,
+      id: generateNewId(),
+      progress: 5, // Initial progress
+      // Default empty objects for other properties
+      checklist: { "Offer Acceptance": true, "Equipment Handover": false, "Policy Briefing": false, "Day-1 Orientation": false, "Account Provisioning": false },
+      docs: {},
+      policies: {}
+    };
+    // Naye joiner ko list mein sabse upar add karein
+    setJoiners(prev => [newJoiner, ...prev]);
+    setIsAddingJoiner(false); // Modal band karo
+    alert(`New joiner ${newJoiner.name} has been added.`);
+  };
 
   const updateChecklist = (employeeId, key, value) => {
     setJoiners((prev) =>
@@ -97,10 +121,14 @@ export default function OnboardingEnhanced() {
             <div className="flex items-center justify-between">
               <SimpleHeader title="Onboarding Center" />
               <div className="flex gap-2">
-                <Button v="outline">
+              {/* Step 4: Button par onClick event add karein */}
+                <Button onClick={() => setIsAddingJoiner(true)}>
                   <Plus size={16} className="inline mr-1" />
                   Add Joiner
                 </Button>
+                {/* <Button v="outline">
+                  <Plus size={16} className="inline mr-1" />
+                </Button>  */}
               </div>
             </div>
             <div
@@ -463,6 +491,14 @@ export default function OnboardingEnhanced() {
           onUpdate={updateChecklist}
         />
       )}
+      {isAddingJoiner && (
+        <AddJoinerModal 
+          onSave={handleSaveJoiner}
+          onClose={() => setIsAddingJoiner(false)}
+        />
+      )}
     </>
   );
 }
+
+export default OnboardingEnhanced;

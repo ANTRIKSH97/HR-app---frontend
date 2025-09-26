@@ -5,7 +5,7 @@ import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
-export default function Directory({ role, people, onEdit }) {
+function Directory({ role, people, onEdit }) {
   const [q, setQ] = useState("");
   const rows = people.filter(
     (p) =>
@@ -78,3 +78,5 @@ export default function Directory({ role, people, onEdit }) {
     </Card>
   );
 }
+
+export default Directory;

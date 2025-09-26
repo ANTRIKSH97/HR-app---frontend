@@ -5,7 +5,7 @@ import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
-export default function ContentModal({ content, onClose }) {
+function ContentModal({ content, onClose }) {
   if (!content) return null;
 
   return (
@@ -72,3 +72,5 @@ export default function ContentModal({ content, onClose }) {
     </div>
   );
 }
+
+export default ContentModal;

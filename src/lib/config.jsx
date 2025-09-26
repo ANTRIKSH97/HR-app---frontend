@@ -1,4 +1,7 @@
-    import { brand } from '../../lib/config';
+import { 
+  FileText, ListChecks, Clock, CalendarCheck, GraduationCap, BookOpen, 
+  Plane, Gift, User2, UserMinus, FileSpreadsheet, CircleDot, Search 
+} from "lucide-react";
 
 export const brand = {
   primary: "#00205B",

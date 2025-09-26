@@ -4,8 +4,15 @@ import Select from "../../components/ui/Select";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
+import SimpleHeader from "../../components/shared/SimpleHeader";  
+import { Plus, Laptop, User2, ShieldCheck, Upload, CalendarDays } from "lucide-react";
+import { brand } from "../../lib/config.jsx"; 
+import InitiateOffboardingModal from "./InitiateOffboardingModal.jsx";
+import { people } from "../../lib/data.js";
 
-export default function Offboarding() {
+const generateNewId = () => `EMP-${Math.floor(100 + Math.random() * 99)}`;
+
+function Offboarding() {
   const [offboardingList, setOffboardingList] = useState([
     {
       id: "EMP-198",
@@ -37,10 +44,23 @@ export default function Offboarding() {
     },
   ]);
   const [checklistModalFor, setChecklistModalFor] = useState(null);
+  const [isInitiating, setIsInitiating] = useState(false);
+
   const employeeForModal = useMemo(
     () => offboardingList.find((j) => j.id === checklistModalFor),
     [offboardingList, checklistModalFor]
   );
+   const handleSaveOffboarding = (formData) => {
+    const newProcess = {
+      ...formData,
+      id: generateNewId(),
+      progress: 10, // Initial progress
+      checklist: { "Device Return": false, "Access Revocation": false, "Final Settlement": false, "Experience Letter": false },
+    };
+    setOffboardingList(prev => [newProcess, ...prev]);
+    setIsInitiating(false); // Modal band karo
+    alert(`Offboarding process for ${newProcess.name} has been initiated.`);
+  };
 
   const updateChecklist = (employeeId, key, value) => {
     setOffboardingList((prev) =>
@@ -64,10 +84,8 @@ export default function Offboarding() {
           <SimpleHeader title="Offboarding Center" />
           <div className="flex justify-between items-center mb-4">
             <p className="text-sm text-gray-600">
-              Manage employee exits, device returns, access revocation, and
-              final settlements.
             </p>
-            <Button v="outline">
+            <Button onClick={() => setIsInitiating(true)}>
               <Plus size={16} className="inline mr-1" />
               Initiate Offboarding
             </Button>
@@ -132,6 +150,15 @@ export default function Offboarding() {
           onUpdate={updateChecklist}
         />
       )}
+       {isInitiating && (
+        <InitiateOffboardingModal 
+          employees={people} // Employee list ko modal tak pass karein
+          onSave={handleSaveOffboarding}
+          onClose={() => setIsInitiating(false)}
+        />
+      )}
     </>
   );
 }
+
+export default Offboarding;

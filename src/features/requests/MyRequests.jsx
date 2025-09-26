@@ -5,7 +5,9 @@ import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
 
-export const myRequests = useMemo(
+const myRequests = useMemo(
     () => requests.filter((r) => r.userId === currentUser.id),
     [requests, currentUser]
   );
+
+export default myRequests;

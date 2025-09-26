@@ -10,3 +10,5 @@ export const Textarea = ({ c = "", ...p }) => (
     {...p}
   />
 );
+
+export default Textarea;

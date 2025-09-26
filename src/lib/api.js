@@ -26,6 +26,8 @@ async function fetchFromAPI(endpoint, options = {}) {
 export const getAllRequests = () => {
   return fetchFromAPI('requests');
 };
+// HR app-apis
+// Birthdays and anniversaries endpoints.
 
 export const getBirthdaysAndAnniversaries = () => {
   return fetchFromAPI('hr/analytics/birthdays-anniversaries');
@@ -43,6 +45,7 @@ export const getComplianceDue = () => {
   return fetchFromAPI('hr/analytics/compliance-due');
 };
 
+// vacations endpoints
 export const getVacationStatus = () => {
   return fetchFromAPI('hr/vacation/organization-status');
 };
@@ -61,6 +64,7 @@ export const postApproveVacation = (applicationId) => {a
   });
 };
 
+//employee management
 export const getEmployeeDirectory = () => {
     return fetchFromAPI('hr/employees/directory');
 };
@@ -84,6 +88,7 @@ export const putUpdateEmployeeProfile = (employeeId, updatedData) => {
     });
 };
 
+// approval endpoints
 export const getApprovalCenter = () => {
     return fetchFromAPI('hr/approvals/center');
 };
@@ -99,3 +104,66 @@ export const postRejectRequest = (rejectId) => {
         method: 'POST',
     }); 
 };
+
+// leave endpoints
+export const getLeaveStatus = () => {
+  return fetchFromAPI('hr/leave/organization-status');
+};
+
+export const getAllleaveapplication = () => {
+  return fetchFromAPI('hr/leave/all-applications');
+};
+
+export const getAttendanceOverview = () => {
+  return fetchFromAPI('hr/attendance/overview');
+};
+
+// employee lifecycle 
+
+export const getOnboardingCenter = () => {
+  return fetchFromAPI('hr/onboarding/center');
+};
+
+export const getOffboardingCenter = () => {
+  return fetchFromAPI('hr/offboarding/center');
+};
+
+export const putUpdateOnboardingTask = (employeeId, updatedTasks) => {
+    return fetchFromAPI(`hr/onboarding/${employeeId}/tasks`, {
+        method: 'PUT',
+        body: JSON.stringify(updatedTasks),
+    });
+};
+
+export const putUpdateOffboardingTask = (employeeId, updatedTasks) => {
+    return fetchFromAPI(`hr/offboarding/${employeeId}/tasks`, {
+        method: 'PUT',
+        body: JSON.stringify(updatedTasks),
+    });
+};
+
+//Training Admis. 
+
+export const getTrainingsAssignments = () => {
+  return fetchFromAPI('hr/academy/assignments');
+};
+
+export const getDepartmentprogess = () => {
+  return fetchFromAPI('hr/academy/department-progress');
+};
+
+export const postEnrollEmployee = (enrollmentData) => {
+    return fetchFromAPI(`hr/academy/enroll`, {
+        method: 'POST',
+        body: JSON.stringify(enrollmentData),
+    });
+};
+
+// system setting 
+
+export const getSystemsetting = () => {
+  return fetchFromAPI('hr/settings');
+};
+
+//AgentView Api
+
