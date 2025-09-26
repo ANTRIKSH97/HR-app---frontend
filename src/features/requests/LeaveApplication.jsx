@@ -1,25 +1,56 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState } from "react";
 import { Card, CardBody } from "../../components/ui/Card";
 import Select from "../../components/ui/Select";
-import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import { MapPin, CalendarCheck, Moon } from "lucide-react";
+import Input from "../../components/ui/Input";
+import Textarea from "../../components/ui/Textarea";
+import Field from "../../components/ui/Field";
+import SimpleHeader from "../../components/shared/SimpleHeader";
+import { Send } from "lucide-react";
 
-function LeaveApplication({ onSubmit, user }) {
+export default function LeaveApplication({ onSubmit, user }) {
   const [form, setForm] = useState({
     type: "Annual",
     start: "",
     end: "",
     reason: "",
   });
+
+  // Demo balances
   const balances = { Annual: 21, Sick: 10, Unpaid: 0 };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm(prevForm => ({ ...prevForm, [name]: value }));
+  };
+
   const submit = () => {
+    // Basic validation
     if (!form.start || !form.end) {
-      alert("Please choose dates");
+      alert("Please choose the start and end dates for your leave.");
       return;
     }
-    onSubmit({ kind: "Leave Application", details: form });
+
+    const requestPayload = {
+      kind: "Leave Application",
+      details: form,
+      requestedBy: user.NAME,
+      userId: user.ID,
+    };
+
+    // Step 1: Console mein saaf-suthra message dikhao
+    console.log("--- New Leave Application Request ---");
+    console.log("Request Payload:", requestPayload);
+
+    // Step 2: Parent component ko data bhejo
+    if (onSubmit) {
+      onSubmit(requestPayload);
+    }
+
+    // Inform the user
+    alert(`Request for ${form.type} Leave has been submitted.`);
   };
+
   return (
     <Card>
       <CardBody>
@@ -27,8 +58,9 @@ function LeaveApplication({ onSubmit, user }) {
         <div className="grid md:grid-cols-2 gap-4">
           <Field label="Leave Type:">
             <Select
+              name="type"
               value={form.type}
-              onChange={(e) => setForm({ ...form, type: e.target.value })}
+              onChange={handleChange}
             >
               <option>Annual</option>
               <option>Sick</option>
@@ -41,24 +73,27 @@ function LeaveApplication({ onSubmit, user }) {
           <div />
           <Field label="Start Date:">
             <Input
+              name="start"
               type="date"
               value={form.start}
-              onChange={(e) => setForm({ ...form, start: e.target.value })}
+              onChange={handleChange}
             />
           </Field>
           <Field label="End Date:">
             <Input
+              name="end"
               type="date"
               value={form.end}
-              onChange={(e) => setForm({ ...form, end: e.target.value })}
+              onChange={handleChange}
             />
           </Field>
           <div className="md:col-span-2">
             <Field label="Reason:">
               <Textarea
-                placeholder="Why do you need leave?"
+                name="reason"
+                placeholder="Briefly state the reason for your leave..."
                 value={form.reason}
-                onChange={(e) => setForm({ ...form, reason: e.target.value })}
+                onChange={handleChange}
               />
             </Field>
           </div>
@@ -73,5 +108,3 @@ function LeaveApplication({ onSubmit, user }) {
     </Card>
   );
 }
-
-export default LeaveApplication;

@@ -8,6 +8,7 @@ import SimpleHeader from "../../components/shared/SimpleHeader";
 import { Plus, Laptop, User2, ShieldCheck, Upload, CalendarDays } from "lucide-react";
 import { brand } from "../../lib/config.jsx";
 import AddJoinerModal from "./AddJoinerModal.jsx";
+import Input from "../../components/ui/Input.jsx";
 
 const generateNewId = () => `EMP-${Math.floor(224 + Math.random() * 100)}`;
 
@@ -78,10 +79,106 @@ function OnboardingEnhanced() {
   ]);
   const [checklistModalFor, setChecklistModalFor] = useState(null);
   const [isAddingJoiner, setIsAddingJoiner] = useState(false);
+  const [upcomingSessions, setUpcomingSessions] = useState([
+    { id: 1, text: "Welcome & Company Intro — 02 Sep, 09:30 (HR)" },
+    { id: 2, text: "CRM/Bitrix24 Basics — 02 Sep, 13:00 (IT)" },
+    { id: 3, text: "RERA & Trakheesi — 03 Sep, 10:00 (HR)" },
+  ]);
+
+  // Step 2: Form ke liye state
+  const [sessionForm, setSessionForm] = useState({
+    title: "",
+    date: "",
+    time: "",
+    owner: "HR",
+  });
+  
+  const handleFormChange = (e) => {
+    const { name, value } = e.target;
+    setSessionForm(prev => ({ ...prev, [name]: value }));
+  };
+
+  // Step 3: Naya handler function
+  const handleScheduleSession = () => {
+    if (!sessionForm.title || !sessionForm.date || !sessionForm.time) {
+      alert("Please fill all session details.");
+      return;
+    }
+    
+    // Naya session object banayein
+    const newSession = {
+      id: Date.now(),
+      text: `${sessionForm.title} — ${sessionForm.date}, ${sessionForm.time} (${sessionForm.owner})`,
+    };
+
+    // Console mein log karein
+    console.log("Scheduling New Session:", newSession);
+
+    // Upcoming sessions ki list mein naya session add karein
+    setUpcomingSessions(prev => [...prev, newSession]);
+
+    // Form ko reset karein
+    setSessionForm({ title: "", date: "", time: "", owner: "HR" });
+    
+    alert("New session has been scheduled!");
+  };
   const employeeForModal = useMemo(
     () => joiners.find((j) => j.id === checklistModalFor),
     [joiners, checklistModalFor]
   );
+  const handleEquipmentChange = (joinerId, equipmentKey, isChecked) => {
+    const joiner = joiners.find(j => j.id === joinerId);
+    if (joiner) {
+      const action = isChecked ? "Given" : "returned";
+      console.log(`ACTION: "${equipmentKey}" ${action} to ${joiner.name} .`);
+    }
+    setJoiners(prevJoiners => 
+      prevJoiners.map(j => {
+        if (j.id === joinerId) {
+          // Joiner ke checklist ka ek naya version banao
+          const newChecklist = { ...j.checklist, [equipmentKey]: isChecked };
+          // Joiner ka ek naya version banao, jismein nayi checklist ho
+          return { ...j, checklist: newChecklist };
+        }
+        return j; // Baaki joiners ko waise hi rehne do
+      })
+    );
+  };
+  const handlePolicyChange = (joinerId, policyKey, isChecked) => {
+    const joiner = joiners.find(j => j.id === joinerId);
+    if (joiner) {
+      const action = isChecked ? "acknowledged" : "unacknowledged";
+      console.log(`ACTION: ${joiner.name} has ${action} the "${policyKey}" policy.`);
+    }
+
+    setJoiners(prevJoiners => 
+      prevJoiners.map(j => {
+        if (j.id === joinerId) {
+          const newPolicies = { ...j.policies, [policyKey]: isChecked };
+          return { ...j, policies: newPolicies };
+        }
+        return j;
+      })
+    );
+  };
+  const handleDocumentChange = (joinerId, docKey, isChecked) => {
+    const joiner = joiners.find(j => j.id === joinerId);
+    if (joiner) {
+      const action = isChecked ? "received" : "marked as not received";
+      console.log(`ACTION: Document "${docKey}" for ${joiner.name} was ${action}.`);
+    }
+
+        setJoiners(prevJoiners => 
+        prevJoiners.map(j => {
+            if (j.id === joinerId) {
+            const newDocs = { ...j.docs, [docKey]: isChecked };
+            return { ...j, docs: newDocs };
+            }
+            return j;
+        })
+        );
+    };
+  
   const handleSaveJoiner = (newJoinerData) => {
     const newJoiner = {
       ...newJoinerData,
@@ -260,48 +357,46 @@ function OnboardingEnhanced() {
         {tab === "equipment" && (
           <Card>
             <CardBody>
-              <h3
-                className="font-semibold mb-3"
-                style={{ color: brand.primary }}
-              >
+              <h3 className="font-semibold mb-3" style={{ color: brand.primary }}>
                 Equipment & Access Handover
               </h3>
               <div className="grid md:grid-cols-3 gap-4">
                 {joiners.map((j) => (
-                  <div
-                    key={j.id}
-                    className="p-4 rounded-xl border"
-                    style={{ borderColor: brand.border }}
-                  >
+                  <div key={j.id} className="p-4 rounded-xl border" style={{ borderColor: brand.border }}>
                     <div className="font-medium mb-2">{j.name}</div>
                     <div className="space-y-2 text-sm">
-                      <label className="flex items-center gap-2">
+                      
+                      {/* Laptop & SIM Checkbox */}
+                      <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={j.checklist["Equipment Handover"]}
-                          readOnly
-                        />{" "}
-                        <Laptop size={14} className="inline mr-1" /> Laptop &
-                        SIM
+                          // readOnly hatakar naya onChange handler lagaya gaya hai
+                          onChange={(e) => handleEquipmentChange(j.id, "Equipment Handover", e.target.checked)}
+                        />
+                        <Laptop size={14} className="inline mr-1" /> Laptop & SIM
                       </label>
-                      <label className="flex items-center gap-2">
+
+                      {/* CRM/Email Access Checkbox */}
+                      <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={j.checklist["Account Provisioning"]}
-                          readOnly
-                        />{" "}
-                        <User2 size={14} className="inline mr-1" /> CRM/Email
-                        Access
+                          onChange={(e) => handleEquipmentChange(j.id, "Account Provisioning", e.target.checked)}
+                        />
+                        <User2 size={14} className="inline mr-1" /> CRM/Email Access
                       </label>
-                      <label className="flex items-center gap-2">
+                      
+                      {/* Access Card Checkbox */}
+                      <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={j.checklist["Access Card"]}
-                          readOnly
-                        />{" "}
-                        <ShieldCheck size={14} className="inline mr-1" /> Access
-                        Card
+                          onChange={(e) => handleEquipmentChange(j.id, "Access Card", e.target.checked)}
+                        />
+                        <ShieldCheck size={14} className="inline mr-1" /> Access Card
                       </label>
+
                     </div>
                   </div>
                 ))}
@@ -327,32 +422,36 @@ function OnboardingEnhanced() {
                   >
                     <div className="font-medium mb-2">{j.name}</div>
                     <div className="space-y-2 text-sm">
-                      <label className="flex items-center gap-2">
+                      <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={j.docs.passport}
-                          readOnly
-                        />{" "}
+                          onChange={(e) => handleDocumentChange(j.id, 'passport', e.target.checked)}
+                        />
                         Passport Copy
                       </label>
-                      <label className="flex items-center gap-2">
-                        <input type="checkbox" checked={j.docs.visa} readOnly />{" "}
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input 
+                          type="checkbox" 
+                          checked={j.docs.visa} 
+                          onChange={(e) => handleDocumentChange(j.id, 'visa', e.target.checked)}
+                        />
                         Visa Copy
                       </label>
-                      <label className="flex items-center gap-2">
+                      <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={j.docs.contract}
-                          readOnly
-                        />{" "}
+                          onChange={(e) => handleDocumentChange(j.id, 'contract', e.target.checked)}
+                        />
                         Signed Contract
                       </label>
-                      <label className="flex items-center gap-2">
+                      <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={j.docs.emiratesId}
-                          readOnly
-                        />{" "}
+                          onChange={(e) => handleDocumentChange(j.id, 'emiratesId', e.target.checked)}
+                        />
                         Emirates ID Copy
                       </label>
                     </div>
@@ -362,81 +461,82 @@ function OnboardingEnhanced() {
                   </div>
                 ))}
               </div>
+        
             </CardBody>
           </Card>
         )}
-        {tab === "orientation" && (
+         {tab === "orientation" && (
           <Card>
             <CardBody>
-              <h3
-                className="font-semibold mb-3"
-                style={{ color: brand.primary }}
-              >
+              <h3 className="font-semibold mb-3" style={{ color: brand.primary }}>
                 Orientation Planner
               </h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div
-                  className="p-4 rounded-xl border"
-                  style={{ borderColor: brand.border }}
-                >
+                <div className="p-4 rounded-xl border" style={{ borderColor: brand.border }}>
                   <div className="font-medium text-gray-800 mb-3">
                     Schedule New Session
                   </div>
                   <div className="grid gap-3 text-sm">
-                    <Input placeholder="Title (e.g., Welcome, CRM Training)" />
+                    <Input 
+                      name="title"
+                      placeholder="Title (e.g., Welcome, CRM Training)" 
+                      value={sessionForm.title}
+                      onChange={handleFormChange}
+                    />
                     <div className="grid grid-cols-2 gap-2">
-                      <Input type="date" /> <Input type="time" />
+                      <Input 
+                        name="date"
+                        type="date" 
+                        value={sessionForm.date}
+                        onChange={handleFormChange}
+                      />
+                      <Input 
+                        name="time"
+                        type="time" 
+                        value={sessionForm.time}
+                        onChange={handleFormChange}
+                      />
                     </div>
-                    <Select>
+                    <Select
+                      name="owner"
+                      value={sessionForm.owner}
+                      onChange={handleFormChange}
+                    >
                       <option>HR</option>
                       <option>IT</option>
                       <option>Manager</option>
                     </Select>
-                    <Button>
+                    <Button onClick={handleScheduleSession}>
                       <CalendarDays size={14} className="inline mr-1" />
                       Add to Calendar
                     </Button>
                   </div>
                 </div>
-                <div
-                  className="p-4 rounded-xl border"
-                  style={{ borderColor: brand.border }}
-                >
+                <div className="p-4 rounded-xl border" style={{ borderColor: brand.border }}>
                   <div className="font-medium text-gray-800 mb-3">
                     Upcoming Sessions
                   </div>
+                  {/* List ab state se render hogi */}
                   <ul className="space-y-2 text-sm">
-                    <li
-                      className="p-2 rounded-lg border bg-gray-50"
-                      style={{ borderColor: brand.border }}
-                    >
-                      Welcome & Company Intro — 02 Sep, 09:30 (HR)
-                    </li>
-                    <li
-                      className="p-2 rounded-lg border bg-gray-50"
-                      style={{ borderColor: brand.border }}
-                    >
-                      CRM/Bitrix24 Basics — 02 Sep, 13:00 (IT)
-                    </li>
-                    <li
-                      className="p-2 rounded-lg border bg-gray-50"
-                      style={{ borderColor: brand.border }}
-                    >
-                      RERA & Trakheesi — 03 Sep, 10:00 (HR)
-                    </li>
+                    {upcomingSessions.map((session) => (
+                      <li
+                        key={session.id}
+                        className="p-2 rounded-lg border bg-gray-50"
+                        style={{ borderColor: brand.border }}
+                      >
+                        {session.text}
+                      </li>
+                    ))}
                   </ul>
                 </div>
               </div>
-            </CardBody>
+           </CardBody>
           </Card>
         )}
-        {tab === "policies" && (
+         {tab === "policies" && (
           <Card>
             <CardBody>
-              <h3
-                className="font-semibold mb-3"
-                style={{ color: brand.primary }}
-              >
+              <h3 className="font-semibold mb-3" style={{ color: brand.primary }}>
                 Policies & Acknowledgements
               </h3>
               <p className="text-sm text-gray-500 mb-4">
@@ -444,37 +544,38 @@ function OnboardingEnhanced() {
               </p>
               <div className="grid md:grid-cols-3 gap-4">
                 {joiners.map((j) => (
-                  <div
-                    key={j.id}
-                    className="p-4 rounded-xl border"
-                    style={{ borderColor: brand.border }}
-                  >
+                  <div key={j.id} className="p-4 rounded-xl border" style={{ borderColor: brand.border }}>
                     <div className="font-medium mb-2">{j.name}</div>
                     <div className="space-y-2 text-sm">
-                      <label className="flex items-center gap-2">
+                      
+                      <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={j.policies.conduct}
-                          readOnly
-                        />{" "}
+                          // readOnly hatakar naya onChange handler lagaya gaya hai
+                          onChange={(e) => handlePolicyChange(j.id, 'conduct', e.target.checked)}
+                        />
                         Code of Conduct
                       </label>
-                      <label className="flex items-center gap-2">
+
+                      <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={j.policies.privacy}
-                          readOnly
-                        />{" "}
+                          onChange={(e) => handlePolicyChange(j.id, 'privacy', e.target.checked)}
+                        />
                         Data Privacy
                       </label>
-                      <label className="flex items-center gap-2">
+                      
+                      <label className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={j.policies.safety}
-                          readOnly
-                        />{" "}
+                          onChange={(e) => handlePolicyChange(j.id, 'safety', e.target.checked)}
+                        />
                         Health & Safety
                       </label>
+
                     </div>
                   </div>
                 ))}

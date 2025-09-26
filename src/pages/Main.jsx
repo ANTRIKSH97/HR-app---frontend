@@ -4,6 +4,17 @@ import HRAcademy from '../features/academy/HRAcademy';
 import OnboardingEnhanced from "../features/onboarding/OnboardingEnhanced";
 import Offboarding from "../features/offboarding/Offboarding";
 import DocsCenter from "../features/documents/DocsCenter";
+import TrainingPaths from "../features/training/TrainingPaths";
+import HRTraining from "../features/training/HRTranings";
+import SalaryCertificate from "../features/requests/SalaryCertificate";
+import NOCCertificate from "../features/requests/NOCCertificate";
+import LeaveApplication from "../features/requests/LeaveApplication";
+import Attendance from "../features/attendance/Attendance";
+// import BirthdaysAnniversaries from "../features/events/BirthdaysAnniversaries";
+import VacationList from "../features/events/VacationList";
+import ApprovalsCenter from "../features/approvals/ApprovalsCenter";
+import Directory from "../features/directory/Directory";
+// import EditSensitiveInfoModal from "../features/directory/EditSensitive";
 
 import {
   CheckCircle2,
@@ -821,14 +832,21 @@ export default function HRAppV4({ user, role, onRoleChange, initialRole }) {
               onSendWishes={setWishModal}
             />
           )}
-          {active === "training" && (
-            <TrainingPaths
-              people={peopleData}
-              catalog={catalog}
-              role={role}
-              currentUser={currentUser}
-            />
-          )}
+         {active === "training" && (
+  role === 'hr_manager'
+    ? <HRTraining
+        people={peopleData}
+        catalog={catalog}
+        role={role}
+        currentUser={currentUser}
+      />
+    : <TrainingPaths
+        people={peopleData}
+        catalog={catalog}
+        role={role}
+        currentUser={currentUser}
+      />
+)}
           {active === "attendance" && (
             <Attendance
               people={peopleData}
@@ -883,150 +901,150 @@ export default function HRAppV4({ user, role, onRoleChange, initialRole }) {
 /*************************************
  * Forms & Request Components
  *************************************/
-function SalaryCertificate({ onSubmit, user }) {
-  const [form, setForm] = useState({
-    addressTo: "",
-    responsible: "Natalia Panaskina",
-    purpose: "",
-  });
-  const submit = () => {
-    if (!form.addressTo || !form.responsible) {
-      alert("Please fill required fields");
-      return;
-    }
-    onSubmit({
-      kind: "Salary Certificate",
-      assignee: form.responsible,
-      details: form,
-    });
-  };
-  return (
-    <Card>
-      <CardBody>
-        <SimpleHeader title="Salary Certificate" />
-        <div className="grid gap-4">
-          <Field label="Address To:" required>
-            <Input
-              placeholder="Enter the recipient address"
-              value={form.addressTo}
-              onChange={(e) => setForm({ ...form, addressTo: e.target.value })}
-            />
-          </Field>
-          <Field label="Responsible Person:" required>
-            <Select
-              value={form.responsible}
-              onChange={(e) =>
-                setForm({ ...form, responsible: e.target.value })
-              }
-            >
-              {people
-                .filter((p) => /HR/.test(p.role))
-                .map((p) => (
-                  <option key={p.id}>{p.name}</option>
-                ))}
-            </Select>
-          </Field>
-          <Field label="Purpose:">
-            <Textarea
-              placeholder="Enter the purpose of the certificate"
-              value={form.purpose}
-              onChange={(e) => setForm({ ...form, purpose: e.target.value })}
-            />
-          </Field>
-          <div className="flex justify-end">
-            <Button onClick={submit}>
-              <Send size={16} className="inline mr-1" />
-              Request Certificate
-            </Button>
-          </div>
-        </div>
-      </CardBody>
-    </Card>
-  );
-}
+// function SalaryCertificate({ onSubmit, user }) {
+//   const [form, setForm] = useState({
+//     addressTo: "",
+//     responsible: "Natalia Panaskina",
+//     purpose: "",
+//   });
+//   const submit = () => {
+//     if (!form.addressTo || !form.responsible) {
+//       alert("Please fill required fields");
+//       return;
+//     }
+//     onSubmit({
+//       kind: "Salary Certificate",
+//       assignee: form.responsible,
+//       details: form,
+//     });
+//   };
+//   return (
+//     <Card>
+//       <CardBody>
+//         <SimpleHeader title="Salary Certificate" />
+//         <div className="grid gap-4">
+//           <Field label="Address To:" required>
+//             <Input
+//               placeholder="Enter the recipient address"
+//               value={form.addressTo}
+//               onChange={(e) => setForm({ ...form, addressTo: e.target.value })}
+//             />
+//           </Field>
+//           <Field label="Responsible Person:" required>
+//             <Select
+//               value={form.responsible}
+//               onChange={(e) =>
+//                 setForm({ ...form, responsible: e.target.value })
+//               }
+//             >
+//               {people
+//                 .filter((p) => /HR/.test(p.role))
+//                 .map((p) => (
+//                   <option key={p.id}>{p.name}</option>
+//                 ))}
+//             </Select>
+//           </Field>
+//           <Field label="Purpose:">
+//             <Textarea
+//               placeholder="Enter the purpose of the certificate"
+//               value={form.purpose}
+//               onChange={(e) => setForm({ ...form, purpose: e.target.value })}
+//             />
+//           </Field>
+//           <div className="flex justify-end">
+//             <Button onClick={submit}>
+//               <Send size={16} className="inline mr-1" />
+//               Request Certificate
+//             </Button>
+//           </div>
+//         </div>
+//       </CardBody>
+//     </Card>
+//   );
+// }
 
-function NOCCertificate({ onSubmit, user }) {
-  const [form, setForm] = useState({
-    addressTo: "",
-    country: "",
-    reason: "",
-    responsible: "Natalia Panaskina",
-    purpose: "",
-  });
-  const submit = () => {
-    if (!form.addressTo || !form.reason || !form.responsible) {
-      alert("Please fill required fields");
-      return;
-    }
-    onSubmit({
-      kind: "NOC Certificate",
-      assignee: form.responsible,
-      details: form,
-    });
-  };
-  return (
-    <Card>
-      <CardBody>
-        <SimpleHeader title="No Objection Certificate (NOC)" />
-        <div className="grid gap-4">
-          <Field label="Address To:" required>
-            <Input
-              placeholder="Enter the recipient address"
-              value={form.addressTo}
-              onChange={(e) => setForm({ ...form, addressTo: e.target.value })}
-            />
-          </Field>
-          <Field label="Country:">
-            <Input
-              placeholder="Enter NOC relevant country"
-              value={form.country}
-              onChange={(e) => setForm({ ...form, country: e.target.value })}
-            />
-          </Field>
-          <Field label="NOC Reason:" required>
-            <Select
-              value={form.reason}
-              onChange={(e) => setForm({ ...form, reason: e.target.value })}
-            >
-              <option value="">Select Reason</option>
-              <option>Bank Account</option>
-              <option>Travel</option>
-              <option>Visa</option>
-              <option>Mortgage</option>
-            </Select>
-          </Field>
-          <Field label="Responsible Person:" required>
-            <Select
-              value={form.responsible}
-              onChange={(e) =>
-                setForm({ ...form, responsible: e.target.value })
-              }
-            >
-              {people
-                .filter((p) => /HR/.test(p.role))
-                .map((p) => (
-                  <option key={p.id}>{p.name}</option>
-                ))}
-            </Select>
-          </Field>
-          <Field label="Purpose:">
-            <Textarea
-              placeholder="Enter the purpose of the certificate"
-              value={form.purpose}
-              onChange={(e) => setForm({ ...form, purpose: e.target.value })}
-            />
-          </Field>
-          <div className="flex justify-end">
-            <Button onClick={submit}>
-              <Send size={16} className="inline mr-1" />
-              Request NOC
-            </Button>
-          </div>
-        </div>
-      </CardBody>
-    </Card>
-  );
-}
+// function NOCCertificate({ onSubmit, user }) {
+//   const [form, setForm] = useState({
+//     addressTo: "",
+//     country: "",
+//     reason: "",
+//     responsible: "Natalia Panaskina",
+//     purpose: "",
+//   });
+//   const submit = () => {
+//     if (!form.addressTo || !form.reason || !form.responsible) {
+//       alert("Please fill required fields");
+//       return;
+//     }
+//     onSubmit({
+//       kind: "NOC Certificate",
+//       assignee: form.responsible,
+//       details: form,
+//     });
+//   };
+//   return (
+//     <Card>
+//       <CardBody>
+//         <SimpleHeader title="No Objection Certificate (NOC)" />
+//         <div className="grid gap-4">
+//           <Field label="Address To:" required>
+//             <Input
+//               placeholder="Enter the recipient address"
+//               value={form.addressTo}
+//               onChange={(e) => setForm({ ...form, addressTo: e.target.value })}
+//             />
+//           </Field>
+//           <Field label="Country:">
+//             <Input
+//               placeholder="Enter NOC relevant country"
+//               value={form.country}
+//               onChange={(e) => setForm({ ...form, country: e.target.value })}
+//             />
+//           </Field>
+//           <Field label="NOC Reason:" required>
+//             <Select
+//               value={form.reason}
+//               onChange={(e) => setForm({ ...form, reason: e.target.value })}
+//             >
+//               <option value="">Select Reason</option>
+//               <option>Bank Account</option>
+//               <option>Travel</option>
+//               <option>Visa</option>
+//               <option>Mortgage</option>
+//             </Select>
+//           </Field>
+//           <Field label="Responsible Person:" required>
+//             <Select
+//               value={form.responsible}
+//               onChange={(e) =>
+//                 setForm({ ...form, responsible: e.target.value })
+//               }
+//             >
+//               {people
+//                 .filter((p) => /HR/.test(p.role))
+//                 .map((p) => (
+//                   <option key={p.id}>{p.name}</option>
+//                 ))}
+//             </Select>
+//           </Field>
+//           <Field label="Purpose:">
+//             <Textarea
+//               placeholder="Enter the purpose of the certificate"
+//               value={form.purpose}
+//               onChange={(e) => setForm({ ...form, purpose: e.target.value })}
+//             />
+//           </Field>
+//           <div className="flex justify-end">
+//             <Button onClick={submit}>
+//               <Send size={16} className="inline mr-1" />
+//               Request NOC
+//             </Button>
+//           </div>
+//         </div>
+//       </CardBody>
+//     </Card>
+//   );
+// }
 
 function MyRequests({ requests, setRequests }) {
   const download = (r) => {
@@ -1121,138 +1139,138 @@ function MyRequests({ requests, setRequests }) {
   );
 }
 
-function LeaveApplication({ onSubmit, user }) {
-  const [form, setForm] = useState({
-    type: "Annual",
-    start: "",
-    end: "",
-    reason: "",
-  });
-  const balances = { Annual: 21, Sick: 10, Unpaid: 0 };
-  const submit = () => {
-    if (!form.start || !form.end) {
-      alert("Please choose dates");
-      return;
-    }
-    onSubmit({ kind: "Leave Application", details: form });
-  };
-  return (
-    <Card>
-      <CardBody>
-        <SimpleHeader title="Leave Application" />
-        <div className="grid md:grid-cols-2 gap-4">
-          <Field label="Leave Type:">
-            <Select
-              value={form.type}
-              onChange={(e) => setForm({ ...form, type: e.target.value })}
-            >
-              <option>Annual</option>
-              <option>Sick</option>
-              <option>Unpaid</option>
-            </Select>
-            <div className="text-xs text-gray-500 mt-1">
-              Balance: {balances[form.type]} days
-            </div>
-          </Field>
-          <div />
-          <Field label="Start Date:">
-            <Input
-              type="date"
-              value={form.start}
-              onChange={(e) => setForm({ ...form, start: e.target.value })}
-            />
-          </Field>
-          <Field label="End Date:">
-            <Input
-              type="date"
-              value={form.end}
-              onChange={(e) => setForm({ ...form, end: e.target.value })}
-            />
-          </Field>
-          <div className="md:col-span-2">
-            <Field label="Reason:">
-              <Textarea
-                placeholder="Why do you need leave?"
-                value={form.reason}
-                onChange={(e) => setForm({ ...form, reason: e.target.value })}
-              />
-            </Field>
-          </div>
-          <div className="md:col-span-2 flex justify-end">
-            <Button onClick={submit}>
-              <Send size={16} className="inline mr-1" />
-              Submit Leave Request
-            </Button>
-          </div>
-        </div>
-      </CardBody>
-    </Card>
-  );
-}
+  // function LeaveApplication({ onSubmit, user }) {
+  //   const [form, setForm] = useState({
+  //     type: "Annual",
+  //     start: "",
+  //     end: "",
+  //     reason: "",
+  //   });
+  //   const balances = { Annual: 21, Sick: 10, Unpaid: 0 };
+  //   const submit = () => {
+  //     if (!form.start || !form.end) {
+  //       alert("Please choose dates");
+  //       return;
+  //     }
+  //     onSubmit({ kind: "Leave Application", details: form });
+  //   };
+  //   return (
+  //     <Card>
+  //       <CardBody>
+  //         <SimpleHeader title="Leave Application" />
+  //         <div className="grid md:grid-cols-2 gap-4">
+  //           <Field label="Leave Type:">
+  //             <Select
+  //               value={form.type}
+  //               onChange={(e) => setForm({ ...form, type: e.target.value })}
+  //             >
+  //               <option>Annual</option>
+  //               <option>Sick</option>
+  //               <option>Unpaid</option>
+  //             </Select>
+  //             <div className="text-xs text-gray-500 mt-1">
+  //               Balance: {balances[form.type]} days
+  //             </div>
+  //           </Field>
+  //           <div />
+  //           <Field label="Start Date:">
+  //             <Input
+  //               type="date"
+  //               value={form.start}
+  //               onChange={(e) => setForm({ ...form, start: e.target.value })}
+  //             />
+  //           </Field>
+  //           <Field label="End Date:">
+  //             <Input
+  //               type="date"
+  //               value={form.end}
+  //               onChange={(e) => setForm({ ...form, end: e.target.value })}
+  //             />
+  //           </Field>
+  //           <div className="md:col-span-2">
+  //             <Field label="Reason:">
+  //               <Textarea
+  //                 placeholder="Why do you need leave?"
+  //                 value={form.reason}
+  //                 onChange={(e) => setForm({ ...form, reason: e.target.value })}
+  //               />
+  //             </Field>
+  //           </div>
+  //           <div className="md:col-span-2 flex justify-end">
+  //             <Button onClick={submit}>
+  //               <Send size={16} className="inline mr-1" />
+  //               Submit Leave Request
+  //             </Button>
+  //           </div>
+  //         </div>
+  //       </CardBody>
+  //     </Card>
+  //   );
+  // }
 
 /*************************************
  * New & Updated Feature Components
  *************************************/
-function VacationList({ vacations, people }) {
-  const currentVacations = useMemo(() => {
-    const today = new Date();
-    return vacations
-      .filter((v) => new Date(v.start) <= today && new Date(v.end) >= today)
-      .map((v) => ({
-        ...v,
-        employee: people.find((p) => p.id === v.employeeId),
-      }));
-  }, [vacations, people]);
+// function VacationList({ vacations, people }) {
+//   const currentVacations = useMemo(() => {
+//     const today = new Date();
+//     return vacations
+//       .filter((v) => new Date(v.start) <= today && new Date(v.end) >= today)
+//       .map((v) => ({
+//         ...v,
+//         employee: people.find((p) => p.id === v.employeeId),
+//       }));
+//   }, [vacations, people]);
 
-  return (
-    <Card>
-      <CardBody>
-        <SimpleHeader title="Vacation & Leave List" />
-        <h3
-          className="font-semibold mb-3 flex items-center gap-2"
-          style={{ color: brand.primary }}
-        >
-          <Plane size={18} /> Currently on Leave
-        </h3>
-        {currentVacations.length > 0 ? (
-          <ul className="space-y-3">
-            {currentVacations.map((v) => (
-              <li
-                key={v.employee.id}
-                className="p-3 rounded-xl border flex items-center gap-3"
-                style={{ borderColor: brand.border }}
-              >
-                <img
-                  src={v.employee.photo}
-                  alt={v.employee.name}
-                  className="w-10 h-10 rounded-full object-cover"
-                />
-                <div>
-                  <div className="font-medium">{v.employee.name}</div>
-                  <div className="text-xs text-gray-500">{v.employee.role}</div>
-                  <div className="text-xs" style={{ color: brand.accentRed }}>
-                    Back on{" "}
-                    {new Date(v.end).toLocaleDateString("en-US", {
-                      month: "long",
-                      day: "numeric",
-                    })}
-                  </div>
-                </div>
-                <Badge tone="info" className="ml-auto">
-                  {v.type} Leave
-                </Badge>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-gray-500">
-            Everyone is currently in the office.
-          </p>
-        )}
-      </CardBody>
-    </Card>
-  );
-}
+//   return (
+//     <Card>
+//       <CardBody>
+//         <SimpleHeader title="Vacation & Leave List" />
+//         <h3
+//           className="font-semibold mb-3 flex items-center gap-2"
+//           style={{ color: brand.primary }}
+//         >
+//           <Plane size={18} /> Currently on Leave
+//         </h3>
+//         {currentVacations.length > 0 ? (
+//           <ul className="space-y-3">
+//             {currentVacations.map((v) => (
+//               <li
+//                 key={v.employee.id}
+//                 className="p-3 rounded-xl border flex items-center gap-3"
+//                 style={{ borderColor: brand.border }}
+//               >
+//                 <img
+//                   src={v.employee.photo}
+//                   alt={v.employee.name}
+//                   className="w-10 h-10 rounded-full object-cover"
+//                 />
+//                 <div>
+//                   <div className="font-medium">{v.employee.name}</div>
+//                   <div className="text-xs text-gray-500">{v.employee.role}</div>
+//                   <div className="text-xs" style={{ color: brand.accentRed }}>
+//                     Back on{" "}
+//                     {new Date(v.end).toLocaleDateString("en-US", {
+//                       month: "long",
+//                       day: "numeric",
+//                     })}
+//                   </div>
+//                 </div>
+//                 <Badge tone="info" className="ml-auto">
+//                   {v.type} Leave
+//                 </Badge>
+//               </li>
+//             ))}
+//           </ul>
+//         ) : (
+//           <p className="text-sm text-gray-500">
+//             Everyone is currently in the office.
+//           </p>
+//         )}
+//       </CardBody>
+//     </Card>
+//   );
+// }
 
 // function Offboarding() {
 //   const [offboardingList, setOffboardingList] = useState([
@@ -1385,374 +1403,374 @@ function VacationList({ vacations, people }) {
 //   );
 // }
 
-function Attendance({ people, role, currentUser }) {
-  const [selectedEmployee, setSelectedEmployee] = useState(currentUser);
-  const [status, setStatus] = useState("Ready to Check In");
-  const [lastCheckIn, setLastCheckIn] = useState(null);
-  const [todaysCheckIns, setTodaysCheckIns] = useState([
-    {
-      employeeId: 30,
-      name: "Omar Nasser",
-      time: "09:05:12 AM",
-      location: "25.1972, 55.2744",
-      type: "Field / External",
-    },
-    {
-      employeeId: 23,
-      name: "Anne Lacad",
-      time: "09:15:30 AM",
-      location: "25.2048, 55.2708",
-      type: "Office",
-    },
-  ]);
-  const lateShiftEmployees = useMemo(
-    () => people.filter((p) => p.lateShift),
-    [people]
-  );
+// function Attendance({ people, role, currentUser }) {
+//   const [selectedEmployee, setSelectedEmployee] = useState(currentUser);
+//   const [status, setStatus] = useState("Ready to Check In");
+//   const [lastCheckIn, setLastCheckIn] = useState(null);
+//   const [todaysCheckIns, setTodaysCheckIns] = useState([
+//     {
+//       employeeId: 30,
+//       name: "Omar Nasser",
+//       time: "09:05:12 AM",
+//       location: "25.1972, 55.2744",
+//       type: "Field / External",
+//     },
+//     {
+//       employeeId: 23,
+//       name: "Anne Lacad",
+//       time: "09:15:30 AM",
+//       location: "25.2048, 55.2708",
+//       type: "Office",
+//     },
+//   ]);
+//   const lateShiftEmployees = useMemo(
+//     () => people.filter((p) => p.lateShift),
+//     [people]
+//   );
 
-  useEffect(() => {
-    setSelectedEmployee(currentUser);
-    setStatus("Ready to Check In");
-    setLastCheckIn(null);
-  }, [currentUser]);
+//   useEffect(() => {
+//     setSelectedEmployee(currentUser);
+//     setStatus("Ready to Check In");
+//     setLastCheckIn(null);
+//   }, [currentUser]);
 
-  const haversineDistance = (coords1, coords2) => {
-    const toRad = (v) => (v * Math.PI) / 180;
-    const R = 6371;
-    const dLat = toRad(coords2.latitude - coords1.latitude);
-    const dLon = toRad(coords2.longitude - coords1.longitude);
-    const a =
-      Math.sin(dLat / 2) ** 2 +
-      Math.cos(toRad(coords1.latitude)) *
-        Math.cos(toRad(coords2.latitude)) *
-        Math.sin(dLon / 2) ** 2;
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  };
+//   const haversineDistance = (coords1, coords2) => {
+//     const toRad = (v) => (v * Math.PI) / 180;
+//     const R = 6371;
+//     const dLat = toRad(coords2.latitude - coords1.latitude);
+//     const dLon = toRad(coords2.longitude - coords1.longitude);
+//     const a =
+//       Math.sin(dLat / 2) ** 2 +
+//       Math.cos(toRad(coords1.latitude)) *
+//         Math.cos(toRad(coords2.latitude)) *
+//         Math.sin(dLon / 2) ** 2;
+//     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+//   };
 
-  const getLocation = (action) => {
-    if (!navigator.geolocation) {
-      alert("Geolocation is not supported by your browser.");
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const { latitude, longitude } = pos.coords;
-        const distance = haversineDistance(OFFICE_LOCATION, {
-          latitude,
-          longitude,
-        });
-        const locationType =
-          distance <= GEOLOCATION_THRESHOLD_KM ? "Office" : "Field / External";
-        const timestamp = new Date().toLocaleTimeString();
-        const locationString = `${latitude.toFixed(4)}, ${longitude.toFixed(
-          4
-        )}`;
+//   const getLocation = (action) => {
+//     if (!navigator.geolocation) {
+//       alert("Geolocation is not supported by your browser.");
+//       return;
+//     }
+//     navigator.geolocation.getCurrentPosition(
+//       (pos) => {
+//         const { latitude, longitude } = pos.coords;
+//         const distance = haversineDistance(OFFICE_LOCATION, {
+//           latitude,
+//           longitude,
+//         });
+//         const locationType =
+//           distance <= GEOLOCATION_THRESHOLD_KM ? "Office" : "Field / External";
+//         const timestamp = new Date().toLocaleTimeString();
+//         const locationString = `${latitude.toFixed(4)}, ${longitude.toFixed(
+//           4
+//         )}`;
 
-        if (action === "checkIn") {
-          const checkInData = {
-            employeeId: selectedEmployee.id,
-            name: selectedEmployee.name,
-            time: timestamp,
-            location: locationString,
-            type: locationType,
-          };
-          setTodaysCheckIns((prev) => [
-            ...prev.filter((c) => c.employeeId !== selectedEmployee.id),
-            checkInData,
-          ]);
-          setLastCheckIn(`${timestamp} (${locationType})`);
-          setStatus("Checked In");
-          alert(`Checked In at ${timestamp} from ${locationType} location.`);
-        } else {
-          setStatus("Ready to Check In");
-          alert(`Checked Out at ${timestamp} from ${locationType} location.`);
-        }
-      },
-      (err) => alert(`Geolocation Error: ${err.message}`),
-      { enableHighAccuracy: true }
-    );
-  };
+//         if (action === "checkIn") {
+//           const checkInData = {
+//             employeeId: selectedEmployee.id,
+//             name: selectedEmployee.name,
+//             time: timestamp,
+//             location: locationString,
+//             type: locationType,
+//           };
+//           setTodaysCheckIns((prev) => [
+//             ...prev.filter((c) => c.employeeId !== selectedEmployee.id),
+//             checkInData,
+//           ]);
+//           setLastCheckIn(`${timestamp} (${locationType})`);
+//           setStatus("Checked In");
+//           alert(`Checked In at ${timestamp} from ${locationType} location.`);
+//         } else {
+//           setStatus("Ready to Check In");
+//           alert(`Checked Out at ${timestamp} from ${locationType} location.`);
+//         }
+//       },
+//       (err) => alert(`Geolocation Error: ${err.message}`),
+//       { enableHighAccuracy: true }
+//     );
+//   };
 
-  return (
-    <div className="space-y-6">
-      <Card>
-        <CardBody>
-          <SimpleHeader title="Employee Attendance" />
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              {role === "hr_manager" && (
-                <div className="mb-4">
-                  <h3
-                    className="font-semibold mb-2"
-                    style={{ color: brand.primary }}
-                  >
-                    Select Employee
-                  </h3>
-                  <Select
-                    value={selectedEmployee.id}
-                    onChange={(e) =>
-                      setSelectedEmployee(
-                        people.find((p) => p.id === parseInt(e.target.value))
-                      )
-                    }
-                  >
-                    {people.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name} ({p.role})
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-              )}
-              <div
-                className="p-4 rounded-xl border"
-                style={{ borderColor: brand.border }}
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <img
-                    src={selectedEmployee.photo}
-                    alt={selectedEmployee.name}
-                    className="w-12 h-12 rounded-full object-cover"
-                  />
-                  <div>
-                    <div className="font-medium">{selectedEmployee.name}</div>
-                    <div className="text-xs text-gray-500">
-                      {selectedEmployee.role}
-                    </div>
-                  </div>
-                </div>
-                <div className="text-sm">
-                  <p>
-                    <strong>Status:</strong>{" "}
-                    <Badge
-                      tone={status === "Checked In" ? "success" : "default"}
-                    >
-                      {status}
-                    </Badge>
-                  </p>
-                  <p className="mt-2">
-                    <strong>Last Check In:</strong> {lastCheckIn || "N/A"}
-                  </p>
-                </div>
-                <div className="mt-4 flex gap-3">
-                  <Button
-                    v="primary"
-                    onClick={() => getLocation("checkIn")}
-                    disabled={status === "Checked In"}
-                  >
-                    Check In
-                  </Button>
-                  <Button
-                    v="outline"
-                    onClick={() => getLocation("checkOut")}
-                    disabled={status !== "Checked In"}
-                  >
-                    Check Out
-                  </Button>
-                </div>
-              </div>
-            </div>
-            <div>
-              <h3
-                className="font-semibold mb-3 flex items-center gap-2"
-                style={{ color: brand.primary }}
-              >
-                <MapPin size={18} /> Last Recorded Location
-              </h3>
-              <div
-                className="p-3 rounded-xl border"
-                style={{ borderColor: brand.border }}
-              >
-                <p className="text-sm text-gray-500 mb-2">
-                  {selectedEmployee.name}'s last recorded location on{" "}
-                  {selectedEmployee.attendance[0].date}:
-                </p>
-                <img
-                  src={`https://placehold.co/400x250/E9F3FF/00205B?text=Location+Map`}
-                  alt="Map"
-                  className="w-full rounded-lg"
-                />
-                <p className="text-xs text-gray-500 mt-2">
-                  Coordinates: {selectedEmployee.attendance[0].location}
-                </p>
-              </div>
-            </div>
-          </div>
-        </CardBody>
-      </Card>
-      {role === "hr_manager" && (
-        <div className="grid md:grid-cols-2 gap-6">
-          <Card>
-            <CardBody>
-              <h3
-                className="font-semibold mb-3 flex items-center gap-2"
-                style={{ color: brand.primary }}
-              >
-                <CalendarCheck size={18} /> Today's Check-ins
-              </h3>
-              {todaysCheckIns.length > 0 ? (
-                <ul className="space-y-2 text-sm max-h-48 overflow-y-auto">
-                  {todaysCheckIns.map((c) => (
-                    <li
-                      key={c.employeeId}
-                      className="p-2 border-b"
-                      style={{ borderColor: brand.border }}
-                    >
-                      <div className="font-medium">{c.name}</div>
-                      <div className="text-xs text-gray-500">
-                        Time: {c.time} | Type: {c.type}
-                      </div>
-                      <div className="text-xs text-gray-400">
-                        Location: {c.location}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm text-gray-500">
-                  No one has checked in yet today.
-                </p>
-              )}
-            </CardBody>
-          </Card>
-          <Card>
-            <CardBody>
-              <h3
-                className="font-semibold mb-3 flex items-center gap-2"
-                style={{ color: brand.primary }}
-              >
-                <Moon size={18} /> Employees on Late Shift
-              </h3>
-              <ul className="space-y-2 max-h-48 overflow-y-auto">
-                {lateShiftEmployees.map((p) => (
-                  <li
-                    key={p.id}
-                    className="p-2 rounded-xl border flex items-center justify-between"
-                    style={{ borderColor: brand.border }}
-                  >
-                    <div className="flex items-center gap-2">
-                      <img
-                        src={p.photo}
-                        alt={p.name}
-                        className="w-8 h-8 rounded-full object-cover"
-                      />
-                      <div>
-                        <div className="text-sm font-medium">{p.name}</div>
-                        <div className="text-xs text-gray-500">{p.role}</div>
-                      </div>
-                    </div>
-                    <Badge tone="info">Scheduled Late</Badge>
-                  </li>
-                ))}
-              </ul>
-            </CardBody>
-          </Card>
-        </div>
-      )}
-    </div>
-  );
-}
+//   return (
+//     <div className="space-y-6">
+//       <Card>
+//         <CardBody>
+//           <SimpleHeader title="Employee Attendance" />
+//           <div className="grid md:grid-cols-2 gap-6">
+//             <div>
+//               {role === "hr_manager" && (
+//                 <div className="mb-4">
+//                   <h3
+//                     className="font-semibold mb-2"
+//                     style={{ color: brand.primary }}
+//                   >
+//                     Select Employee
+//                   </h3>
+//                   <Select
+//                     value={selectedEmployee.id}
+//                     onChange={(e) =>
+//                       setSelectedEmployee(
+//                         people.find((p) => p.id === parseInt(e.target.value))
+//                       )
+//                     }
+//                   >
+//                     {people.map((p) => (
+//                       <option key={p.id} value={p.id}>
+//                         {p.name} ({p.role})
+//                       </option>
+//                     ))}
+//                   </Select>
+//                 </div>
+//               )}
+//               <div
+//                 className="p-4 rounded-xl border"
+//                 style={{ borderColor: brand.border }}
+//               >
+//                 <div className="flex items-center gap-3 mb-3">
+//                   <img
+//                     src={selectedEmployee.photo}
+//                     alt={selectedEmployee.name}
+//                     className="w-12 h-12 rounded-full object-cover"
+//                   />
+//                   <div>
+//                     <div className="font-medium">{selectedEmployee.name}</div>
+//                     <div className="text-xs text-gray-500">
+//                       {selectedEmployee.role}
+//                     </div>
+//                   </div>
+//                 </div>
+//                 <div className="text-sm">
+//                   <p>
+//                     <strong>Status:</strong>{" "}
+//                     <Badge
+//                       tone={status === "Checked In" ? "success" : "default"}
+//                     >
+//                       {status}
+//                     </Badge>
+//                   </p>
+//                   <p className="mt-2">
+//                     <strong>Last Check In:</strong> {lastCheckIn || "N/A"}
+//                   </p>
+//                 </div>
+//                 <div className="mt-4 flex gap-3">
+//                   <Button
+//                     v="primary"
+//                     onClick={() => getLocation("checkIn")}
+//                     disabled={status === "Checked In"}
+//                   >
+//                     Check In
+//                   </Button>
+//                   <Button
+//                     v="outline"
+//                     onClick={() => getLocation("checkOut")}
+//                     disabled={status !== "Checked In"}
+//                   >
+//                     Check Out
+//                   </Button>
+//                 </div>
+//               </div>
+//             </div>
+//             <div>
+//               <h3
+//                 className="font-semibold mb-3 flex items-center gap-2"
+//                 style={{ color: brand.primary }}
+//               >
+//                 <MapPin size={18} /> Last Recorded Location
+//               </h3>
+//               <div
+//                 className="p-3 rounded-xl border"
+//                 style={{ borderColor: brand.border }}
+//               >
+//                 <p className="text-sm text-gray-500 mb-2">
+//                   {selectedEmployee.name}'s last recorded location on{" "}
+//                   {selectedEmployee.attendance[0].date}:
+//                 </p>
+//                 <img
+//                   src={`https://placehold.co/400x250/E9F3FF/00205B?text=Location+Map`}
+//                   alt="Map"
+//                   className="w-full rounded-lg"
+//                 />
+//                 <p className="text-xs text-gray-500 mt-2">
+//                   Coordinates: {selectedEmployee.attendance[0].location}
+//                 </p>
+//               </div>
+//             </div>
+//           </div>
+//         </CardBody>
+//       </Card>
+//       {role === "hr_manager" && (
+//         <div className="grid md:grid-cols-2 gap-6">
+//           <Card>
+//             <CardBody>
+//               <h3
+//                 className="font-semibold mb-3 flex items-center gap-2"
+//                 style={{ color: brand.primary }}
+//               >
+//                 <CalendarCheck size={18} /> Today's Check-ins
+//               </h3>
+//               {todaysCheckIns.length > 0 ? (
+//                 <ul className="space-y-2 text-sm max-h-48 overflow-y-auto">
+//                   {todaysCheckIns.map((c) => (
+//                     <li
+//                       key={c.employeeId}
+//                       className="p-2 border-b"
+//                       style={{ borderColor: brand.border }}
+//                     >
+//                       <div className="font-medium">{c.name}</div>
+//                       <div className="text-xs text-gray-500">
+//                         Time: {c.time} | Type: {c.type}
+//                       </div>
+//                       <div className="text-xs text-gray-400">
+//                         Location: {c.location}
+//                       </div>
+//                     </li>
+//                   ))}
+//                 </ul>
+//               ) : (
+//                 <p className="text-sm text-gray-500">
+//                   No one has checked in yet today.
+//                 </p>
+//               )}
+//             </CardBody>
+//           </Card>
+//           <Card>
+//             <CardBody>
+//               <h3
+//                 className="font-semibold mb-3 flex items-center gap-2"
+//                 style={{ color: brand.primary }}
+//               >
+//                 <Moon size={18} /> Employees on Late Shift
+//               </h3>
+//               <ul className="space-y-2 max-h-48 overflow-y-auto">
+//                 {lateShiftEmployees.map((p) => (
+//                   <li
+//                     key={p.id}
+//                     className="p-2 rounded-xl border flex items-center justify-between"
+//                     style={{ borderColor: brand.border }}
+//                   >
+//                     <div className="flex items-center gap-2">
+//                       <img
+//                         src={p.photo}
+//                         alt={p.name}
+//                         className="w-8 h-8 rounded-full object-cover"
+//                       />
+//                       <div>
+//                         <div className="text-sm font-medium">{p.name}</div>
+//                         <div className="text-xs text-gray-500">{p.role}</div>
+//                       </div>
+//                     </div>
+//                     <Badge tone="info">Scheduled Late</Badge>
+//                   </li>
+//                 ))}
+//               </ul>
+//             </CardBody>
+//           </Card>
+//         </div>
+//       )}
+//     </div>
+//   );
+// }
 
-function TrainingPaths({ people, catalog, role, currentUser }) {
-  const [selectedEmployee, setSelectedEmployee] = useState(currentUser);
-  useEffect(() => {
-    setSelectedEmployee(currentUser);
-  }, [currentUser]);
+// function TrainingPaths({ people, catalog, role, currentUser }) {
+//   const [selectedEmployee, setSelectedEmployee] = useState(currentUser);
+//   useEffect(() => {
+//     setSelectedEmployee(currentUser);
+//   }, [currentUser]);
 
-  const employeeTraining = useMemo(() => {
-    return selectedEmployee.training.map((t) => {
-      const course = catalog.find((c) => c.id === t.id);
-      return { ...course, progress: t.progress };
-    });
-  }, [selectedEmployee, catalog]);
+//   const employeeTraining = useMemo(() => {
+//     return selectedEmployee.training.map((t) => {
+//       const course = catalog.find((c) => c.id === t.id);
+//       return { ...course, progress: t.progress };
+//     });
+//   }, [selectedEmployee, catalog]);
 
-  return (
-    <Card>
-      <CardBody>
-        <SimpleHeader
-          title={
-            role === "agent" ? "My Training Path" : "Employee Training Paths"
-          }
-        />
-        <div
-          className={role === "hr_manager" ? "grid md:grid-cols-3 gap-6" : ""}
-        >
-          {role === "hr_manager" && (
-            <div className="md:col-span-1">
-              <h3
-                className="font-semibold mb-3"
-                style={{ color: brand.primary }}
-              >
-                Select Employee
-              </h3>
-              <Select
-                value={selectedEmployee.id}
-                onChange={(e) =>
-                  setSelectedEmployee(
-                    people.find((p) => p.id === parseInt(e.target.value))
-                  )
-                }
-              >
-                {people.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name} ({p.role})
-                  </option>
-                ))}
-              </Select>
-            </div>
-          )}
-          <div className={role === "hr_manager" ? "md:col-span-2" : ""}>
-            <h3
-              className="font-semibold mb-3 flex items-center gap-2"
-              style={{ color: brand.primary }}
-            >
-              <GraduationCap size={18} /> {selectedEmployee.name}'s Learning
-              Path
-            </h3>
-            {employeeTraining.length === 0 ? (
-              <p className="text-sm text-gray-500">
-                No training courses assigned.
-              </p>
-            ) : (
-              <ul className="space-y-3">
-                {employeeTraining.map((course) => (
-                  <li
-                    key={course.id}
-                    className="p-3 rounded-xl border"
-                    style={{ borderColor: brand.border }}
-                  >
-                    <div className="font-medium">{course.title}</div>
-                    <div className="text-xs text-gray-500">
-                      {course.area} • {course.level}
-                    </div>
-                    <div className="mt-2 h-2 rounded-full bg-gray-200">
-                      <div
-                        className="h-full rounded-full"
-                        style={{
-                          width: `${course.progress}%`,
-                          background: brand.primary,
-                        }}
-                      />
-                    </div>
-                    <div className="text-xs text-gray-400 mt-1">
-                      {course.progress}% Complete
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div className="mt-4">
-              <Button v="primary">
-                <CalendarDays size={16} className="inline mr-1" /> Sync with
-                Bitrix24 Calendar
-              </Button>
-            </div>
-          </div>
-        </div>
-      </CardBody>
-    </Card>
-  );
-}
+//   return (
+//     <Card>
+//       <CardBody>
+//         <SimpleHeader
+//           title={
+//             role === "agent" ? "My Training Path" : "Employee Training Paths"
+//           }
+//         />
+//         <div
+//           className={role === "hr_manager" ? "grid md:grid-cols-3 gap-6" : ""}
+//         >
+//           {role === "hr_manager" && (
+//             <div className="md:col-span-1">
+//               <h3
+//                 className="font-semibold mb-3"
+//                 style={{ color: brand.primary }}
+//               >
+//                 Select Employee
+//               </h3>
+//               <Select
+//                 value={selectedEmployee.id}
+//                 onChange={(e) =>
+//                   setSelectedEmployee(
+//                     people.find((p) => p.id === parseInt(e.target.value))
+//                   )
+//                 }
+//               >
+//                 {people.map((p) => (
+//                   <option key={p.id} value={p.id}>
+//                     {p.name} ({p.role})
+//                   </option>
+//                 ))}
+//               </Select>
+//             </div>
+//           )}
+//           <div className={role === "hr_manager" ? "md:col-span-2" : ""}>
+//             <h3
+//               className="font-semibold mb-3 flex items-center gap-2"
+//               style={{ color: brand.primary }}
+//             >
+//               <GraduationCap size={18} /> {selectedEmployee.name}'s Learning
+//               Path
+//             </h3>
+//             {employeeTraining.length === 0 ? (
+//               <p className="text-sm text-gray-500">
+//                 No training courses assigned.
+//               </p>
+//             ) : (
+//               <ul className="space-y-3">
+//                 {employeeTraining.map((course) => (
+//                   <li
+//                     key={course.id}
+//                     className="p-3 rounded-xl border"
+//                     style={{ borderColor: brand.border }}
+//                   >
+//                     <div className="font-medium">{course.title}</div>
+//                     <div className="text-xs text-gray-500">
+//                       {course.area} • {course.level}
+//                     </div>
+//                     <div className="mt-2 h-2 rounded-full bg-gray-200">
+//                       <div
+//                         className="h-full rounded-full"
+//                         style={{
+//                           width: `${course.progress}%`,
+//                           background: brand.primary,
+//                         }}
+//                       />
+//                     </div>
+//                     <div className="text-xs text-gray-400 mt-1">
+//                       {course.progress}% Complete
+//                     </div>
+//                   </li>
+//                 ))}
+//               </ul>
+//             )}
+//             <div className="mt-4">
+//               <Button v="primary">
+//                 <CalendarDays size={16} className="inline mr-1" /> Sync with
+//                 Bitrix24 Calendar
+//               </Button>
+//             </div>
+//           </div>
+//         </div>
+//       </CardBody>
+//     </Card>
+//   );
+// }
 
 // function OnboardingEnhanced() {
 //   const [tab, setTab] = useState("joiners");
@@ -2216,79 +2234,173 @@ function TrainingPaths({ people, catalog, role, currentUser }) {
 //   );
 // }
 
-function Directory({ role, people, onEdit }) {
-  const [q, setQ] = useState("");
-  const rows = people.filter(
-    (p) =>
-      p.name.toLowerCase().includes(q.toLowerCase()) ||
-      p.role.toLowerCase().includes(q.toLowerCase())
-  );
 
-  return (
-    <Card>
-      <CardBody>
-        <SimpleHeader title="Employee Directory" />
-        <Input
-          placeholder="Search name or role..."
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          c="mb-4"
-        />
-        <ul className="grid md:grid-cols-2 gap-4">
-          {rows.map((p) => (
-            <li
-              key={p.id}
-              className="p-3 rounded-xl border"
-              style={{ borderColor: brand.border }}
-            >
-              <div className="flex items-center gap-3">
-                <img
-                  src={p.photo}
-                  alt={p.name}
-                  className="w-12 h-12 rounded-full object-cover"
-                />
-                <div>
-                  <div className="font-medium">{p.name}</div>
-                  <div className="text-xs text-gray-500">
-                    {p.role} | {p.department}
-                  </div>
-                  <div className="text-xs text-gray-400 mt-1">
-                    DOJ: {p.hireDate}
-                  </div>
-                  <div className="text-xs text-gray-400 mt-1">
-                    Team: {p?.team}
-                  </div>
-                </div>
-              </div>
-              {role === "hr_manager" && (
-                <div
-                  className="mt-3 p-2 rounded-lg text-xs"
-                  style={{
-                    background: brand.panel,
-                    border: `1px solid ${brand.border}`,
-                  }}
-                >
-                  <div className="flex justify-between items-center">
-                    <strong style={{ color: brand.primary }}>HR Notes:</strong>
-                    <Button
-                      v="subtle"
-                      c="py-1 px-2 text-xs"
-                      onClick={() => onEdit(p)}
-                    >
-                      <Edit size={12} className="inline mr-1" />
-                      Edit Sensitive Info
-                    </Button>
-                  </div>
-                  <p className="text-gray-600 mt-1">{p.compensationNotes}</p>
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-      </CardBody>
-    </Card>
-  );
-}
+// function HRTraining({ people, catalog, currentUser }) {
+//   // Shuru mein, list ke pehle employee ko select kar lo ya current user ko
+//   const [selectedEmployee, setSelectedEmployee] = useState(people[0] || currentUser);
+
+//   useEffect(() => {
+//     // Agar people ki list badalti hai, to pehle employee ko select kar lo
+//     if (people && people.length > 0) {
+//         setSelectedEmployee(people[0]);
+//     }
+//   }, [people]);
+
+//   const employeeTraining = useMemo(() => {
+//     if (!selectedEmployee || !selectedEmployee.training) {
+//       return [];
+//     }
+//     return selectedEmployee.training.map((t) => {
+//       const course = catalog.find((c) => c.id === t.id);
+//       return { ...course, progress: t.progress || 0 }; // Default progress to 0
+//     });
+//   }, [selectedEmployee, catalog]);
+
+//   return (
+//     <Card>
+//       <CardBody>
+//         <SimpleHeader title="Manage Employee Training Paths" />
+//         <div className="grid md:grid-cols-3 gap-6">
+//           {/* "Select Employee" wala dropdown HR ko hamesha dikhega */}
+//           <div className="md:col-span-1">
+//             <h3 className="font-semibold mb-3" style={{ color: brand.primary }}>
+//               Select Employee
+//             </h3>
+//             <Select
+//               value={selectedEmployee.id}
+//               onChange={(e) =>
+//                 setSelectedEmployee(
+//                   people.find((p) => p.id === parseInt(e.target.value))
+//                 )
+//               }
+//             >
+//               {people.map((p) => (
+//                 <option key={p.id} value={p.id}>
+//                   {p.name} ({p.role})
+//                 </option>
+//               ))}
+//             </Select>
+//           </div>
+
+//           {/* Selected employee ki training details */}
+//           <div className="md:col-span-2">
+//             <h3 className="font-semibold mb-3 flex items-center gap-2" style={{ color: brand.primary }}>
+//               <GraduationCap size={18} /> {selectedEmployee.name}'s Learning Path
+//             </h3>
+//             {employeeTraining.length === 0 ? (
+//               <p className="text-sm text-gray-500">
+//                 No training courses assigned to this employee.
+//               </p>
+//             ) : (
+//               <ul className="space-y-3">
+//                 {employeeTraining.map((course) => (
+//                   <li key={course.id} className="p-3 rounded-xl border" style={{ borderColor: brand.border }}>
+//                     <div className="font-medium">{course.title}</div>
+//                     <div className="text-xs text-gray-500">{course.area} • {course.level}</div>
+//                     <div className="mt-2 h-2 rounded-full bg-gray-200">
+//                       <div
+//                         className="h-full rounded-full"
+//                         style={{
+//                           width: `${course.progress}%`,
+//                           background: brand.primary,
+//                         }}
+//                       />
+//                     </div>
+//                     <div className="text-xs text-gray-400 mt-1">{course.progress}% Complete</div>
+//                   </li>
+//                 ))}
+//               </ul>
+//             )}
+//             <div className="mt-4 flex gap-2">
+//               <Button>
+//                 Assign New Course
+//               </Button>
+//                <Button v="outline">
+//                 View Progress Report
+//               </Button>
+//             </div>
+//           </div>
+//         </div>
+//       </CardBody>
+//     </Card>
+//   );
+// }
+
+
+
+// function Directory({ role, people, onEdit }) {
+//   const [q, setQ] = useState("");
+//   const rows = people.filter(
+//     (p) =>
+//       p.name.toLowerCase().includes(q.toLowerCase()) ||
+//       p.role.toLowerCase().includes(q.toLowerCase())
+//   );
+
+//   return (
+//     <Card>
+//       <CardBody>
+//         <SimpleHeader title="Employee Directory" />
+//         <Input
+//           placeholder="Search name or role..."
+//           value={q}
+//           onChange={(e) => setQ(e.target.value)}
+//           c="mb-4"
+//         />
+//         <ul className="grid md:grid-cols-2 gap-4">
+//           {rows.map((p) => (
+//             <li
+//               key={p.id}
+//               className="p-3 rounded-xl border"
+//               style={{ borderColor: brand.border }}
+//             >
+//               <div className="flex items-center gap-3">
+//                 <img
+//                   src={p.photo}
+//                   alt={p.name}
+//                   className="w-12 h-12 rounded-full object-cover"
+//                 />
+//                 <div>
+//                   <div className="font-medium">{p.name}</div>
+//                   <div className="text-xs text-gray-500">
+//                     {p.role} | {p.department}
+//                   </div>
+//                   <div className="text-xs text-gray-400 mt-1">
+//                     DOJ: {p.hireDate}
+//                   </div>
+//                   <div className="text-xs text-gray-400 mt-1">
+//                     Team: {p?.team}
+//                   </div>
+//                 </div>
+//               </div>
+//               {role === "hr_manager" && (
+//                 <div
+//                   className="mt-3 p-2 rounded-lg text-xs"
+//                   style={{
+//                     background: brand.panel,
+//                     border: `1px solid ${brand.border}`,
+//                   }}
+//                 >
+//                   <div className="flex justify-between items-center">
+//                     <strong style={{ color: brand.primary }}>HR Notes:</strong>
+//                     <Button
+//                       v="subtle"
+//                       c="py-1 px-2 text-xs"
+//                       onClick={() => onEdit(p)}
+//                     >
+//                       <Edit size={12} className="inline mr-1" />
+//                       Edit Sensitive Info
+//                     </Button>
+//                   </div>
+//                   <p className="text-gray-600 mt-1">{p.compensationNotes}</p>
+//                 </div>
+//               )}
+//             </li>
+//           ))}
+//         </ul>
+//       </CardBody>
+//     </Card>
+//   );
+// }
 
 /*************************************
  * Unchanged / Minor Change Components
@@ -3824,92 +3936,92 @@ function WishTemplateModal({ person, type, onClose }) {
 //   );
 // }
 
-function ApprovalsCenter({ requests, setRequests }) {
-  const pending = requests.filter((r) => /Pending/.test(r.status));
-  const act = (id, action) => {
-    setRequests((prev) =>
-      prev.map((r) => {
-        if (r.id !== id) return r;
-        const user = people.find((p) => p.id === r.userId);
-        let pathKey = `leave_${user.department}`;
-        if (!approvalPaths[pathKey]) pathKey = "leave_default";
+// function ApprovalsCenter({ requests, setRequests }) {
+//   const pending = requests.filter((r) => /Pending/.test(r.status));
+//   const act = (id, action) => {
+//     setRequests((prev) =>
+//       prev.map((r) => {
+//         if (r.id !== id) return r;
+//         const user = people.find((p) => p.id === r.userId);
+//         let pathKey = `leave_${user.department}`;
+//         if (!approvalPaths[pathKey]) pathKey = "leave_default";
 
-        const kindMap = {
-          "NOC Certificate": "noc",
-          "Salary Certificate": "salary",
-          Onboarding: "onboarding",
-          Offboarding: "offboarding",
-          "Leave Application": pathKey,
-        };
-        const kind = Object.keys(kindMap).find((k) => r.type.startsWith(k));
-        const path = approvalPaths[kindMap[kind]];
+//         const kindMap = {
+//           "NOC Certificate": "noc",
+//           "Salary Certificate": "salary",
+//           Onboarding: "onboarding",
+//           Offboarding: "offboarding",
+//           "Leave Application": pathKey,
+//         };
+//         const kind = Object.keys(kindMap).find((k) => r.type.startsWith(k));
+//         const path = approvalPaths[kindMap[kind]];
 
-        if (action === "approve") {
-          const next = nextStatus(r.status, path);
-          alert(`Request ${id} approved. Next status: ${next}`);
-          if (next === "Final Approved")
-            return {
-              ...r,
-              status: next,
-              downloadable: true,
-              remarks: "Final approval complete",
-            };
-          return {
-            ...r,
-            status: next,
-            remarks: `Approved, pending ${next.split(" ")[0]}`,
-          };
-        }
-        alert(`Request ${id} rejected.`);
-        return { ...r, status: "Rejected", remarks: "Rejected by approver" };
-      })
-    );
-  };
-  return (
-    <Card>
-      <CardBody>
-        <SimpleHeader title="Approvals Center" />
-        {pending.length === 0 ? (
-          <div className="text-sm text-gray-500">
-            No items awaiting your approval.
-          </div>
-        ) : (
-          <ul className="space-y-3">
-            {pending.map((p) => (
-              <li
-                key={p.id}
-                className="p-3 rounded-xl border"
-                style={{ borderColor: brand.border }}
-              >
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <div>
-                    <div className="font-medium">
-                      {p.type} for {people.find((u) => u.id === p.userId)?.name}
-                    </div>
-                    <div className="text-xs text-gray-500">
-                      ID: {p.id} • Assigned to: {p.assignee} • {p.date}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Badge tone="warn">{p.status}</Badge>
-                    <Button v="subtle" onClick={() => act(p.id, "approve")}>
-                      <CheckCircle2 size={14} className="inline mr-1" />
-                      Approve
-                    </Button>
-                    <Button v="danger" onClick={() => act(p.id, "reject")}>
-                      <CircleAlert size={14} className="inline mr-1" />
-                      Reject
-                    </Button>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </CardBody>
-    </Card>
-  );
-}
+//         if (action === "approve") {
+//           const next = nextStatus(r.status, path);
+//           alert(`Request ${id} approved. Next status: ${next}`);
+//           if (next === "Final Approved")
+//             return {
+//               ...r,
+//               status: next,
+//               downloadable: true,
+//               remarks: "Final approval complete",
+//             };
+//           return {
+//             ...r,
+//             status: next,
+//             remarks: `Approved, pending ${next.split(" ")[0]}`,
+//           };
+//         }
+//         alert(`Request ${id} rejected.`);
+//         return { ...r, status: "Rejected", remarks: "Rejected by approver" };
+//       })
+//     );
+//   };
+//   return (
+//     <Card>
+//       <CardBody>
+//         <SimpleHeader title="Approvals Center" />
+//         {pending.length === 0 ? (
+//           <div className="text-sm text-gray-500">
+//             No items awaiting your approval.
+//           </div>
+//         ) : (
+//           <ul className="space-y-3">
+//             {pending.map((p) => (
+//               <li
+//                 key={p.id}
+//                 className="p-3 rounded-xl border"
+//                 style={{ borderColor: brand.border }}
+//               >
+//                 <div className="flex items-center justify-between flex-wrap gap-2">
+//                   <div>
+//                     <div className="font-medium">
+//                       {p.type} for {people.find((u) => u.id === p.userId)?.name}
+//                     </div>
+//                     <div className="text-xs text-gray-500">
+//                       ID: {p.id} • Assigned to: {p.assignee} • {p.date}
+//                     </div>
+//                   </div>
+//                   <div className="flex items-center gap-2">
+//                     <Badge tone="warn">{p.status}</Badge>
+//                     <Button v="subtle" onClick={() => act(p.id, "approve")}>
+//                       <CheckCircle2 size={14} className="inline mr-1" />
+//                       Approve
+//                     </Button>
+//                     <Button v="danger" onClick={() => act(p.id, "reject")}>
+//                       <CircleAlert size={14} className="inline mr-1" />
+//                       Reject
+//                     </Button>
+//                   </div>
+//                 </div>
+//               </li>
+//             ))}
+//           </ul>
+//         )}
+//       </CardBody>
+//     </Card>
+//   );
+// }
 function SettingsPanel() {
   return (
     <Card>
@@ -4032,110 +4144,110 @@ function ChecklistModal({ title, employee, onClose, onUpdate }) {
   );
 }
 
-function EditSensitiveInfoModal({ person, onSave, onClose }) {
-  const [formData, setFormData] = useState(person);
+  function EditSensitiveInfoModal({ person, onSave, onClose }) { 
+    const [formData, setFormData] = useState(person);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+    const handleChange = (e) => {
+      const { name, value } = e.target;
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    };
 
-  const fieldGroups = {
-    "Personal Details": [
-      { name: "firstName", label: "First Name" },
-      { name: "lastName", label: "Last Name" },
-      { name: "secondName", label: "Second Name" },
-      { name: "email", label: "Email" },
-      { name: "phone", label: "Mobile Phone" },
-      { name: "dob", label: "Date of Birth", type: "date" },
-      { name: "nationality", label: "Nationality" },
-      { name: "notificationLang", label: "Notification Language" },
-    ],
-    "Employment Details": [
-      { name: "department", label: "Department" },
-      { name: "designation", label: "Designation" },
-      { name: "hireDate", label: "Date of Joining", type: "date" },
-      { name: "hiredBy", label: "Hired By" },
-    ],
-    "Legal & ID": [
-      { name: "passport", label: "Passport Number" },
-      { name: "labourCard", label: "Labour Card Number" },
-      { name: "labourExp", label: "Labour Card Expiration", type: "date" },
-      { name: "emiratesId", label: "Emirates ID" },
-      { name: "emiratesIdExp", label: "Emirates ID Expiration", type: "date" },
-      { name: "visa", label: "Employment VISA Number" },
-      { name: "visaExp", label: "Visa Expiration Date", type: "date" },
-    ],
-    "Professional & Access": [
-      { name: "reraCard", label: "RERA Card" },
-      { name: "reraNum", label: "RERA Number" },
-      { name: "emaarReg", label: "Emaar Registration" },
-      { name: "damacAccess", label: "DAMAC App Access" },
-    ],
-    Insurance: [
-      { name: "insurance", label: "Insurance" },
-      { name: "insuranceCard", label: "Insurance Card Number" },
-    ],
-  };
+    const fieldGroups = {
+      "Personal Details": [
+        { name: "firstName", label: "First Name" },
+        { name: "lastName", label: "Last Name" },
+        { name: "secondName", label: "Second Name" },
+        { name: "email", label: "Email" },
+        { name: "phone", label: "Mobile Phone" },
+        { name: "dob", label: "Date of Birth", type: "date" },
+        { name: "nationality", label: "Nationality" },
+        { name: "notificationLang", label: "Notification Language" },
+      ],
+      "Employment Details": [
+        { name: "department", label: "Department" },
+        { name: "designation", label: "Designation" },
+        { name: "hireDate", label: "Date of Joining", type: "date" },
+        { name: "hiredBy", label: "Hired By" },
+      ],
+      "Legal & ID": [
+        { name: "passport", label: "Passport Number" },
+        { name: "labourCard", label: "Labour Card Number" },
+        { name: "labourExp", label: "Labour Card Expiration", type: "date" },
+        { name: "emiratesId", label: "Emirates ID" },
+        { name: "emiratesIdExp", label: "Emirates ID Expiration", type: "date" },
+        { name: "visa", label: "Employment VISA Number" },
+        { name: "visaExp", label: "Visa Expiration Date", type: "date" },
+      ],
+      "Professional & Access": [
+        { name: "reraCard", label: "RERA Card" },
+        { name: "reraNum", label: "RERA Number" },
+        { name: "emaarReg", label: "Emaar Registration" },
+        { name: "damacAccess", label: "DAMAC App Access" },
+      ],
+      Insurance: [
+        { name: "insurance", label: "Insurance" },
+        { name: "insuranceCard", label: "Insurance Card Number" },
+      ],
+    };
 
-  return (
-    <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-      <div
-        className="bg-white w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl border flex flex-col"
-        style={{ borderColor: brand.border }}
-      >
+    return (
+      <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
         <div
-          className="p-4 border-b flex items-center justify-between"
+          className="bg-white w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl border flex flex-col"
           style={{ borderColor: brand.border }}
         >
-          <div className="font-semibold" style={{ color: brand.primary }}>
-            Edit Sensitive Info: {person.name}
-          </div>
-          <button
-            onClick={onClose}
-            className="p-2 rounded-lg border"
+          <div
+            className="p-4 border-b flex items-center justify-between"
             style={{ borderColor: brand.border }}
           >
-            <X size={16} />
-          </button>
-        </div>
-        <div className="p-5 overflow-y-auto">
-          {Object.entries(fieldGroups).map(([groupTitle, fields]) => (
-            <div key={groupTitle} className="mb-6">
-              <h3
-                className="text-lg font-semibold mb-3 border-b pb-2"
-                style={{ color: brand.primary, borderColor: brand.border }}
-              >
-                {groupTitle}
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {fields.map((field) => (
-                  <Field key={field.name} label={field.label}>
-                    <Input
-                      name={field.name}
-                      type={field.type || "text"}
-                      value={formData[field.name] || ""}
-                      onChange={handleChange}
-                    />
-                  </Field>
-                ))}
-              </div>
+            <div className="font-semibold" style={{ color: brand.primary }}>
+              Edit Sensitive Info: {person.name}
             </div>
-          ))}
-        </div>
-        <div
-          className="p-4 border-t flex justify-end gap-3"
-          style={{ borderColor: brand.border }}
-        >
-          <Button v="outline" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button onClick={() => onSave(formData)}>Save Changes</Button>
+            <button
+              onClick={onClose}
+              className="p-2 rounded-lg border"
+              style={{ borderColor: brand.border }}
+            >
+              <X size={16} />
+            </button>
+          </div>
+          <div className="p-5 overflow-y-auto">
+            {Object.entries(fieldGroups).map(([groupTitle, fields]) => (
+              <div key={groupTitle} className="mb-6">
+                <h3
+                  className="text-lg font-semibold mb-3 border-b pb-2"
+                  style={{ color: brand.primary, borderColor: brand.border }}
+                >
+                  {groupTitle}
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {fields.map((field) => (
+                    <Field key={field.name} label={field.label}>
+                      <Input
+                        name={field.name}
+                        type={field.type || "text"}
+                        value={formData[field.name] || ""}
+                        onChange={handleChange}
+                      />
+                    </Field>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div
+            className="p-4 border-t flex justify-end gap-3"
+            style={{ borderColor: brand.border }}
+          >
+            <Button v="outline" onClick={onClose}>
+              Cancel
+            </Button>
+            <Button onClick={() => onSave(formData)}>Save Changes</Button>
+          </div>
         </div>
       </div>
-    </div>
-  );
-}
+    );
+  }  
 
 function ContentModal({ content, onClose }) {
   if (!content) return null;

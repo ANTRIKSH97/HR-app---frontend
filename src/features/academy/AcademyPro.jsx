@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { Card, CardBody } from "../../components/ui/Card";     
 import Button from "../../components/ui/Button";
-// import SimpleHeader from "../../components/shared/SimpleHeader";
+import SimpleHeader from "../../components/shared/SimpleHeader";
 import { PlayCircle, BookOpen, Video, Download, Plus } from "lucide-react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line } from 'recharts';
 import { brand } from "../../lib/config.jsx";
@@ -28,7 +28,7 @@ function AcademyPro({ onContentSelect }) {
       <Card>
         <CardBody>
           <div className="flex items-center justify-between gap-3 flex-wrap">
-            {/* <SimpleHeader title="Academy" /> */}
+            <SimpleHeader title="Academy" />
             <div className="flex gap-2 overflow-x-auto">
               {["courses"].map((k) => (
                 <button
@@ -83,10 +83,10 @@ function AcademyPro({ onContentSelect }) {
                   <BookOpen size={14} className="inline mr-1" />
                   View
                 </Button>
-                <Button v="outline">
+                {/* <Button v="outline">
                   <Plus size={14} className="inline mr-1" />
                   Assign
-                </Button>
+                </Button> */}
               </div>
             </div>
           ))}

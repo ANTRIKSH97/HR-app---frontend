@@ -4,9 +4,11 @@ import Select from "../../components/ui/Select";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
+import SimpleHeader from "../../components/shared/SimpleHeader";
+import { brand } from "../../lib/config.jsx";
+import { people } from "../../lib/data.js";
 
-
-function Attendance({ people, role, currentUser }) {
+function Attendance({ role, currentUser }) {
   const [selectedEmployee, setSelectedEmployee] = useState(currentUser);
   const [status, setStatus] = useState("Ready to Check In");
   const [lastCheckIn, setLastCheckIn] = useState(null);
@@ -37,61 +39,57 @@ function Attendance({ people, role, currentUser }) {
     setLastCheckIn(null);
   }, [currentUser]);
 
-  const haversineDistance = (coords1, coords2) => {
-    const toRad = (v) => (v * Math.PI) / 180;
-    const R = 6371;
-    const dLat = toRad(coords2.latitude - coords1.latitude);
-    const dLon = toRad(coords2.longitude - coords1.longitude);
-    const a =
-      Math.sin(dLat / 2) ** 2 +
-      Math.cos(toRad(coords1.latitude)) *
-        Math.cos(toRad(coords2.latitude)) *
-        Math.sin(dLon / 2) ** 2;
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  };
-
-  const getLocation = (action) => {
+  // --- YAHAN BADLAV KIYA GAYA HAI ---
+  const handleAttendanceAction = (action) => {
+    // Geolocation ko abhi ke liye comment kar diya gaya hai
+    /*
     if (!navigator.geolocation) {
       alert("Geolocation is not supported by your browser.");
       return;
     }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const { latitude, longitude } = pos.coords;
-        const distance = haversineDistance(OFFICE_LOCATION, {
-          latitude,
-          longitude,
-        });
-        const locationType =
-          distance <= GEOLOCATION_THRESHOLD_KM ? "Office" : "Field / External";
-        const timestamp = new Date().toLocaleTimeString();
-        const locationString = `${latitude.toFixed(4)}, ${longitude.toFixed(
-          4
-        )}`;
+    navigator.geolocation.getCurrentPosition(...)
+    */
 
-        if (action === "checkIn") {
-          const checkInData = {
-            employeeId: selectedEmployee.id,
-            name: selectedEmployee.name,
-            time: timestamp,
-            location: locationString,
-            type: locationType,
-          };
-          setTodaysCheckIns((prev) => [
-            ...prev.filter((c) => c.employeeId !== selectedEmployee.id),
-            checkInData,
-          ]);
-          setLastCheckIn(`${timestamp} (${locationType})`);
-          setStatus("Checked In");
-          alert(`Checked In at ${timestamp} from ${locationType} location.`);
-        } else {
-          setStatus("Ready to Check In");
-          alert(`Checked Out at ${timestamp} from ${locationType} location.`);
-        }
-      },
-      (err) => alert(`Geolocation Error: ${err.message}`),
-      { enableHighAccuracy: true }
-    );
+    // Step 1: Nakli (mock) data banayein
+    const timestamp = new Date();
+    const mockLocationType = "Office (Simulated)";
+    
+    const attendancePayload = {
+      employeeId: selectedEmployee.id,
+      employeeName: selectedEmployee.name,
+      action: action === 'checkIn' ? "Check-In" : "Check-Out",
+      timestamp: timestamp.toISOString(),
+      time: timestamp.toLocaleTimeString(),
+      location: {
+        coordinates: "N/A (Simulated)",
+        type: mockLocationType,
+      }
+    };
+
+    // Step 2: Console mein saaf-suthra message dikhao
+    console.log(`--- New Attendance Log (Simulated) ---`);
+    console.log(attendancePayload);
+    
+    // Step 3: UI aur state ko update karo
+    if (action === "checkIn") {
+      const checkInData = {
+        employeeId: selectedEmployee.id,
+        name: selectedEmployee.name,
+        time: attendancePayload.time,
+        location: attendancePayload.location.coordinates,
+        type: mockLocationType,
+      };
+      setTodaysCheckIns((prev) => [
+        ...prev.filter((c) => c.employeeId !== selectedEmployee.id),
+        checkInData,
+      ]);
+      setLastCheckIn(`${attendancePayload.time} (${mockLocationType})`);
+      setStatus("Checked In");
+    } else {
+      setStatus("Ready to Check In");
+    }
+    
+    alert(`${attendancePayload.action} successful at ${attendancePayload.time}`);
   };
 
   return (
@@ -103,10 +101,7 @@ function Attendance({ people, role, currentUser }) {
             <div>
               {role === "hr_manager" && (
                 <div className="mb-4">
-                  <h3
-                    className="font-semibold mb-2"
-                    style={{ color: brand.primary }}
-                  >
+                  <h3 className="font-semibold mb-2" style={{ color: brand.primary }}>
                     Select Employee
                   </h3>
                   <Select
@@ -125,10 +120,7 @@ function Attendance({ people, role, currentUser }) {
                   </Select>
                 </div>
               )}
-              <div
-                className="p-4 rounded-xl border"
-                style={{ borderColor: brand.border }}
-              >
+              <div className="p-4 rounded-xl border" style={{ borderColor: brand.border }}>
                 <div className="flex items-center gap-3 mb-3">
                   <img
                     src={selectedEmployee.photo}
@@ -145,9 +137,7 @@ function Attendance({ people, role, currentUser }) {
                 <div className="text-sm">
                   <p>
                     <strong>Status:</strong>{" "}
-                    <Badge
-                      tone={status === "Checked In" ? "success" : "default"}
-                    >
+                    <Badge tone={status === "Checked In" ? "success" : "default"}>
                       {status}
                     </Badge>
                   </p>
@@ -158,14 +148,14 @@ function Attendance({ people, role, currentUser }) {
                 <div className="mt-4 flex gap-3">
                   <Button
                     v="primary"
-                    onClick={() => getLocation("checkIn")}
+                    onClick={() => handleAttendanceAction("checkIn")}
                     disabled={status === "Checked In"}
                   >
                     Check In
                   </Button>
                   <Button
                     v="outline"
-                    onClick={() => getLocation("checkOut")}
+                    onClick={() => handleAttendanceAction("checkOut")}
                     disabled={status !== "Checked In"}
                   >
                     Check Out
@@ -174,16 +164,10 @@ function Attendance({ people, role, currentUser }) {
               </div>
             </div>
             <div>
-              <h3
-                className="font-semibold mb-3 flex items-center gap-2"
-                style={{ color: brand.primary }}
-              >
+              <h3 className="font-semibold mb-3 flex items-center gap-2" style={{ color: brand.primary }}>
                 <MapPin size={18} /> Last Recorded Location
               </h3>
-              <div
-                className="p-3 rounded-xl border"
-                style={{ borderColor: brand.border }}
-              >
+              <div className="p-3 rounded-xl border" style={{ borderColor: brand.border }}>
                 <p className="text-sm text-gray-500 mb-2">
                   {selectedEmployee.name}'s last recorded location on{" "}
                   {selectedEmployee.attendance[0].date}:
@@ -205,20 +189,13 @@ function Attendance({ people, role, currentUser }) {
         <div className="grid md:grid-cols-2 gap-6">
           <Card>
             <CardBody>
-              <h3
-                className="font-semibold mb-3 flex items-center gap-2"
-                style={{ color: brand.primary }}
-              >
+              <h3 className="font-semibold mb-3 flex items-center gap-2" style={{ color: brand.primary }}>
                 <CalendarCheck size={18} /> Today's Check-ins
               </h3>
               {todaysCheckIns.length > 0 ? (
                 <ul className="space-y-2 text-sm max-h-48 overflow-y-auto">
                   {todaysCheckIns.map((c) => (
-                    <li
-                      key={c.employeeId}
-                      className="p-2 border-b"
-                      style={{ borderColor: brand.border }}
-                    >
+                    <li key={c.employeeId} className="p-2 border-b" style={{ borderColor: brand.border }}>
                       <div className="font-medium">{c.name}</div>
                       <div className="text-xs text-gray-500">
                         Time: {c.time} | Type: {c.type}
@@ -238,19 +215,12 @@ function Attendance({ people, role, currentUser }) {
           </Card>
           <Card>
             <CardBody>
-              <h3
-                className="font-semibold mb-3 flex items-center gap-2"
-                style={{ color: brand.primary }}
-              >
+              <h3 className="font-semibold mb-3 flex items-center gap-2" style={{ color: brand.primary }}>
                 <Moon size={18} /> Employees on Late Shift
               </h3>
               <ul className="space-y-2 max-h-48 overflow-y-auto">
                 {lateShiftEmployees.map((p) => (
-                  <li
-                    key={p.id}
-                    className="p-2 rounded-xl border flex items-center justify-between"
-                    style={{ borderColor: brand.border }}
-                  >
+                  <li key={p.id} className="p-2 rounded-xl border flex items-center justify-between" style={{ borderColor: brand.border }}>
                     <div className="flex items-center gap-2">
                       <img
                         src={p.photo}

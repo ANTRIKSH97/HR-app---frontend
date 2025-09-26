@@ -1,10 +1,13 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState } from "react";
 import { Card, CardBody } from "../../components/ui/Card";
 import Select from "../../components/ui/Select";
-import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import { MapPin, CalendarCheck, Moon } from "lucide-react";
-
+import Input from "../../components/ui/Input";
+import Textarea from "../../components/ui/Textarea";
+import Field from "../../components/ui/Field";
+import SimpleHeader from "../../components/shared/SimpleHeader";
+import { Send } from "lucide-react";
+import { people } from "../../lib/data"; // HRs ki list ke liye
 
 function NOCCertificate({ onSubmit, user }) {
   const [form, setForm] = useState({
@@ -14,17 +17,40 @@ function NOCCertificate({ onSubmit, user }) {
     responsible: "Natalia Panaskina",
     purpose: "",
   });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm(prevForm => ({ ...prevForm, [name]: value }));
+  };
+
   const submit = () => {
+    // Basic validation
     if (!form.addressTo || !form.reason || !form.responsible) {
-      alert("Please fill required fields");
+      alert("Please fill all required fields");
       return;
     }
-    onSubmit({
+
+    const requestPayload = {
       kind: "NOC Certificate",
       assignee: form.responsible,
       details: form,
-    });
+      requestedBy: user.NAME,
+      userId: user.ID,
+    };
+    
+    // Step 1: Console mein saaf-suthra message dikhao
+    console.log("--- New NOC Certificate Request ---");
+    console.log("Request Payload:", requestPayload);
+
+    // Step 2: Parent component ko data bhejo
+    if (onSubmit) {
+      onSubmit(requestPayload);
+    }
+    
+    // Inform the user
+    alert(`Request for ${requestPayload.kind} has been submitted.`);
   };
+
   return (
     <Card>
       <CardBody>
@@ -32,22 +58,25 @@ function NOCCertificate({ onSubmit, user }) {
         <div className="grid gap-4">
           <Field label="Address To:" required>
             <Input
+              name="addressTo"
               placeholder="Enter the recipient address"
               value={form.addressTo}
-              onChange={(e) => setForm({ ...form, addressTo: e.target.value })}
+              onChange={handleChange}
             />
           </Field>
           <Field label="Country:">
             <Input
+              name="country"
               placeholder="Enter NOC relevant country"
               value={form.country}
-              onChange={(e) => setForm({ ...form, country: e.target.value })}
+              onChange={handleChange}
             />
           </Field>
           <Field label="NOC Reason:" required>
             <Select
+              name="reason"
               value={form.reason}
-              onChange={(e) => setForm({ ...form, reason: e.target.value })}
+              onChange={handleChange}
             >
               <option value="">Select Reason</option>
               <option>Bank Account</option>
@@ -58,23 +87,23 @@ function NOCCertificate({ onSubmit, user }) {
           </Field>
           <Field label="Responsible Person:" required>
             <Select
+              name="responsible"
               value={form.responsible}
-              onChange={(e) =>
-                setForm({ ...form, responsible: e.target.value })
-              }
+              onChange={handleChange}
             >
               {people
-                .filter((p) => /HR/.test(p.role))
+                .filter((p) => p.role.includes("HR"))
                 .map((p) => (
-                  <option key={p.id}>{p.name}</option>
+                  <option key={p.id} value={p.name}>{p.name}</option>
                 ))}
             </Select>
           </Field>
           <Field label="Purpose:">
             <Textarea
+              name="purpose"
               placeholder="Enter the purpose of the certificate"
               value={form.purpose}
-              onChange={(e) => setForm({ ...form, purpose: e.target.value })}
+              onChange={handleChange}
             />
           </Field>
           <div className="flex justify-end">
@@ -88,5 +117,6 @@ function NOCCertificate({ onSubmit, user }) {
     </Card>
   );
 }
+
 
 export default NOCCertificate;

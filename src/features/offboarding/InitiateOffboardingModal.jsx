@@ -7,7 +7,6 @@ import Field from '../../components/ui/Field';
 import { brand } from '../../lib/config.jsx';
 import { Save, X } from 'lucide-react';
 
-// Yeh component employees ki list lega taaki dropdown bana sake
 function InitiateOffboardingModal({ employees, onSave, onClose }) {
   const [formData, setFormData] = useState({
     employeeId: '',
@@ -25,9 +24,17 @@ function InitiateOffboardingModal({ employees, onSave, onClose }) {
       alert('Please select an employee and their last day.');
       return;
     }
-    // employeeId se poora employee object dhoondho
+    
     const selectedEmployee = employees.find(emp => String(emp.id) === formData.employeeId);
-    onSave({ ...formData, name: selectedEmployee.name, role: selectedEmployee.role });
+    const payload = { ...formData, name: selectedEmployee.name, role: selectedEmployee.role };
+
+    // --- YEH NAYA BADLAV HAI ---
+    // Step 1: Console mein saaf-suthra message dikhao
+    console.log("--- New Offboarding Initiation ---");
+    console.log("Payload to be sent:", payload);
+    
+    // Step 2: Parent component ko data bhejo
+    onSave(payload);
   };
 
   return (

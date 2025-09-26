@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useMemo } from "react";
 import { Card, CardBody } from "../../components/ui/Card";
-import Select from "../../components/ui/Select";
 import Badge from "../../components/ui/Badge";
-import Button from "../../components/ui/Button";
-import { MapPin, CalendarCheck, Moon } from "lucide-react";
+import SimpleHeader from "../../components/shared/SimpleHeader";
+import { Plane } from "lucide-react"; 
+import { brand } from "../../lib/config.jsx";
 
 function VacationList({ vacations, people }) {
   const currentVacations = useMemo(() => {

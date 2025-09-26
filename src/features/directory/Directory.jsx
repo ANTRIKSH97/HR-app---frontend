@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState } from "react";
 import { Card, CardBody } from "../../components/ui/Card";
-import Select from "../../components/ui/Select";
-import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import { MapPin, CalendarCheck, Moon } from "lucide-react";
+import Input from "../../components/ui/Input";
+import SimpleHeader from "../../components/shared/SimpleHeader";
+import { brand } from "../../lib/config.jsx";
+import { Edit } from "lucide-react";
 
 function Directory({ role, people, onEdit }) {
   const [q, setQ] = useState("");
@@ -18,7 +19,7 @@ function Directory({ role, people, onEdit }) {
       <CardBody>
         <SimpleHeader title="Employee Directory" />
         <Input
-          placeholder="Search name or role..."
+          placeholder="Search by name or role..."
           value={q}
           onChange={(e) => setQ(e.target.value)}
           c="mb-4"
@@ -44,8 +45,8 @@ function Directory({ role, people, onEdit }) {
                   <div className="text-xs text-gray-400 mt-1">
                     DOJ: {p.hireDate}
                   </div>
-                  <div className="text-xs text-gray-400 mt-1">
-                    Team: {p?.team}
+                   <div className="text-xs text-gray-400 mt-1">
+                    Team: {p?.team || 'N/A'}
                   </div>
                 </div>
               </div>

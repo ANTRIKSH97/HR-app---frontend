@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Card, CardBody } from "../../components/ui/Card";
 import Select from "../../components/ui/Select";
-import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import { MapPin, CalendarCheck, Moon } from "lucide-react";
+import SimpleHeader from "../../components/shared/SimpleHeader";
+import { GraduationCap, CalendarDays } from "lucide-react";
+import { brand } from "../../lib/config.jsx";
 
 function TrainingPaths({ people, catalog, role, currentUser }) {
   const [selectedEmployee, setSelectedEmployee] = useState(currentUser);
@@ -94,10 +95,10 @@ function TrainingPaths({ people, catalog, role, currentUser }) {
               </ul>
             )}
             <div className="mt-4">
-              <Button v="primary">
+              {/* <Button v="primary">
                 <CalendarDays size={16} className="inline mr-1" /> Sync with
                 Bitrix24 Calendar
-              </Button>
+              </Button> */}
             </div>
           </div>
         </div>

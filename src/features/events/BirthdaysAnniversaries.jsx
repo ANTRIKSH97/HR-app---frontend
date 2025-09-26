@@ -4,8 +4,6 @@ import Button from "../../components/ui/Button";
 import { Gift, Briefcase } from "lucide-react";
 import SimpleHeader from "../../components/shared/SimpleHeader"; // SimpleHeader ko import karein
 import { brand } from "../../lib/config"; // Brand colors ko import karein
-
-// Apne naye API tool ko import karein
 import { getBirthdaysAndAnniversaries } from '../../lib/api';
 
 // Ab yeh component 'people' prop nahi lega
