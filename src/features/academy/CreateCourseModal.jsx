@@ -6,6 +6,7 @@
     import Field from '../../components/ui/Field';
     import { brand } from '../../lib/config.jsx';
     import { Save, X, Plus, Trash2 } from 'lucide-react';
+    
 
     function CreateCourseModal({ onSave, onClose }) {
       // Step 1: State ko update karein taaki woh lessons ki list (array) handle kar sake
