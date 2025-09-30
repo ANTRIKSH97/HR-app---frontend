@@ -2,7 +2,7 @@ import React from "react";
 import { Card, CardBody } from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import SimpleHeader from "../../components/shared/SimpleHeader";
+import SimpleHeader from "../../components/shared/SimpleHeader.jsx";
 import { CheckCircle2, CircleAlert } from "lucide-react";
 import { brand, approvalPaths } from "../../lib/config.jsx";
 import { people } from "../../lib/data.js";

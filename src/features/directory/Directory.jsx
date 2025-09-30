@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Card, CardBody } from "../../components/ui/Card";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
-import SimpleHeader from "../../components/shared/SimpleHeader";
+import SimpleHeader from "../../components/shared/SimpleHeader.jsx";
 import { brand } from "../../lib/config.jsx";
 import { Edit } from "lucide-react";
 

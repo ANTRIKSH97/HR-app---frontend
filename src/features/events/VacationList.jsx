@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { Card, CardBody } from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
-import SimpleHeader from "../../components/shared/SimpleHeader";
+import SimpleHeader from "../../components/shared/SimpleHeader.jsx";
 import { Plane } from "lucide-react"; 
 import { brand } from "../../lib/config.jsx";
 

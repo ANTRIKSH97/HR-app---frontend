@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Card, CardBody } from "../../components/ui/Card";
 import Button from "../../components/ui/Button";
 import { Gift, Briefcase } from "lucide-react";
-import SimpleHeader from "../../components/shared/SimpleHeader"; // SimpleHeader ko import karein
+import SimpleHeader from "../../components/shared/SimpleHeader.jsx"; // SimpleHeader ko import karein
 import { brand } from "../../lib/config"; // Brand colors ko import karein
 import { getBirthdaysAndAnniversaries } from '../../lib/api';
 

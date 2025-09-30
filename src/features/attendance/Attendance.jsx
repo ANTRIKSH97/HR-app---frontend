@@ -4,7 +4,7 @@ import Select from "../../components/ui/Select";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
-import SimpleHeader from "../../components/shared/SimpleHeader";
+import SimpleHeader from "../../components/shared/SimpleHeader.jsx";
 import { brand } from "../../lib/config.jsx";
 import { people } from "../../lib/data.js";
 

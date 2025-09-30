@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { Card, CardBody } from "../../components/ui/Card";     
 import Button from "../../components/ui/Button";
-import SimpleHeader from "../../components/shared/SimpleHeader";
+import SimpleHeader from "../../components/shared/SimpleHeader.jsx";
 import { PlayCircle, BookOpen, Video, Download, Plus } from "lucide-react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line } from 'recharts';
 import { brand } from "../../lib/config.jsx";

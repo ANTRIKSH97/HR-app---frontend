@@ -5,7 +5,7 @@ import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
 import Textarea from "../../components/ui/Textarea";
 import Field from "../../components/ui/Field";
-import SimpleHeader from "../../components/shared/SimpleHeader";
+import SimpleHeader from "../../components/shared/SimpleHeader.jsx";
 import { Send } from "lucide-react";
 import { people } from "../../lib/data"; // Assuming 'people' data is needed for the dropdown
 
