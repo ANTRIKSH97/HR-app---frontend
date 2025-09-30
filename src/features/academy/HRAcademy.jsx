@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Card, CardBody } from "../../components/ui/Card"; 
 import Button from "../../components/ui/Button";
-import SimpleHeader from "../../components/shared/SimpleHeader";
+import SimpleHeader from "../../components/shared/SimpleHeader.jsx";
 import { brand } from "../../lib/config.jsx";
 import { catalog } from '../../lib/data';
 import { BookOpen, Plus } from 'lucide-react';
