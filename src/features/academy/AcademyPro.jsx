@@ -4,7 +4,7 @@ import Button from "../../components/ui/Button";
 import SimpleHeader from "../../components/shared/SimpleHeader";
 import { PlayCircle, BookOpen, Video, Download, Plus } from "lucide-react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line } from 'recharts';
-import { brand } from "../../lib/config.jsx";
+import { brand } from "../../lib/config";
 import { catalog, videos} from '../../lib/data';
 import CourseDetailView from "./CourseDetailView";
 

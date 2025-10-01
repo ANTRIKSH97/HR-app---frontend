@@ -2,9 +2,9 @@
   import { Card, CardBody } from "../../components/ui/Card";
   import Select from "../../components/ui/Select";
   import Button from "../../components/ui/Button";
-  import SimpleHeader from "../../components/shared/SimpleHeader.jsx";
+  import SimpleHeader from "../../components/shared/SimpleHeader";
   import { GraduationCap, CalendarDays } from "lucide-react";
-  import { brand } from "../../lib/config.jsx";
+  import { brand } from "../../lib/config";
 
   // Yeh component ab sirf HR ke liye hai
   function HRTrainings({ people, catalog, currentUser }) {

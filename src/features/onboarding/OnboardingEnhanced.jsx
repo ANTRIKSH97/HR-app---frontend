@@ -4,11 +4,11 @@ import Select from "../../components/ui/Select";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 // import { MapPin, CalendarCheck, Moon, plus } from "lucide-react";
-import SimpleHeader from "../../components/shared/SimpleHeader.jsx";  
+import SimpleHeader from "../../components/shared/SimpleHeader";  
 import { Plus, Laptop, User2, ShieldCheck, Upload, CalendarDays } from "lucide-react";
-import { brand } from "../../lib/config.jsx";
-import AddJoinerModal from "./AddJoinerModal.jsx";
-import Input from "../../components/ui/Input.jsx";
+import { brand } from "../../lib/config";
+import AddJoinerModal from "./AddJoinerModal";
+import Input from "../../components/ui/Input";
 
 const generateNewId = () => `EMP-${Math.floor(224 + Math.random() * 100)}`;
 

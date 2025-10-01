@@ -2,9 +2,9 @@ import React from "react";
 import { Card, CardBody } from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
-import SimpleHeader from "../../components/shared/SimpleHeader.jsx";
+import SimpleHeader from "../../components/shared/SimpleHeader";
 import { CheckCircle2, CircleAlert } from "lucide-react";
-import { brand, approvalPaths } from "../../lib/config.jsx";
+import { brand, approvalPaths } from "../../lib/config";
 import { people } from "../../lib/data.js";
 
 // Helper function to determine the next status in an approval chain

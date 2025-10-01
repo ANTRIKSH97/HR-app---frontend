@@ -4,10 +4,10 @@
   import Badge from "../../components/ui/Badge";
   import Button from "../../components/ui/Button";
   import { MapPin, CalendarCheck, Moon } from "lucide-react";
-  import SimpleHeader from "../../components/shared/SimpleHeader.jsx";
+  import SimpleHeader from "../../components/shared/SimpleHeader";
   import { Upload } from 'lucide-react';
   import { brand } from '../../lib/config.jsx';
-  import UploadDocumentModal from "./UploadDocumentModal.jsx";
+  import UploadDocumentModal from "./UploadDocumentModal";
 
 
   function DocsCenter({ onContentSelect }) {

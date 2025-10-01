@@ -4,8 +4,8 @@ import Select from "../../components/ui/Select";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
-import SimpleHeader from "../../components/shared/SimpleHeader.jsx";
-import { brand } from "../../lib/config.jsx";
+import SimpleHeader from "../../components/shared/SimpleHeader";
+import { brand } from "../../lib/config";
 import { people } from "../../lib/data.js";
 
 function Attendance({ role, currentUser }) {

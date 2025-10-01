@@ -4,10 +4,10 @@ import Select from "../../components/ui/Select";
 import Badge from "../../components/ui/Badge";
 import Button from "../../components/ui/Button";
 import { MapPin, CalendarCheck, Moon } from "lucide-react";
-import SimpleHeader from "../../components/shared/SimpleHeader.jsx";  
+import SimpleHeader from "../../components/shared/SimpleHeader";  
 import { Plus, Laptop, User2, ShieldCheck, Upload, CalendarDays } from "lucide-react";
-import { brand } from "../../lib/config.jsx"; 
-import InitiateOffboardingModal from "./InitiateOffboardingModal.jsx";
+import { brand } from "../../lib/config"; 
+import InitiateOffboardingModal from "./InitiateOffboardingModal";
 import { people } from "../../lib/data.js";
 
 const generateNewId = () => `EMP-${Math.floor(100 + Math.random() * 99)}`;
