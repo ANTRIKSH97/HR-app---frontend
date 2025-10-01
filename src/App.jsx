@@ -132,7 +132,7 @@ function AppWrapper() {
     import.meta.env.MODE === "development" ? "/" : "/imza/inventory-management";
 
   return (
-    <BrowserRouter basename={base}>
+    <BrowserRouter>
       <App />
     </BrowserRouter>
   );
