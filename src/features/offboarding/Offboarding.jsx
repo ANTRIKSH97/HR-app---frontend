@@ -1,67 +1,84 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Card, CardBody } from "../../components/ui/Card";
-import Select from "../../components/ui/Select";
-import Badge from "../../components/ui/Badge";
+import SimpleHeader from "../../components/shared/SimpleHeader";
 import Button from "../../components/ui/Button";
-import { MapPin, CalendarCheck, Moon } from "lucide-react";
-import SimpleHeader from "../../components/shared/SimpleHeader";  
-import { Plus, Laptop, User2, ShieldCheck, Upload, CalendarDays } from "lucide-react";
-import { brand } from "../../lib/config"; 
+import { Plus } from "lucide-react";
+import { brand } from "../../lib/config";
 import InitiateOffboardingModal from "./InitiateOffboardingModal";
-import { people } from "../../lib/data.js";
+import { createOffboardingProcess, getAllOffboardingProcesses, getAllUsers } from "../../lib/api";
+import Badge from "../../components/ui/Badge";
+import { people } from "../../lib/data";
 
-const generateNewId = () => `EMP-${Math.floor(100 + Math.random() * 99)}`;
-
+// This component now handles the main logic for fetching and creating offboarding processes.
 function Offboarding() {
-  const [offboardingList, setOffboardingList] = useState([
-    {
-      id: "EMP-198",
-      name: "John Doe",
-      role: "Sales Executive",
-      lastDay: "2025-08-20",
-      status: "Finance Pending",
-      progress: 75,
-      checklist: {
-        "Device Return": true,
-        "Access Revocation": true,
-        "Final Settlement": false,
-        "Experience Letter": false,
-      },
-    },
-    {
-      id: "EMP-155",
-      name: "Jane Smith",
-      role: "Marketing Intern",
-      lastDay: "2025-09-05",
-      status: "Manager Pending",
-      progress: 25,
-      checklist: {
-        "Device Return": true,
-        "Access Revocation": false,
-        "Final Settlement": false,
-        "Experience Letter": false,
-      },
-    },
-  ]);
-  const [checklistModalFor, setChecklistModalFor] = useState(null);
+  const [offboardingList, setOffboardingList] = useState([]);
+  const [allUsers, setAllUsers] = useState([]); // State to hold the list of all users for the dropdown
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [isInitiating, setIsInitiating] = useState(false);
+  const [checklistModalFor, setChecklistModalFor] = useState(null);
 
+  // 1. Data fetching logic is now in a reusable function
+  const fetchData = async () => {
+    // We don't set loading to true here on refetch, to avoid a full screen loader
+    try {
+      const [processes, users] = await Promise.all([
+        getAllOffboardingProcesses(),
+        getAllUsers(),
+      ]);
+
+      const userMap = users.reduce((acc, user) => {
+        // Use the correct identifier from your user data (e.g., bitrix_id or id)
+        acc[user.bitrix_id || user.id] = user.name;
+        return acc;
+      }, {});
+
+      const combinedData = processes.map(process => ({
+        ...process,
+        name: userMap[process.user_bitrix_id] || `ID: ${process.user_bitrix_id}`,
+      }));
+
+      setOffboardingList(combinedData);
+      setAllUsers(users); // Save the full user list for the modal
+    } catch (err) {
+      console.error("Failed to fetch data:", err);
+      setError("Could not load data. Please try again later.");
+    } finally {
+      // Ensure loading is turned off only on the initial load
+      if (isLoading) setIsLoading(false);
+    }
+  };
+
+  // 2. useEffect now just calls the fetchData function on initial component load
+  useEffect(() => {
+    fetchData();
+  }, []); // Runs only once
+
+  // 3. handleSaveOffboarding is now an async function that calls the API
+  const handleSaveOffboarding = async (formData) => {
+    try {
+      // Call the API to create the new process in the database
+      await createOffboardingProcess(formData);
+      
+      // Close the modal
+      setIsInitiating(false); 
+      
+      // ✅ Refresh the list from the server to show the new entry
+      await fetchData(); 
+      
+    } catch (err) {
+      console.error("Failed to initiate offboarding:", err);
+      alert(`Error: ${err.message || "Could not initiate offboarding process."}`);
+    }
+  };
+
+  // This logic for the checklist modal remains the same
   const employeeForModal = useMemo(
     () => offboardingList.find((j) => j.id === checklistModalFor),
     [offboardingList, checklistModalFor]
   );
-   const handleSaveOffboarding = (formData) => {
-    const newProcess = {
-      ...formData,
-      id: generateNewId(),
-      progress: 10, // Initial progress
-      checklist: { "Device Return": false, "Access Revocation": false, "Final Settlement": false, "Experience Letter": false },
-    };
-    setOffboardingList(prev => [newProcess, ...prev]);
-    setIsInitiating(false); // Modal band karo
-    alert(`Offboarding process for ${newProcess.name} has been initiated.`);
-  };
 
+  // This function remains for local checklist updates
   const updateChecklist = (employeeId, key, value) => {
     setOffboardingList((prev) =>
       prev.map((e) => {
@@ -76,6 +93,14 @@ function Offboarding() {
       })
     );
   };
+
+  if (isLoading) {
+    return <div>Loading offboarding data...</div>;
+  }
+
+  if (error) {
+    return <div style={{ color: 'red' }}>Error: {error}</div>;
+  }
 
   return (
     <>
@@ -98,46 +123,48 @@ function Offboarding() {
                   <th className="py-2 pr-4">Last Day</th>
                   <th className="py-2 pr-4">Status</th>
                   <th className="py-2 pr-4">Progress</th>
-                  <th className="py-2 pr-4">Actions</th>
+                  {/* <th className="py-2 pr-4">Actions</th> */}
                 </tr>
               </thead>
-              <tbody>
-                {offboardingList.map((j) => (
-                  <tr
-                    key={j.id}
-                    className="border-t"
-                    style={{ borderColor: brand.border }}
-                  >
-                    <td className="py-2 pr-4">
-                      <div className="font-medium">{j.name}</div>
-                      <div className="text-xs text-gray-400">{j.role}</div>
-                    </td>
-                    <td className="py-2 pr-4">{j.lastDay}</td>
-                    <td className="py-2 pr-4">
-                      <Badge tone="warn">{j.status}</Badge>
-                    </td>
-                    <td className="py-2 pr-4">
-                      <div className="w-40 h-2 rounded-full bg-gray-200">
-                        <div
-                          className="h-full"
-                          style={{
-                            width: `${j.progress}%`,
-                            background: brand.primary,
-                          }}
-                        />
-                      </div>
-                    </td>
-                    <td className="py-2 pr-4">
-                      <Button
-                        v="outline"
-                        onClick={() => setChecklistModalFor(j.id)}
+             <tbody>
+                    {offboardingList.map((process) => (
+                      <tr
+                        key={process.id}
+                        className="border-t"
+                        style={{ borderColor: brand.border }}
                       >
-                        View Checklist
-                      </Button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
+                        <td className="py-2 pr-4">
+                          {/* This is correct, as we added 'name' in our useEffect */}
+                          <div className="font-medium">{process.name}</div>
+                          {/* 'role' is not available from the API, so I've removed it. */}
+                          <div className="text-xs text-gray-400">ID: {process.user_bitrix_id}</div>
+                        </td>
+
+                        <td className="py-2 pr-4">
+                          {/* Corrected field to 'last_working_day' and added formatting */}
+                          {new Date(process.last_working_day).toLocaleDateString()}
+                        </td>
+
+                        <td className="py-2 pr-4">
+                          {/* This is correct */}
+                          <Badge tone="warn">{process.status}</Badge>
+                        </td>
+                        
+                        <td className="py-2 pr-4">
+                           {/* This progress bar code is correct */}
+                          <div className="w-40 h-2 rounded-full bg-gray-200">
+                            <div
+                              className="h-full rounded-full" // Added rounded-full for a better look
+                              style={{
+                                width: `${process.progress}%`,
+                                background: brand.primary,
+                              }}
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
             </table>
           </div>
         </CardBody>

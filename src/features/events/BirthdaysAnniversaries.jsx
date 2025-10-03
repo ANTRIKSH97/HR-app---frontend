@@ -6,6 +6,7 @@ import SimpleHeader from "../../components/shared/SimpleHeader"; // SimpleHeader
 import { brand } from "../../lib/config"; // Brand colors ko import karein
 import { getBirthdaysAndAnniversaries } from '../../lib/api';
 
+
 // Ab yeh component 'people' prop nahi lega
 function BirthdaysAnniversaries({ onSendWishes }) {
   // Step 1: Naye states banayein API se mile data ke liye
@@ -23,8 +24,8 @@ function BirthdaysAnniversaries({ onSendWishes }) {
         
         // API se mile data ko alag-alag state mein daal do
         // Note: Yeh 'response.birthdays' aur 'response.anniversaries' backend se aane wale data ke structure par depend karega
-        setBirthdays(response.birthdays || []);
-        setAnniversaries(response.anniversaries || []);
+        setBirthdays(response.upcomingBirthdays || []);
+        setAnniversaries(response.workAnniversaries || []);
       } catch (err) {
         setError("Birthdays aur Anniversaries ka data fetch nahi ho saka.");
         console.error(err);
@@ -59,12 +60,14 @@ function BirthdaysAnniversaries({ onSendWishes }) {
               {birthdays.map((bday) => (
                 <li key={bday.id} className="p-3 rounded-xl border flex items-center gap-3" style={{ borderColor: brand.border }}>
                   <img src={bday.photo} alt={bday.name} className="w-10 h-10 rounded-full object-cover" />
+                  <AvatarPlaceholder name={bday.fullName} />
                   <div>
-                    <div className="font-medium">{bday.name}</div>
+                    <div className="font-medium">{bday.fullName}</div>
+                    <div className="text-xs text-red-500 font-semibold"></div>
                     <div className="text-xs text-gray-500">{bday.role}</div>
                     <div className="text-xs" style={{ color: brand.accentRed }}>
                       {/* Date formatting API se aane wale format par depend karegi */}
-                      {new Date(bday.date).toLocaleDateString("en-US", { month: "long", day: "numeric" })}
+                       {new Date(bday.date_of_birth).toLocaleDateString("en-US", { month: "long", day: "numeric" })}
                     </div>
                   </div>
                   <Button v="subtle" className="ml-auto" onClick={() => onSendWishes({ person: bday, type: "birthday" })}>

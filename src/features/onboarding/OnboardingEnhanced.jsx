@@ -268,7 +268,7 @@ function OnboardingEnhanced() {
                       <th className="py-2 pr-4">Manager</th>
                       <th className="py-2 pr-4">Status</th>
                       <th className="py-2 pr-4">Progress</th>
-                      <th className="py-2 pr-4">Actions</th>
+                      {/* <th className="py-2 pr-4">Actions</th> */}
                     </tr>
                   </thead>
                   <tbody>
@@ -298,14 +298,14 @@ function OnboardingEnhanced() {
                             />
                           </div>
                         </td>
-                        <td className="py-2 pr-4">
+                        {/* <td className="py-2 pr-4">
                           <Button
                             v="outline"
                             onClick={() => setChecklistModalFor(j.id)}
                           >
                             View Checklist
                           </Button>
-                        </td>
+                        </td> */}
                       </tr>
                     ))}
                   </tbody>

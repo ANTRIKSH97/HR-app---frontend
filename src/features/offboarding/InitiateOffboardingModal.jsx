@@ -19,23 +19,24 @@ function InitiateOffboardingModal({ employees, onSave, onClose }) {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSave = () => {
-    if (!formData.employeeId || !formData.lastDay) {
-      alert('Please select an employee and their last day.');
-      return;
-    }
-    
-    const selectedEmployee = employees.find(emp => String(emp.id) === formData.employeeId);
-    const payload = { ...formData, name: selectedEmployee.name, role: selectedEmployee.role };
-
-    // --- YEH NAYA BADLAV HAI ---
-    // Step 1: Console mein saaf-suthra message dikhao
-    console.log("--- New Offboarding Initiation ---");
-    console.log("Payload to be sent:", payload);
-    
-    // Step 2: Parent component ko data bhejo
-    onSave(payload);
+ const handleSave = () => {
+  if (!formData.employeeId || !formData.lastDay) {
+    alert('Please select an employee and their last day.');
+    return;
+  }
+  
+  // UPDATED: Create a payload with the EXACT property names the API needs.
+  const payload = {
+    user_bitrix_id: Number(formData.employeeId), // Use 'user_bitrix_id' and ensure it's a number
+    last_working_day: formData.lastDay,
+    status: formData.status,
   };
+
+  console.log("Sending clean payload to parent:", payload);
+  
+  // Send this corrected payload to the parent component
+  onSave(payload);
+};
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
@@ -69,7 +70,7 @@ function InitiateOffboardingModal({ employees, onSave, onClose }) {
             </Field>
             <Field label="Initial Status">
               <Select name="status" value={formData.status} onChange={handleChange}>
-                <option>Manager Pending</option>
+                <option>Pending</option>
                 <option>HR Pending</option>
                 <option>Finance Pending</option>
               </Select>

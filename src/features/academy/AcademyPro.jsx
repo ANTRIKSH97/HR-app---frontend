@@ -7,6 +7,8 @@ import { brand } from "../../lib/config";
 import { catalog, videos} from '../../lib/data';
 import CourseDetailView from "./CourseDetailView";
 import SimpleHeader from "../../components/shared/SimpleHeader";
+import { getAllCourses, createCourse } from "../../lib/api";
+import CreateCourseModal from "./CreateCourseModal";
 
 function AcademyPro({ onContentSelect }) {
   const [subTab, setSubTab] = useState("courses");

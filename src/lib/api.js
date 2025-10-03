@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://connecteo.in/hr-app/api";
+const API_BASE_URL = "http://localhost:3001/api";
 
 async function fetchFromAPI(endpoint, options = {}) {
   try {
@@ -21,149 +21,95 @@ async function fetchFromAPI(endpoint, options = {}) {
   }
 }
 
-// --- API Tools ---
+// api.js
 
-export const getAllRequests = () => {
-  return fetchFromAPI('requests');
-};
-// HR app-apis
-// Birthdays and anniversaries endpoints.
-
-export const getBirthdaysAndAnniversaries = () => {
-  return fetchFromAPI('hr/analytics/birthdays-anniversaries');
+// Get all courses
+export const getAllCourses = () => {
+  return fetchFromAPI("courses");
 };
 
-export const getAcademicAnalytic = () => {
-  return fetchFromAPI('hr/academy/analytics');
+// Create a new course
+export const createCourse = (courseData) => {
+  return fetchFromAPI("courses", {
+    method: "POST",
+    body: JSON.stringify(courseData),
+  });
+};
+// Offboarding APIs
+// ========================
+
+export const getAllOffboardingProcesses = () => {
+  return fetchFromAPI("offboarding");
 };
 
-export const getAnalyticsDashboard = () => {
-  return fetchFromAPI('hr/analytics/dashboard');
+export const getOffboardingProcessById = (userBitrixId) => {
+  return fetchFromAPI(`offboarding/${userBitrixId}`);
 };
 
-export const getComplianceDue = () => {
-  return fetchFromAPI('hr/analytics/compliance-due');
-};
-
-// vacations endpoints
-export const getVacationStatus = () => {
-  return fetchFromAPI('hr/vacation/organization-status');
-};
-
-export const getVacationCalender = () => {
-  return fetchFromAPI('hr/vacation/calendar');
-};
-
-export const getVacationReport = () => {
-  return fetchFromAPI('hr/vacation/reports');
-};
-
-export const postApproveVacation = (applicationId) => {a
-  return fetchFromAPI(`hr/vacation/${applicationId}/approve`, {
-    method: 'POST',
+export const createOffboardingProcess = (processData) => {
+  return fetchFromAPI("offboarding/add-offboard", {
+    method: "POST",
+    body: JSON.stringify(processData),
   });
 };
 
-//employee management
-export const getEmployeeDirectory = () => {
-    return fetchFromAPI('hr/employees/directory');
+// ========================
+// User APIs
+// ========================
+
+export const getAllUsers = () => {
+  return fetchFromAPI("users");
 };
 
-export const getSearchEmployee = () => {
-    return fetchFromAPI('hr/employees/search?q=john');
-};
 
-export const getEmployeeProfile = (employeeId) => {
-    return fetchFromAPI(`hr/employees/${employeeId}/profile`);
+// in your lib/api.js file
+
+// ... other functions
+
+// ========================
+// Attendance APIs
+// ========================
+// in lib/api.js
+
+// ... other functions
+
+// ========================
+// Attendance APIs (Updated for Bitrix)
+// ========================
+
+/**
+ * Gets the last attendance status for the current user from Bitrix.
+ */
+export const getCurrentUserStatus = () => {
+  // This endpoint might also need the user_bitrix_id, depending on your backend
+  // For now, assuming it gets it from the server session
+  return fetchFromAPI("attendance/status");
 };
 
 /**
- * @param {string | number} employeeId - Jis employee ka profile update karna hai, uski ID
- * @param {object} updatedData - Naya data jo update karna hai
+ * Performs a check-in via the Bitrix API.
  */
-export const putUpdateEmployeeProfile = (employeeId, updatedData) => {
-    return fetchFromAPI(`hr/employees/${employeeId}/profile`, {
-        method: 'PUT',
-        body: JSON.stringify(updatedData),
-    });
+export const checkIn = (userId) => {
+  return fetchFromAPI("attendance/checkin", { // CORRECTED: URL is 'checkin'
+    method: "POST",
+    body: JSON.stringify({ user_bitrix_id: userId }), // ADDED: Send user ID in body
+  });
 };
 
-// approval endpoints
-export const getApprovalCenter = () => {
-    return fetchFromAPI('hr/approvals/center');
+/**
+ * Performs a check-out via the Bitrix API.
+ */
+export const checkOut = (userId) => {
+  return fetchFromAPI("attendance/checkout", { // CORRECTED: URL is 'checkout'
+    method: "POST",
+    body: JSON.stringify({ user_bitrix_id: userId }), // ADDED: Send user ID in body
+  });
 };
 
-export const postApproveRequest = (requestId) => {
-    return fetchFromAPI(`hr/approvals/${requestId}/approve`, {
-        method: 'POST',
-    });
+/**
+ * Gets all attendance logs for today for HR/Admin.
+ * This function remains the same as it uses your other route.
+ */
+export const getTodaysAttendanceLogs = () => {
+  return fetchFromAPI("hr/attendance/today-logs");
 };
-
-export const postRejectRequest = (rejectId) => {
-    return fetchFromAPI(`hr/approvals/${request_id}/reject`,{
-        method: 'POST',
-    }); 
-};
-
-// leave endpoints
-export const getLeaveStatus = () => {
-  return fetchFromAPI('hr/leave/organization-status');
-};
-
-export const getAllleaveapplication = () => {
-  return fetchFromAPI('hr/leave/all-applications');
-};
-
-export const getAttendanceOverview = () => {
-  return fetchFromAPI('hr/attendance/overview');
-};
-
-// employee lifecycle 
-
-export const getOnboardingCenter = () => {
-  return fetchFromAPI('hr/onboarding/center');
-};
-
-export const getOffboardingCenter = () => {
-  return fetchFromAPI('hr/offboarding/center');
-};
-
-export const putUpdateOnboardingTask = (employeeId, updatedTasks) => {
-    return fetchFromAPI(`hr/onboarding/${employeeId}/tasks`, {
-        method: 'PUT',
-        body: JSON.stringify(updatedTasks),
-    });
-};
-
-export const putUpdateOffboardingTask = (employeeId, updatedTasks) => {
-    return fetchFromAPI(`hr/offboarding/${employeeId}/tasks`, {
-        method: 'PUT',
-        body: JSON.stringify(updatedTasks),
-    });
-};
-
-//Training Admis. 
-
-export const getTrainingsAssignments = () => {
-  return fetchFromAPI('hr/academy/assignments');
-};
-
-export const getDepartmentprogess = () => {
-  return fetchFromAPI('hr/academy/department-progress');
-};
-
-export const postEnrollEmployee = (enrollmentData) => {
-    return fetchFromAPI(`hr/academy/enroll`, {
-        method: 'POST',
-        body: JSON.stringify(enrollmentData),
-    });
-};
-
-// system setting 
-
-export const getSystemsetting = () => {
-  return fetchFromAPI('hr/settings');
-};
-
-//AgentView Api
-
